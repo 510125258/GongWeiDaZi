@@ -11,7 +11,7 @@ import { base64ToBytes, bytesToBase64, encodeDataset, openCubeFile, type CubeFra
 import { blankReport } from './report-design';
 import { sourceRefsOf } from './report-sources';
 import { i18n, reportArtifactLabels, reportFilterLabels } from '../i18n';
-import { withKind } from '@gongweidazi/shared';
+import { themeByName, withKind } from '@gongweidazi/shared';
 import type { DatasetQueryResult, ReportDoc, ReportSaveIssue } from './office-client';
 import type {
   AiSelectedFiles,
@@ -38,6 +38,10 @@ import { safeSessionName } from './agent-path';
 import { runLocalAgent } from './local-agent';
 import type { AiEndpoint } from './llm-types';
 import type { AgentSessionState } from './agent-session';
+import type { ConfirmAnswer, ConfirmRequest } from './confirm';
+import type { ApprovalOutcome, ApprovalRequest } from './approval';
+import { renderHtmlReport, type ReportData } from './report-render';
+import { excelScript, pptxScript, wordScript, type ReportThemeColors } from './report-formats';
 
 /**
  * AI 运行编排（Tauri WebView 浏览器版）。从 apps/api/src/modules/scripts/scripts.service.ts 忠实移植：
@@ -190,6 +194,115 @@ function summarizeSessions(sessions: AiSession[]): AiSessionSummary[] {
   return sessions
     .map((s) => ({ id: s.id, name: s.name, updatedAt: s.updatedAt, messageCount: s.messages?.length ?? 0 }))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+/** JS 字符串里的裸换行 → `\n`（模型生成的报表脚本常见错：单引号字符串跨行，整段脚本语法错误，页面全空）。 */
+function patchNewlinesInStrings(code: string): string {
+  let out = '';
+  let quote: '"' | "'" | null = null;
+  let escape = false;
+  let lineComment = false;
+  let blockComment = false;
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i];
+    const next = code[i + 1];
+    if (lineComment) {
+      out += ch;
+      if (ch === '\n') lineComment = false;
+      continue;
+    }
+    if (blockComment) {
+      out += ch;
+      if (ch === '*' && next === '/') {
+        out += next;
+        i++;
+        blockComment = false;
+      }
+      continue;
+    }
+    if (quote) {
+      if (escape) {
+        out += ch;
+        escape = false;
+        continue;
+      }
+      if (ch === '\\') {
+        out += ch;
+        escape = true;
+        continue;
+      }
+      if (ch === quote) {
+        out += ch;
+        quote = null;
+        continue;
+      }
+      if (ch === '\r') continue;
+      if (ch === '\n') {
+        out += '\\n';
+        continue;
+      }
+      out += ch;
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      lineComment = true;
+      out += ch;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      blockComment = true;
+      out += ch;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      out += ch;
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
+/** 内联脚本语法检查不过时，尝试修裸换行后再检查；修好才替换。 */
+function fixBrokenInlineScripts(html: string): { html: string; fixed: boolean } {
+  let fixed = false;
+  const out = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (m, attrs: string, code: string) => {
+    if (/\bsrc\s*=/.test(attrs) || !code.trim()) return m;
+    try {
+      // eslint-disable-next-line no-new-func
+      new Function(code);
+      return m;
+    } catch {
+      /* 尝试修复 */
+    }
+    const patched = patchNewlinesInStrings(code);
+    if (patched === code) return m;
+    try {
+      // eslint-disable-next-line no-new-func
+      new Function(patched);
+      fixed = true;
+      return `<script${attrs}>${patched}</script>`;
+    } catch {
+      return m;
+    }
+  });
+  return { html: out, fixed };
+}
+
+/** 收工前自检工作区根目录的 HTML：修掉内联脚本里的裸换行（不改其它内容）。 */
+async function autoFixHtmlOutputs(workspace: string): Promise<void> {
+  const names = await listDir(workspace).catch(() => [] as string[]);
+  for (const full of names) {
+    if (!/\.html?$/i.test(full)) continue;
+    try {
+      const html = await readText(full);
+      const { html: next, fixed } = fixBrokenInlineScripts(html);
+      if (fixed) await writeText(full, next);
+    } catch {
+      /* 读不了/不是文件：跳过 */
+    }
+  }
 }
 
 /** 桥上那次 `confirm` 的应答口：把用户的选择交回挂起的工具调用（方案 §2.6）。 */
@@ -586,6 +699,10 @@ export class RunService {
     userId?: string
     onState?: (s: AgentSessionState) => void
     onRun?: (run: RunRecord) => void
+    /** 模型调 `confirm` 时把请求交给界面；界面必须最终 accept/cancel。 */
+    onConfirmRequest?: (req: ConfirmRequest) => void
+    /** 模型申请授权时把请求交给界面。 */
+    onApprovalRequest?: (req: ApprovalRequest) => void
     language?: string
   }): Promise<RunRecord> {
     const project = await this.deps.projects.getOwned(opts.projectId, opts.userId);
@@ -598,6 +715,16 @@ export class RunService {
     const workspace = this.workspaceOf(opts.sessionId);
     await ensureDir(IPC_STAGE_FS, workspace);
     await clearWorkspace(IPC_STAGE_FS, workspace);
+    // 报表请求：把随包 ECharts 放进工作区，供 skill 内联进单文件 HTML
+    if (/报表|报告|看板|分析/.test(opts.text)) {
+      try {
+        const { default: echartsRaw } = await import('echarts/dist/echarts.min.js?raw');
+        await ensureDir(IPC_STAGE_FS, `${workspace}\\assets`);
+        await writeText(`${workspace}\\assets\\echarts.min.js`, echartsRaw);
+      } catch {
+        /* 缺资产不挡这一轮 */
+      }
+    }
     const staged = await stageInputs(IPC_STAGE_FS, {
       workspace,
       groups: project.groups ?? [],
@@ -665,7 +792,15 @@ export class RunService {
         for (const sub of ['', INPUTS_DIR, TEMPLATES_DIR]) {
           const dir = sub ? `${workspace}\\${sub}` : workspace;
           const names = await listDir(dir).catch(() => [] as string[]);
-          for (const n of names) out.push(sub ? `${sub}/${n}` : n);
+          const dirPrefix = dir.replace(/[\\/]+$/, '').replace(/\//g, '\\');
+          for (const n of names) {
+            const full = n.replace(/\//g, '\\');
+            // listDir 返回完整路径：只把相对工作区的部分交给模型
+            const rel = full.toLowerCase().startsWith(`${dirPrefix.toLowerCase()}\\`)
+              ? full.slice(dirPrefix.length + 1)
+              : (full.split(/[\\/]/).pop() ?? full);
+            out.push(sub ? `${sub}/${rel.replace(/\\/g, '/')}` : rel.replace(/\\/g, '/'));
+          }
         }
         return out;
       },
@@ -714,11 +849,126 @@ export class RunService {
           }));
           opts.onState?.(s);
         },
+        onApproval: (req) =>
+          new Promise<ApprovalOutcome>((resolve) => {
+            if (!opts.onApprovalRequest) {
+              resolve('cancelled');
+              return;
+            }
+            opts.onApprovalRequest({
+              runId: run.id,
+              toolName: req.toolName,
+              reason: req.reason,
+              displayReason: req.displayReason,
+              answer: resolve,
+            });
+          }),
+        renderReport: async ({ formats, themeName, dataJson }) => {
+          const th = (themeName ? themeByName(themeName) : undefined) ?? {
+            bg: '#06131C',
+            card: '#0C1E2B',
+            border: '#16303F',
+            text: '#D5EAF5',
+            muted: '#7EA3B5',
+            accent: '#0091EA',
+            chart: ['#0091EA', '#00BCD4', '#3D5AFE', '#18FFFF', '#FFAB00', '#64DD17'],
+          };
+          const theme: ReportThemeColors = {
+            bg: th.bg,
+            card: th.card,
+            border: th.border,
+            text: th.text,
+            muted: th.muted,
+            accent: th.accent,
+          };
+          let raw = dataJson;
+          if (!raw) {
+            try {
+              raw = await readText(`${workspace}\\_work\\report_data.json`);
+            } catch {
+              return [];
+            }
+          }
+          let data: ReportData;
+          try {
+            data = JSON.parse(raw) as ReportData;
+          } catch {
+            return [];
+          }
+          const base = (picked[0]?.name ?? '报表').replace(/\.[^.]+$/, '');
+          const files: string[] = [];
+          const wants = (re: RegExp) => formats.length === 0 || formats.some((f) => re.test(f));
+
+          if (wants(/html/i)) {
+            const fileName = `${base}_报表.html`;
+            const { default: echartsRaw } = await import('echarts/dist/echarts.min.js?raw');
+            const html = renderHtmlReport({ data, title: `${base}报表`, themeName, echartsJs: echartsRaw });
+            await writeText(`${workspace}\\${fileName}`, html);
+            files.push(fileName);
+          }
+
+          const runScript = async (code: string, ext: string) => {
+            const name = `${base}_报表.${ext}`;
+            const r = await this.deps.office.runPython({ code, root: workspace, cwd: workspace, timeoutSec: 120 }).catch(() => null);
+            if (!r?.ok) return;
+            if (await exists(`${workspace}\\${name}`)) files.push(name);
+          };
+          if (wants(/excel|xlsx/i)) await runScript(excelScript(base, theme), 'xlsx');
+          if (wants(/word|docx/i)) await runScript(wordScript(base, theme), 'docx');
+          if (wants(/ppt|powerpoint|pptx/i)) await runScript(pptxScript(base, theme), 'pptx');
+
+          return files;
+        },
+        onConfirm: (req) =>
+          new Promise<ConfirmAnswer>((resolve) => {
+            /** 用户的选择记到这一轮上（界面画在 AI 回复里，而不是另起一条用户消息）。 */
+            const recordChoice = (a: ConfirmAnswer) => {
+              run.turnChoices ??= [];
+              run.turnChoices.push({ ...a, step: lastState?.step, ts: new Date().toISOString() } as (typeof run.turnChoices)[number]);
+              void this.deps.stores.runs.update(run);
+            };
+            let settled = false;
+            const settle = (a: ConfirmAnswer) => {
+              if (settled) return;
+              settled = true;
+              ctrl.signal.removeEventListener('abort', onAbort);
+              run.pendingConfirm = undefined;
+              void this.deps.stores.runs.update(run);
+              resolve(a);
+            };
+            const onAbort = () => settle({ cancelled: true });
+            ctrl.signal.addEventListener('abort', onAbort, { once: true });
+            run.pendingConfirm = { text: req.text, ts: new Date().toISOString() };
+            void this.deps.stores.runs.update(run);
+            if (!opts.onConfirmRequest) {
+              settle({ cancelled: true });
+              return;
+            }
+            opts.onConfirmRequest({
+              runId: run.id,
+              ...req,
+              accept: (payload) => {
+                const answer: ConfirmAnswer = {
+                  ...(payload?.picks?.length ? { picks: payload.picks } : {}),
+                  ...(payload?.instructions?.trim() ? { instructions: payload.instructions.trim() } : {}),
+                };
+                recordChoice(answer);
+                settle(answer);
+              },
+              cancel: () => {
+                recordChoice({ cancelled: true });
+                settle({ cancelled: true });
+              },
+            });
+          }),
         tools,
       });
 
       if (ctrl.signal.aborted) throw new DOMException('The operation was aborted.', 'AbortError');
       run.agentSummary = result.summary;
+
+      // HTML 报表自检：修掉内联脚本里的裸换行（修不好就保持原样，不挡收工）
+      await autoFixHtmlOutputs(workspace);
 
       // 先看取消：用户点了停止，就不要再把产出搬进项目树。
       const beforeLand = await this.deps.stores.runs.get(run.id).catch(() => null);
@@ -749,6 +999,175 @@ export class RunService {
       }
       run.status = 'done';
       const ended = takeState();
+      if (ended?.turnEnd === 'max-tokens' || ended?.turnEnd === 'error') run.turnEnd = ended.turnEnd;
+    } catch (e) {
+      if (ctrl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) {
+        run.status = 'cancelled';
+        run.error = '已取消';
+      } else {
+        run.status = 'failed';
+        run.error = e instanceof Error ? e.message : String(e);
+        const norm = normalizeError(e);
+        run.errorCode = norm.code;
+        if (norm.params) run.errorParams = norm.params as Record<string, string | number>;
+      }
+      await this.deps.stores.runs.update(run).catch(() => undefined);
+      throw e;
+    } finally {
+      this.runCancellations.delete(run.id);
+      await this.deps.stores.runs.update(run).catch(() => undefined);
+    }
+    return run;
+  }
+
+  /**
+   * **伴随窗的一轮**：与主面板同一套本地 Agent 循环（工具卡、确认窗、选择回显），
+   * 只是 `python` 工具不跑在会话工作区，而是**在用户已打开的那份文件实例上执行**。
+   *
+   * 不备料、不落树：伴随窗的输入就是"用户此刻开着的那份"（快照进上下文），
+   * 修改由 `execute` 就地完成；新文件由调用方自行登记。
+   */
+  async sendCompanionTurn(opts: {
+    projectId: string;
+    sessionId: string;
+    routing: { agent: AiEndpoint; vision?: AiEndpoint };
+    text: string;
+    /** 已打开文件的路径（只用于提示词与展示） */
+    path: string;
+    /** 打开文件的当前内容快照（Markdown 文本） */
+    snapshot: string;
+    /** 在已打开的 Office/WPS 实例上执行 python（由页面注入 realExecOnOpenFile） */
+    execute: (code: string) => Promise<{ ok: boolean; code?: number | null; stdout?: string; stderr?: string; message?: string }>;
+    onState?: (s: AgentSessionState) => void;
+    onRun?: (run: RunRecord) => void;
+    onConfirmRequest?: (req: ConfirmRequest) => void;
+    onApprovalRequest?: (req: ApprovalRequest) => void;
+    language?: string;
+  }): Promise<RunRecord> {
+    const workspace = this.workspaceOf(opts.sessionId);
+    await ensureDir(IPC_STAGE_FS, workspace);
+    await clearWorkspace(IPC_STAGE_FS, workspace);
+
+    const run: RunRecord = {
+      id: crypto.randomUUID(),
+      projectId: opts.projectId,
+      sessionId: opts.sessionId,
+      status: 'running',
+      mode: 'agent',
+      inputFileIds: [],
+      outputs: [],
+      createdAt: new Date().toISOString(),
+    } as RunRecord;
+    await this.deps.stores.runs.create(run);
+    opts.onRun?.(run);
+
+    const ctrl = new AbortController();
+    this.runCancellations.set(run.id, ctrl);
+    let lastState: AgentSessionState | null = null;
+
+    const tools = {
+      list: async () => ['（伴随窗：文件快照已在上文，直接用 python 操作已打开的文件）'],
+      read: async (): Promise<string> => {
+        throw new Error('伴随窗不读工作区文件：内容快照已在上文，直接用 python 操作已打开的文件');
+      },
+      write: async (): Promise<void> => {
+        throw new Error('伴随窗不写工作区文件：修改请用 python 在已打开的文件上执行');
+      },
+      makeExcel: async (): Promise<void> => {
+        throw new Error('伴随窗不在工作区生成文件：需要新文件请用 python 在打开文件的目录里生成');
+      },
+      runPython: async (code: string) => opts.execute(code),
+    };
+
+    try {
+      const result = await runLocalAgent({
+        sessionId: opts.sessionId,
+        endpoint: opts.routing.agent,
+        vision: opts.routing.vision,
+        workspace,
+        files: [],
+        text:
+          `【伴随窗】你在用户的 Office/WPS 已打开文件的伴生窗口里。文件名：${opts.path}\n` +
+          (opts.snapshot ? `当前内容快照：\n${opts.snapshot}\n` : '') +
+          `用户需求：${opts.text}\n` +
+          `（代码通过 realExecOnOpenFile 在已打开实例上执行：表格用 app/wb/ws，文档用 doc，演示用 prs/slide；` +
+          `不要用文件路径读写，不要 present 工作区文件。）`,
+        language: opts.language,
+        signal: ctrl.signal,
+        onState: (s) => {
+          lastState = s;
+          run.agentTrace = s.tools.map((t, i) => ({
+            seq: i + 1,
+            tool: t.name,
+            args: t.args,
+            status: t.status,
+            ...(t.result ? { markdown: t.result } : {}),
+            ts: new Date().toISOString(),
+          }));
+          opts.onState?.(s);
+        },
+        onApproval: (req) =>
+          new Promise<ApprovalOutcome>((resolve) => {
+            if (!opts.onApprovalRequest) {
+              resolve('cancelled');
+              return;
+            }
+            opts.onApprovalRequest({
+              runId: run.id,
+              toolName: req.toolName,
+              reason: req.reason,
+              displayReason: req.displayReason,
+              answer: resolve,
+            });
+          }),
+        onConfirm: (req) =>
+          new Promise<ConfirmAnswer>((resolve) => {
+            const recordChoice = (a: ConfirmAnswer) => {
+              run.turnChoices ??= [];
+              run.turnChoices.push({ ...a, step: lastState?.step, ts: new Date().toISOString() } as (typeof run.turnChoices)[number]);
+              void this.deps.stores.runs.update(run);
+            };
+            let settled = false;
+            const settle = (a: ConfirmAnswer) => {
+              if (settled) return;
+              settled = true;
+              ctrl.signal.removeEventListener('abort', onAbort);
+              run.pendingConfirm = undefined;
+              void this.deps.stores.runs.update(run);
+              resolve(a);
+            };
+            const onAbort = () => settle({ cancelled: true });
+            ctrl.signal.addEventListener('abort', onAbort, { once: true });
+            run.pendingConfirm = { text: req.text, ts: new Date().toISOString() };
+            void this.deps.stores.runs.update(run);
+            if (!opts.onConfirmRequest) {
+              settle({ cancelled: true });
+              return;
+            }
+            opts.onConfirmRequest({
+              runId: run.id,
+              ...req,
+              accept: (payload) => {
+                const answer: ConfirmAnswer = {
+                  ...(payload?.picks?.length ? { picks: payload.picks } : {}),
+                  ...(payload?.instructions?.trim() ? { instructions: payload.instructions.trim() } : {}),
+                };
+                recordChoice(answer);
+                settle(answer);
+              },
+              cancel: () => {
+                recordChoice({ cancelled: true });
+                settle({ cancelled: true });
+              },
+            });
+          }),
+        tools,
+      });
+
+      if (ctrl.signal.aborted) throw new DOMException('The operation was aborted.', 'AbortError');
+      run.agentSummary = result.summary;
+      run.status = 'done';
+      const ended = lastState as AgentSessionState | null;
       if (ended?.turnEnd === 'max-tokens' || ended?.turnEnd === 'error') run.turnEnd = ended.turnEnd;
     } catch (e) {
       if (ctrl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) {
@@ -813,7 +1232,13 @@ export class RunService {
                   return st ? { relPath: rel, size: st[0] } : null
                 }),
               )            ).filter((o): o is { relPath: string; size: number } => o !== null)
-          : await listWorkspaceOutputs(IPC_LAND_FS, workspace);
+          : (await listWorkspaceOutputs(IPC_LAND_FS, workspace)).filter(
+              // 没声明 present 时的兜底：中间数据/资产不落进项目树（_work/、assets/、裸 JSON）
+              (o) =>
+                !o.relPath.startsWith('_work/') &&
+                !o.relPath.startsWith('assets/') &&
+                !/\.json$/i.test(o.relPath),
+            );
         const items: ProjectFileItem[] = [];
         for (const o of outs) {
           // relPath 用 `/` 分隔，落盘要还原成平台分隔符

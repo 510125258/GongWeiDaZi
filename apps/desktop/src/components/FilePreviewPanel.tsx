@@ -1,13 +1,22 @@
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { App, Button, Empty, Tooltip } from 'antd'
-import { FileExcelOutlined, FilePptOutlined, FileWordOutlined } from '@ant-design/icons'
+import { FileExcelOutlined, FilePptOutlined, FileWordOutlined, RobotOutlined } from '@ant-design/icons'
 import {
   projectFileContentUrl,
   type ProjectFileItem,
   type ProjectGroup,
 } from '@gongweidazi/local-api'
 import { isHtmlDocKind, isHtmlDocName, isICanvasKind, isICanvasName } from '@gongweidazi/shared'
-import { b64ToArrayBuffer, convertLegacyBytes, detectOfficeApps, legacyTargetOf, realOpenOfficeFile } from '../client-api'
+import {
+  b64ToArrayBuffer,
+  convertLegacyBytes,
+  detectOfficeApps,
+  hideCompanionWindow,
+  legacyTargetOf,
+  openCompanionWindow,
+  realOpenOfficeFile,
+} from '../client-api'
+import { lazyUnlisten } from '../lib/tauri-listen'
 import { getOrchestration } from '../orchestration'
 import type { OfficeEngine, OfficeEngines } from '../lib/office-client'
 import { TextViewer } from './TextViewer'
@@ -148,6 +157,8 @@ const LazyPdfPreview = forwardRef<PreviewToolHandle, Omit<React.ComponentProps<P
   const [pendingOpen, setPendingOpen] = useState<OfficeEngine | null>(null)
   /** 当前文件已真实打开的引擎（打开成功才置位；引擎关闭/切文件复位） */
   const [openedEngine, setOpenedEngine] = useState<OfficeEngine | null>(null)
+  /** 伴生 AI 小窗是否可见（主窗/伴生窗独立 webview，经 Tauri 事件同步） */
+  const [companionVisible, setCompanionVisible] = useState(false)
   /** 版本历史弹窗开关 */
   const [versionOpen, setVersionOpen] = useState(false)
   /** 回滚后重载计数：进加载 useEffect 依赖，强制重新拉取内容 */
@@ -571,6 +582,17 @@ const LazyPdfPreview = forwardRef<PreviewToolHandle, Omit<React.ComponentProps<P
     }
   }, [isOfficeView, file.id])
 
+  // 伴生窗显示/隐藏事件（Rust open / hide / blank 广播；主窗与伴生窗是独立 webview）
+  useEffect(
+    () =>
+      lazyUnlisten(() =>
+        import('@tauri-apps/api/event').then(({ listen }) =>
+          listen<boolean>('companion-visible-changed', (e) => setCompanionVisible(e.payload === true)),
+        ),
+      ),
+    [],
+  )
+
   // 引擎存活轮询：用户关掉 Excel/WPS 后复位按钮（连续两次判假才复位，避免瞬时 COM 忙误判）
   useEffect(() => {
     if (!openedEngine) return
@@ -586,7 +608,11 @@ const LazyPdfPreview = forwardRef<PreviewToolHandle, Omit<React.ComponentProps<P
           return
         }
         fails += 1
-        if (fails >= 2) setOpenedEngine(null)
+        if (fails >= 2) {
+          setOpenedEngine(null)
+          setCompanionVisible(false)
+          void hideCompanionWindow().catch(() => undefined)
+        }
       } catch {
         /* 轮询失败忽略 */
       }
@@ -604,13 +630,33 @@ const LazyPdfPreview = forwardRef<PreviewToolHandle, Omit<React.ComponentProps<P
     setPendingOpen(null)
   }, [file.id])
 
-  /** 用本机 Excel/WPS 打开文件（真实预览，COM）。 */
+  /** 用本机 Excel/WPS 打开文件（真实预览，COM），成功后打开伴生 AI 小窗。 */
   const realOpen = (app: OfficeEngine) => {
     setPendingOpen(app)
     realOpenOfficeFile(file, app)
-      .then(() => setOpenedEngine(app))
+      .then(() => {
+        setOpenedEngine(app)
+        setCompanionVisible(true)
+        openCompanionWindow(app, file.path, projectId, file.group ?? '').catch(() => {
+          setCompanionVisible(false)
+          message.error(t('companion.openFailed', { defaultValue: '打开 AI 助手失败' }))
+        })
+      })
       .catch(() => message.error(t('preview.realOpenFailed', { name: file.name })))
       .finally(() => setPendingOpen(null))
+  }
+
+  /** 打开伴生 AI 小窗（当前文件已在 Excel/WPS 打开且窗口未显示时可开） */
+  const openAiCompanion = () => {
+    if (!openedEngine) {
+      message.info(t('companion.openFirst', { defaultValue: '请先用 Excel/WPS 打开文件' }))
+      return
+    }
+    setCompanionVisible(true)
+    openCompanionWindow(openedEngine, file.path, projectId, file.group ?? '').catch(() => {
+      setCompanionVisible(false)
+      message.error(t('companion.openFailed', { defaultValue: '打开 AI 助手失败' }))
+    })
   }
 
   /** 这份文件属于办公三族的哪一族（决定"用哪个应用打开"）；不是 office 就是 null。 */
@@ -655,6 +701,14 @@ const LazyPdfPreview = forwardRef<PreviewToolHandle, Omit<React.ComponentProps<P
             : t(key, { app: name, defaultValue: '用 {{app}} 打开' })
   const msTitle = appInfo ? openTitle(appInfo.msName, officeApps?.[appInfo.msAvail] === true, appInfo.msTitleKey) : ''
   const wpsTitle = appInfo ? openTitle(appInfo.wpsName, officeApps?.[appInfo.wpsAvail] === true, appInfo.wpsTitleKey) : ''
+  const aiTitle = companionVisible
+    ? t('preview.aiOpened', { defaultValue: 'AI 伴随窗已打开' })
+    : openedEngine
+      ? t('preview.aiOpen', { defaultValue: '打开 AI 伴随窗' })
+      : t('preview.aiOpenFirst', {
+          app: appInfo?.msName ?? 'Excel',
+          defaultValue: '请先用 {{app}}/WPS 打开文件',
+        })
 
   return (
     <div ref={areaRef} className="preview-area">
@@ -733,6 +787,18 @@ const LazyPdfPreview = forwardRef<PreviewToolHandle, Omit<React.ComponentProps<P
                 onClick={() => realOpen('wps')}
               >
                 WPS
+              </Button>
+            </span>
+          </Tooltip>
+          <Tooltip placement="left" title={aiTitle}>
+            <span>
+              <Button
+                className="preview-real-open-btn-ai"
+                icon={<RobotOutlined />}
+                disabled={companionVisible}
+                onClick={openAiCompanion}
+              >
+                AI
               </Button>
             </span>
           </Tooltip>

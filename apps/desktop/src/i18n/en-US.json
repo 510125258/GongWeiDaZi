@@ -26,7 +26,8 @@
     "modelConfig": "Model settings",
     "tools": "Toolbox",
     "pointsLeft": "{{points}} credits left",
-    "aiSettings": "AI Settings"
+    "aiSettings": "AI Settings",
+    "settings": "Settings"
   },
   "account": {
     "oldPassword": "Current Password",
@@ -3562,9 +3563,11 @@
       "echoPickOne": "- {{item}}",
       "hintMulti": "Multiple choices (add your own if something is missing)",
       "hintSingle": "Pick one",
+      "hintTheme": "Pick a theme (or let AI decide)",
       "notePlaceholder": "You can also just describe what you want (optional)",
       "removeAdded": "Remove",
       "submitPick": "Continue with this",
+      "submitStart": "Start",
       "title": "Please confirm"
     },
     "interrupted": {
@@ -5699,25 +5702,17 @@
   },
   "aiSettings": {
     "title": "AI Settings",
-    "subtitle": "Configure any OpenAI-compatible endpoint (DeepSeek, OpenAI, a self-hosted gateway, ...). The assistant calls it directly; there is no relay server.",
     "baseUrl": "Base URL",
-    "baseUrlHint": "Enter the /v1 level, e.g. https://api.deepseek.com/v1 (without /chat/completions).",
     "baseUrlRequired": "Please enter the endpoint URL",
     "apiKey": "API Key",
-    "apiKeyHint": "Stored locally only. Leave empty if your gateway does not require a key.",
-    "model": "Chat model",
-    "modelHint": "e.g. deepseek-chat / gpt-4o / qwen-plus",
+    "model": "Model name",
     "modelRequired": "Please enter a model name",
-    "visionModel": "Vision model (optional)",
-    "visionModelHint": "Required for reading images/scans, e.g. qwen-vl-max. Leave empty to disable image input.",
     "save": "Save",
     "test": "Test connection",
     "testOk": "Connected",
     "clear": "Clear",
     "cleared": "AI configuration cleared",
     "saved": "Saved",
-    "privacy": "Privacy: settings stay on this machine. Requests go straight to the endpoint you configured; this app hosts no relay and never uploads your files.",
-    "needConfig": "Configure a remote AI endpoint in AI Settings first",
-    "needVision": "Configure a vision model in AI Settings first"
+    "needConfig": "Configure a remote AI endpoint in AI Settings first"
   }
 }

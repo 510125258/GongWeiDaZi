@@ -22,6 +22,18 @@
         "center": true,
         "devtools": false,
         "dragDropEnabled": false
+      },
+      {
+        "label": "companion",
+        "title": "工位搭子 AI 助手",
+        "width": 420,
+        "height": 640,
+        "resizable": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "visible": false,
+        "url": "index.html#/companion",
+        "devtools": false
       }
     ],
     "security": {

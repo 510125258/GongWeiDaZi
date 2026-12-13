@@ -255,6 +255,7 @@ pub fn run() {
                 data_dir: data_dir.to_str().unwrap().to_string(),
                 files_dir: files_dir.to_str().unwrap().to_string(),
                 default_data_dir: default_data_dir.to_str().unwrap().to_string(),
+                companion_ctx: Mutex::new(None),
             });
 
             // 主线程看门狗：把「白屏卡死」的判据搬进进程自己（心跳 / 卡死自述 / 命令日志），见 watchdog.rs。
@@ -278,6 +279,12 @@ pub fn run() {
             commands::sidecar_healthy,
             commands::sidecar_wait_healthy,
             commands::notify_project_files_changed,
+            commands::open_companion_window,
+            commands::get_companion_context,
+            commands::set_companion_context,
+            commands::clear_companion_context,
+            commands::companion_blank,
+            commands::hide_companion_window,
             commands::db_create,
             commands::db_get,
             commands::db_update,

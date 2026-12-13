@@ -10,10 +10,8 @@ export interface AiConfig {
   baseUrl: string;
   /** API Key；自建网关可留空 */
   apiKey: string;
-  /** 对话/工具模型名 */
+  /** 模型名（对话、工具、识图共用这一个） */
   model: string;
-  /** 识图模型名（可选；不填则不支持读图） */
-  visionModel?: string;
 }
 
 const CONFIG_KEY = 'gongweidazi_ai_config';
@@ -35,7 +33,6 @@ export function readAiConfig(): AiConfig | null {
       baseUrl,
       model,
       apiKey: (parsed.apiKey ?? '').trim(),
-      visionModel: (parsed.visionModel ?? '').trim() || undefined,
     };
   } catch {
     return null;
@@ -50,7 +47,6 @@ export function saveAiConfig(config: AiConfig): void {
         baseUrl: normalizeBaseUrl(config.baseUrl),
         apiKey: config.apiKey.trim(),
         model: config.model.trim(),
-        visionModel: config.visionModel?.trim() || undefined,
       }),
     );
   } catch {

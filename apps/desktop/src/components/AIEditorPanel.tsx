@@ -41,6 +41,10 @@ import { downloadProjectFile, downloadProjectFileBatch } from '../lib/fileDownlo
 import { parseToCsv } from '../lib/paste-import'
 import { i18n } from '../i18n'
 import { AiConfigMissingError, getLlmRouting } from '../lib/llm-routing'
+import type { ConfirmRequest } from '../lib/confirm'
+import type { ApprovalRequest } from '../lib/approval'
+import { ConfirmModal } from './chat/ConfirmModal'
+import { ApprovalModal } from './chat/ApprovalModal'
 import { useStickToBottom } from '../lib/stick-to-bottom'
 import { TREE_DRAG_MIME, fileIdsFromDrop } from '../lib/file-drag'
 import { assistantSessionSuffixes } from '../lib/ai-session-name'
@@ -474,6 +478,10 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
    * 所以它**不需要轮询**（方案 §2.7 的边界就挂在 `turn/end` + `session.status: idle` 上）。
    */
   const [agentStates, setAgentStates] = useState<Record<string, AgentSessionState>>({})
+  /** 模型请求关键节点确认时的弹窗请求（非空 = 展示确认窗） */
+  const [confirmReq, setConfirmReq] = useState<ConfirmRequest | null>(null)
+  /** 模型申请授权时的弹窗请求（非空 = 展示授权窗） */
+  const [approvalReq, setApprovalReq] = useState<ApprovalRequest | null>(null)
   /** 当前会话引用的 runId 集合（会话隔离：其它会话的 run 不参与本会话的待确认判定/修订重定向，
    *  避免「旧会话的 pendingConfirm run」把新会话输入的新需求误判成对旧 run 的方案修订、消息串到新会话） */
   const sessionRunIds = useMemo(() => new Set(messages.map((m) => m.runId).filter(Boolean) as string[]), [messages])
@@ -1051,12 +1059,8 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
         routing = await getLlmRouting({ vision: wantsVision })
       } catch (e) {
         if (e instanceof AiConfigMissingError) {
-          message.error(
-            e.role === 'vision'
-              ? t('aiSettings.needVision', { defaultValue: '请先在「AI 设置」填写识图模型名' })
-              : t('aiSettings.needConfig', { defaultValue: '请先在「AI 设置」配置远程 AI 接口' }),
-          )
-          window.location.hash = '#/ai-settings'
+          message.error(t('aiSettings.needConfig', { defaultValue: '请先在「AI 设置」配置远程 AI 接口' }))
+          window.dispatchEvent(new Event('gongweidazi:open-ai-settings'))
           return
         }
         throw e
@@ -1071,6 +1075,8 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
         templateFileIds: selectedTemplateFiles.map((f) => f.id),
         ...(extraInputs?.length ? { extraInputs } : {}),
         language: i18n.language || 'zh-CN',
+        onConfirmRequest: setConfirmReq,
+        onApprovalRequest: setApprovalReq,
         onRun: (run) => {
           runId = run.id
           appendMsg({
@@ -1165,6 +1171,7 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
         const r = await cancelRun(projectId, runId)
         setRuns((prev) => ({ ...prev, [runId]: r }))
         setRunning(false)
+        setConfirmReq((cur) => (cur?.runId === runId ? null : cur))
         if (hadConfirm) {
           const curMsg = messages.filter((m) => m.runId === runId && !m.confirmSnapshot).slice(-1)[0]
           if (curMsg) {
@@ -1335,6 +1342,17 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
               isLastMsg ? () => void handleSend(t(TRUNCATED_PROMPT_KEY, { defaultValue: TRUNCATED_PROMPT_DEFAULT })) : undefined
             }
           />
+          {/* 关键节点确认：与 SheetPilot 一致，**画在它自己那一轮的气泡里**（只认本 run 的那一次） */}
+          <ConfirmModal
+            req={run.id === confirmReq?.runId ? confirmReq : null}
+            onDone={() => setConfirmReq(null)}
+            onCancelRun={() => {
+              const req = confirmReq
+              if (req) void handleCancelRun(req.runId, req.text)
+            }}
+          />
+          {/* 通用授权窗：与 SheetPilot 一致，不按 run 过滤（一个入口同时只可能挂一个审批） */}
+          <ApprovalModal req={approvalReq} onDone={() => setApprovalReq(null)} />
         </div>,
       )
     }
@@ -2196,6 +2214,7 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
           autoFocus
         />
       </Modal>
+
     </div>
   )
 })

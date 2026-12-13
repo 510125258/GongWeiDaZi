@@ -2,6 +2,19 @@ use crate::db::Db;
 use crate::sidecar::Sidecar;
 use std::collections::HashMap;
 
+/// 伴生 AI 窗口当前操作的工作簿上下文（main 打开时写入，companion 挂载时读取）
+#[derive(Clone, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CompanionContext {
+    pub engine: String,
+    /// 磁盘存储路径（树镜像存储 = 原名）
+    pub path: String,
+    /// 所属项目 id（写入 VBA 转 .xlsm 后平级注册进项目树需要）
+    pub project_id: String,
+    /// 所属分组 id（缺省空 = 根级；平级注册用）
+    pub group: String,
+}
+
 /// Tauri 全局状态：SQLite + sidecar（setup 时初始化）
 pub struct AppState {
     pub db: Db,
@@ -11,6 +24,8 @@ pub struct AppState {
     pub files_dir: String,
     /// 默认数据目录（app_data_dir；paths.json 所在，永不移动）
     pub default_data_dir: String,
+    /// 伴生 AI 窗口上下文（引擎 + 已打开工作簿绝对路径）
+    pub companion_ctx: std::sync::Mutex<Option<CompanionContext>>,
 }
 
 /// 通用 HTTP POST/GET（reqwest 直连，绕开 tauri-plugin-http 的 scope 配置）。
@@ -718,3 +733,189 @@ pub fn notify_project_files_changed(app: tauri::AppHandle, project_id: String) -
     let _ = app.emit("project-files-changed", project_id);
     Ok(())
 }
+/// 打开「伴生 AI」小窗（幂等）：记录上下文 → 显示/置前配置窗口 → dev 下导航到 vite 的 #/companion。
+/// 引擎关闭时小窗被真实关闭（win.close 销毁）；此处再次打开 → 主线程重建并轮询等待窗口就绪（防竞态白屏）。
+/// 伴生窗认的引擎名。**三族扩开之后多了 `word`/`ppt`**（2026-10-02）——
+/// 这两处校验漏改过一次：点 docx/pptx 那颗按钮时命令直接被拒，界面报「打开 AI 助手失败」
+/// （与 sidecar 那边 `engine 必须是 excel/wps` 是同一个漏法，两边都要认四值）。
+fn companion_engine_ok(engine: &str) -> bool {
+    matches!(engine, "excel" | "word" | "ppt" | "wps")
+}
+
+/// 伴生窗标题上的应用名：**MS 侧三族一律 `Office`**（用户口径 2026-10-02：名称固定为 Office），
+/// WPS 侧照旧。
+fn companion_app_name(engine: &str) -> &'static str {
+    if engine == "wps" { "WPS" } else { "Office" }
+}
+
+/// 打开伴随小窗。
+///
+/// ⚠️ **本命令必须是 async**：Tauri 里**同步命令跑在主线程**，而下面会建窗——WebView2 控制器
+/// 初始化会跑一段**嵌套消息循环**。在主线程里做这件事，一旦它不返回，整个应用的事件循环就停摆：
+/// 现象是「**页面还在渲染、系统消息还有回应，但所有 IPC（同步与异步）全无响应**」
+/// （2026-10-05 三次"白屏卡死"就是这个形状）。改 async 后本命令在线程池上跑，
+/// 窗口 API 自己会派发到主线程，主线程只负责那一小段。
+#[tauri::command]
+pub async fn open_companion_window(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, AppState>,
+    engine: String,
+    path: String,
+    project_id: String,
+    group: String,
+) -> Result<(), String> {
+    if !companion_engine_ok(&engine) {
+        return Err("engine 必须是 excel/word/ppt/wps 之一".into());
+    }
+    // 检测上下文是否变更（引擎/文件切换、或首次/重开）——变更时强制伴生窗重挂载读取最新上下文
+    let changed = {
+        let lock = state.companion_ctx.lock().unwrap();
+        lock.as_ref()
+            .map(|c| c.engine != engine || c.path != path)
+            .unwrap_or(true)
+    };
+    *state.companion_ctx.lock().unwrap() = Some(CompanionContext {
+        engine: engine.clone(),
+        path: path.clone(),
+        project_id: project_id.clone(),
+        group: group.clone(),
+    });
+    // 窗口标题 = 应用名 · 文件名
+    let app_name = companion_app_name(&engine);
+    let file_name = std::path::Path::new(&path)
+        .file_name()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let title = format!("{app_name} · {file_name}");
+
+    use tauri::Manager;
+    let win = match app.get_webview_window("companion") {
+        Some(win) => win,
+        None => {
+            // 窗口意外销毁（极少）→ 重建。
+            // ⚠️ 旧写法是 `run_on_main_thread(建窗)` + 在这里**轮询等它出现**——**等不到**：
+            //    本命令当时是同步的、就跑在主线程上，而主线程正被这个轮询循环占着，
+            //    它自己派发出去的建窗任务根本没机会执行（实测白等 2s 才报"重建超时"）。
+            //    现在直接调 builder：Tauri 会把窗口创建派发到主线程，本命令（已 async）在线程池上等它。
+            let url = tauri::WebviewUrl::App("index.html#/companion".into());
+            // ⚠️ 从这里建窗拿到的是 **builder 的默认值**，不是 tauri.conf.json 里 `companion` 那份配置 ——
+            //    少写一项就少一项。实测漏了 `decorations(false)`：伴随窗被真实关闭后重建出来的那个
+            //    **带上了一条原生标题栏**（用户报的现象；窗口高 679 = 本来的 649 + 标题栏 30px，
+            //    同时 `always_on_top` 也一起丢了）。改那份配置时**两处一起改**：
+            //    `tauri.conf.json` 的 `app.windows` + 这里。
+            //    注意 `devtools` 的 builder 默认是**开**的，而配置写的是 false，所以这一项也不能省。
+            tauri::WebviewWindowBuilder::new(&app, "companion", url)
+                .title(title.clone())
+                .inner_size(420.0, 640.0)
+                .resizable(true)
+                .decorations(false)
+                .always_on_top(true)
+                .visible(false)
+                .devtools(false)
+                .build()
+                .map_err(|e| format!("重建伴生窗失败：{e}"))?
+        }
+    };
+    let _ = win.set_title(&title);
+    // 伴生窗绑定：设置上下文后通知页面重读（事件驱动，避免导航/reload 破坏 custom protocol IPC）。
+    // about:blank（引擎死亡被清空）或 dev 下仍在内嵌旧 frontendDist → 导航回伴生 URL（dev 指 vite，确保跑当前代码）。
+    // ⚠️ 导航判据看**窗口自己的状态**（blank / 不在 dev server），**不要看 `changed`**：
+    //    窗口被销毁后重建时上下文并没变（`changed == false`），旧代码于是**不导航**——新窗口
+    //    永远停在 about:blank，用户看到一个**白窗**，而且此后每次重开都不导航、再也回不来。
+    //    （上下文变更本身由下面那条 `companion-context-changed` 事件驱动页面重读，不依赖导航。）
+    let cur = win.url().map(|u| u.as_str().to_string()).unwrap_or_default();
+    let is_blank = cur.starts_with("about:blank");
+    let on_dev = cur.starts_with("http://localhost:1420") || cur.starts_with("http://127.0.0.1:1420");
+    let _ = changed; // 上下文变没变只影响"是否重读"，由事件负责；导航只看窗口状态
+    if is_blank || (cfg!(debug_assertions) && !on_dev) {
+        let url = if cfg!(debug_assertions) { "http://localhost:1420/index.html#/companion" } else { "tauri://localhost/index.html#/companion" };
+        let _ = win.navigate(url.parse().unwrap());
+    }
+    // dev：伴生窗常落在内嵌旧 frontendDist（setup 期导航对隐藏窗无效、被初始加载覆盖）→
+    // 开窗时若不在 dev server 就导航过去，保证跑到当前 vite 代码（含 HMR/埋点）。已在 dev server 则跳过，
+    // 避免每次开窗都整页重载丢会话（context 刷新走下方 companion-context-changed 事件）。
+    // （dev 下"不在 dev server 就导航过去"这条已在上面按窗口状态统一处理，不再重复。）
+    let _ = win.show();
+    let _ = win.set_focus();
+    // 主窗监听该事件同步 AI 按钮可用态（主窗/伴生窗独立 webview，JS window 事件互不相通）
+    use tauri::Emitter;
+    // 无条件通知重读上下文：手动关闭（×）只置 closing=true 隐藏内容、窗口未销毁、React 不重挂载——
+    // 同文件重开时 changed=false 不进上面导航分支，不发此事件页面就永远停在 closing 隐藏态（白屏）。
+    let _ = app.emit("companion-context-changed", ());
+    let _ = app.emit("companion-visible-changed", true);
+    Ok(())
+}
+
+/// 伴生窗口挂载时读取当前操作的工作簿上下文
+#[tauri::command]
+pub fn get_companion_context(
+    state: tauri::State<'_, AppState>,
+) -> Result<Option<CompanionContext>, String> {
+    Ok(state.companion_ctx.lock().unwrap().clone())
+}
+
+/// 伴生窗绑定文件变更（如生成 .xlsm 后指向新文件）——更新持久上下文 + 窗口标题，不导航不重挂载
+#[tauri::command]
+pub fn set_companion_context(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, AppState>,
+    engine: String,
+    path: String,
+    project_id: String,
+    group: String,
+) -> Result<(), String> {
+    if !companion_engine_ok(&engine) {
+        return Err("engine 必须是 excel/word/ppt/wps 之一".into());
+    }
+    *state.companion_ctx.lock().unwrap() = Some(CompanionContext {
+        engine: engine.clone(),
+        path: path.clone(),
+        project_id,
+        group,
+    });
+    // 同步窗口标题 = 应用名 · 文件名
+    use tauri::Manager;
+    if let Some(win) = app.get_webview_window("companion") {
+        let app_name = companion_app_name(&engine);
+        let file_name = std::path::Path::new(&path)
+            .file_name()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let _ = win.set_title(&format!("{app_name} · {file_name}"));
+    }
+    Ok(())
+}
+
+/// 引擎关闭时清空伴生上下文（下次 real-open 视为变更，强制伴生窗重挂载）
+#[tauri::command]
+pub fn clear_companion_context(state: tauri::State<'_, AppState>) -> Result<(), String> {
+    *state.companion_ctx.lock().unwrap() = None;
+    Ok(())
+}
+
+/// 伴生窗引擎死亡时：隐藏窗口（视觉关闭）。不导航 about:blank——blank 会把 WebView 导航弄坏，重开无法回 #/companion。
+/// 重开时由 open_companion_window 的 eval(location.reload()) 强制重挂载读取最新上下文。
+#[tauri::command]
+pub fn companion_blank(app: tauri::AppHandle, _state: tauri::State<'_, AppState>) -> Result<(), String> {
+    use tauri::Manager;
+    if let Some(win) = app.get_webview_window("companion") {
+        let _ = win.hide();
+    }
+    // 引擎死亡 → 伴生窗隐藏 → 通知主窗 AI 按钮恢复可用
+    use tauri::Emitter;
+    let _ = app.emit("companion-visible-changed", false);
+    Ok(())
+}
+
+/// 用户点关闭：隐藏伴生窗（保留 webview 内存态，重开可恢复会话）+ 通知主窗 AI 按钮恢复可用
+#[tauri::command]
+pub fn hide_companion_window(app: tauri::AppHandle) -> Result<(), String> {
+    use tauri::Manager;
+    if let Some(win) = app.get_webview_window("companion") {
+        let _ = win.hide();
+    }
+    use tauri::Emitter;
+    let _ = app.emit("companion-visible-changed", false);
+    Ok(())
+}
+

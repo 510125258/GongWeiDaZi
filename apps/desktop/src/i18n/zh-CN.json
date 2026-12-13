@@ -26,7 +26,8 @@
     "modelConfig": "模型配置",
     "tools": "工具箱",
     "pointsLeft": "剩 {{points}} 积分",
-    "aiSettings": "AI 设置"
+    "aiSettings": "AI 设置",
+    "settings": "设置"
   },
   "account": {
     "oldPassword": "当前密码",
@@ -3585,9 +3586,11 @@
       "echoPickOne": "· {{item}}",
       "hintMulti": "可多选（不够就自己加一项）",
       "hintSingle": "选一个",
+      "hintTheme": "挑一套主题（不挑就让 AI 自己定）",
       "notePlaceholder": "也可以直接说要求（可留空）",
       "removeAdded": "删掉",
       "submitPick": "按选择继续",
+      "submitStart": "开始执行",
       "title": "需要你确认"
     },
     "interrupted": {
@@ -5923,25 +5926,17 @@
   },
   "aiSettings": {
     "title": "AI 设置",
-    "subtitle": "填写任意 OpenAI 兼容接口（如 DeepSeek、OpenAI、自建网关）。AI 助手会直接请求该地址，不经过任何中转服务器。",
     "baseUrl": "接口地址（Base URL）",
-    "baseUrlHint": "填到 /v1 这一层，例如 https://api.deepseek.com/v1；不要带 /chat/completions。",
     "baseUrlRequired": "请填写接口地址",
     "apiKey": "API Key",
-    "apiKeyHint": "只保存在本机；自建网关不需要密钥时可留空。",
-    "model": "对话模型名",
-    "modelHint": "例如 deepseek-chat / gpt-4o / qwen-plus。",
+    "model": "模型名称",
     "modelRequired": "请填写模型名",
-    "visionModel": "识图模型名（可选）",
-    "visionModelHint": "需要让 AI 读取图片/扫描件时填写能看图的模型，例如 qwen-vl-max；留空则不支持读图。",
     "save": "保存",
     "test": "测试连接",
     "testOk": "连接成功",
     "clear": "清除配置",
     "cleared": "已清除 AI 配置",
     "saved": "已保存",
-    "privacy": "隐私：配置只存在本机；调用直接发往你填写的接口地址，本应用没有中转服务器，也不会上传你的文件。",
-    "needConfig": "请先在「AI 设置」配置远程 AI 接口",
-    "needVision": "请先在「AI 设置」填写识图模型名"
+    "needConfig": "请先在「AI 设置」配置远程 AI 接口"
   }
 }

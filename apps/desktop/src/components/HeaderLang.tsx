@@ -1,4 +1,4 @@
-import { GlobalOutlined } from '@ant-design/icons'
+import { DownOutlined, GlobalOutlined } from '@ant-design/icons'
 import { Dropdown } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { getUiLang, setUiLang, SUPPORTED_UI_LANGS, type UiLang } from '../i18n'
@@ -33,6 +33,7 @@ export function HeaderLang() {
       >
         <GlobalOutlined />
         <span>{LABELS[current]}</span>
+        <DownOutlined style={{ fontSize: 9, color: '#8c8c8c' }} />
       </button>
     </Dropdown>
   )

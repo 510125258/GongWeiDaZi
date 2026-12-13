@@ -341,6 +341,46 @@ export async function readOpenFileSnapshot(
   return o.office.snapshot(engine, path, maxRows);
 }
 
+/** 打开「伴生 AI」小窗（记录 engine+path+项目上下文；窗口已存在则置前，不重复创建） */
+export async function openCompanionWindow(
+  engine: OfficeEngine,
+  path: string,
+  projectId: string,
+  group: string,
+): Promise<void> {
+  await invoke('open_companion_window', { engine, path, projectId, group });
+}
+
+/** 伴生窗口挂载时读取当前操作的工作簿上下文 */
+export async function getCompanionContext(): Promise<{
+  engine: string;
+  path: string;
+  projectId: string;
+  group: string;
+} | null> {
+  return invoke('get_companion_context');
+}
+
+/** 伴生窗绑定文件变更（生成 .xlsm 后指向新文件）——更新持久上下文 + 窗口标题 */
+export async function setCompanionContext(
+  engine: OfficeEngine,
+  path: string,
+  projectId: string,
+  group: string,
+): Promise<void> {
+  await invoke('set_companion_context', { engine, path, projectId, group });
+}
+
+/** 通知主窗口刷新项目文件树（伴生窗新增 .xlsm 后调用） */
+export async function notifyProjectFilesChanged(projectId: string): Promise<void> {
+  await invoke('notify_project_files_changed', { projectId });
+}
+
+/** 隐藏伴生窗（保留 webview 内存态） */
+export async function hideCompanionWindow(): Promise<void> {
+  await invoke('hide_companion_window');
+}
+
 /** 手动转换：源文件 → 平级目标格式（xlsm：空宏工程；csv/tsv/xlsx：纯数据转换）。写盘+注册，不自动打开。
  *  撞名加序号；写入撞锁（残留未注册文件被打开）→ 顺延序号避开。 */
 /** 带 X 的同族目标：`.doc→docx`、`.xls→xlsx`、`.ppt→pptx`；不是这三族给 null。
