@@ -28,6 +28,7 @@ import { onScrollbar } from '../lib/scrollbar-hit';
 import { isTyping } from '../lib/typing-guard';
 // 点边儿（屏幕坐标）：表格填满内容时，「外框」是选中整张表的入口（见那个文件的头注释）。
 import { onRectEdge } from '../lib/i-canvas-hit';
+import { tr } from '../lib/error';
 // 八颗把手的**长相**：与报表设计器（`.irt`）共用那一份（用户口径 2026-10-12 第九十五轮
 // 「ick/irt 组件选中都要显示 8 节点，而且要实心的，样式统一起来」）。落点仍在这里算 ——
 // 那半边的说法两边不同，见 `SelectionChrome` 文件头。
@@ -94,14 +95,16 @@ const HANDLES: { id: string; x: -1 | 0 | 1; y: -1 | 0 | 1; cursor: string }[] = 
 /** 拖连通把手时那句**拖动指引**（还没指到任何落点时挂在指针旁边的那句话）。
  *  🔴 它只说**两件**事：拖到文字上＝连通、拖到空白处＝断开 —— 别的落点（图片 / 表格 /
  *  接不上的文字 / 原地）**什么都不做**，所以一个字都不许往里加（第八十七轮走查 ⑩）。 */
-const LINK_TIP = '拖到另一件文字上：连通 · 拖到空白处：断开';
+const linkTip = (): string =>
+  tr('icanvas.editor.linkHint', { defaultValue: '拖到另一件文字上：连通 · 拖到空白处：断开' });
 
 /** **拖左中那颗「入」点**时的那句指引（用户口径 2026-10-12 本轮：「出入两个都能拖到空白区
  *  移除连通」＋「让那一件流进我（对称）」）。
  *  🔴 **两句必须分开说**：拖「出」点＝**这一件的字流出去**，拖「入」点＝**那一件的字流进来** ——
  *  方向是反的。共用一句「连通」的话，用户松手前根本不知道自己连的是哪个方向
  *  （而这一下是**有向**的，连反了要再拖一次才回得来）。 */
-const LINK_TIP_IN = '拖到另一件文字上：它的字流进这里 · 拖到空白处：断开';
+const linkTipIn = (): string =>
+  tr('icanvas.editor.flowInHint', { defaultValue: '拖到另一件文字上：它的字流进这里 · 拖到空白处：断开' });
 
 /** **拖件 / 拖连通点贴到视口上/下沿时的「连续滚动」三把尺子**（用户口径 2026-10-12 第一百轮
  *  「拖拽移动元件虽然能够换页了，但如果页面没有显示完整 无法拖到想要的位置」；第一百零三轮
@@ -132,7 +135,8 @@ export const EDGE_MAX = 26;
  *  两处各写一份的话，改名时必漏一处。这个文件整体不接 i18n（画布覆盖层的字全是字面量），
  *  所以走 `fallback` 那一栏 —— 与元素库同词，只是不翻。 */
 const kindNoun = (kind: string | undefined): string =>
-  (kind && I_CANVAS_EL_SPECS[kind as keyof typeof I_CANVAS_EL_SPECS]?.fallback) || '这一件';
+  (kind && I_CANVAS_EL_SPECS[kind as keyof typeof I_CANVAS_EL_SPECS]?.fallback) ||
+  tr('icanvas.editor.thisItem', { defaultValue: '这一件' });
 
 interface Props {
   model: ICanvasDocModel;
@@ -1044,25 +1048,28 @@ export function ICanvasEditor({ model, page, selected, onSelect, cellSel, onCell
    *  用户在拖动中不看别处，提示只能挂在这儿。拒的那两条**把理由说出来**
    *  （「拖过去没反应」比「不能连」难查得多）。 */
   const linkHintOf = (hit: string | null, why: ICanvasLinkRefusal, dir: 'in' | 'out'): string => {
-    if (!hit) return '松手断开连通';
+    if (!hit) return tr('icanvas.editor.releaseDisconnect', { defaultValue: '松手断开连通' });
     const el = findEl(modelRef.current, hit);
     const brief = el && el.kind === 'text' ? plainOf(el.text).replace(/\s+/g, ' ').trim().slice(0, 10) : '';
     // 不是文字件时**说出它是什么**（「这一件不能作为落点」等于没说）：拖动中用户只看得见这一句
     const name = brief ? `「${brief}」` : kindNoun(el?.kind);
     // 🔴 **方向按拖的那颗点说**：拖「入」点时字是**从 `hit` 流进来**的 —— 说反了用户会以为
     //    自己连的是另一个方向（这一下是有向的，连反了得再拖一次才回得来）。
-    if (why === 'ok') return dir === 'in' ? `松手：${name}的字接下去流进这里` : `松手：这里的字接下去流进${name}`;
+    if (why === 'ok')
+      return dir === 'in'
+        ? tr('icanvas.editor.releaseFlowIn', { defaultValue: '松手：{{name}}的字接下去流进这里', name })
+        : tr('icanvas.editor.releaseFlowOut', { defaultValue: '松手：这里的字接下去流进{{name}}', name });
     // ⚠️ 这一条**拒的是哪一件**也随方向换边：拖「出」时「已经有上一条」的是**落点**（`hit`）；
     //    拖「入」时拒的是**本件自己**（已经有别的框流进来了，一件只能有一条上一条）——
     //    照抄「`${name}` 已经是别的框的下一条」会把理由指到错的那一件上。
     if (why === 'has-upstream')
       return dir === 'in'
-        ? '这里已经有别的框的字流进来了（一件只能有一条上一条）'
-        : `${name}已经是别的框的下一条，不能连`;
-    if (why === 'cycle') return `这样会让字绕成一个圈，不能连`;
+        ? tr('icanvas.editor.flowConflict', { defaultValue: '这里已经有别的框的字流进来了（一件只能有一条上一条）' })
+        : tr('icanvas.editor.hasUpstreamOther', { defaultValue: '{{name}}已经是别的框的下一条，不能连', name });
+    if (why === 'cycle') return tr('icanvas.editor.flowCycle', { defaultValue: '这样会让字绕成一个圈，不能连' });
     // `self` 到不了这儿（本支已经把它并进「原地」那一档）；`not-text` 打得中：
     // 拖到图片 / 表格 / 容器上时，这句话就是「为什么不建立」（第八十七轮走查 ⑩）
-    return `${name}不是文字框，接不上`;
+    return tr('icanvas.editor.notTextRefusal', { defaultValue: '{{name}}不是文字框，接不上', name });
   };
 
   /** **拖连通把手时「指针底下是哪一件」那一趟** —— 从 `pointermove` 里**提出来一处**，
@@ -1111,12 +1118,12 @@ export function ICanvasEditor({ model, page, selected, onSelect, cellSel, onCell
         hint: hit
           ? linkHintOf(hit, why, dir)
           : onSelf
-            ? '松手：原地不动'
+            ? tr('icanvas.editor.releaseStay', { defaultValue: '松手：原地不动' })
             : linkTo.current.kind === 'cut'
-              ? '松手断开连通'
+              ? tr('icanvas.editor.releaseDisconnect', { defaultValue: '松手断开连通' })
               : dir === 'in'
-                ? LINK_TIP_IN
-                : LINK_TIP,
+                ? linkTipIn()
+                : linkTip(),
       });
     }
   };
@@ -1661,7 +1668,7 @@ export function ICanvasEditor({ model, page, selected, onSelect, cellSel, onCell
         //    而那一趟是 rAF 逐帧推的、**指针不动就没有事件**，起点必须在这儿先记下来。
         edgeAt.current = { x: e.clientX, y: e.clientY };
         // 指引按方向说（拖「入」点时字是流**进来**的）
-        setLinkUI({ id: null, ok: false, hint: dir === 'in' ? LINK_TIP_IN : LINK_TIP });
+        setLinkUI({ id: null, ok: false, hint: dir === 'in' ? linkTipIn() : linkTip() });
         setDragging('link');
         (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
         e.preventDefault();
@@ -3139,11 +3146,16 @@ export function ICanvasEditor({ model, page, selected, onSelect, cellSel, onCell
                       style={spin ? { transform: 'none' } : undefined}
                       title={
                         no
-                          ? `第 ${no} 条连接流进来（与上游那一件的「出${no}」是同一条）；拖到空白处＝断开`
-                          : '流入：按住拖到另一件文字上，它的字装不下就流进这里；拖到空白处＝断开'
+                          ? tr('icanvas.editor.portInTitle', {
+                              defaultValue: '第 {{n}} 条连接流进来（与上游那一件的「出{{n}}」是同一条）；拖到空白处＝断开',
+                              n: no,
+                            })
+                          : tr('icanvas.editor.flowInTip', {
+                              defaultValue: '流入：按住拖到另一件文字上，它的字装不下就流进这里；拖到空白处＝断开',
+                            })
                       }
                     >
-                      {no ?? '入'}
+                      {no ?? tr('icanvas.editor.inLabel', { defaultValue: '入' })}
                     </span>
                     <span
                       className={`ice-port ice-port-out${outNo ? ' ice-port-on' : ''}`}
@@ -3152,11 +3164,16 @@ export function ICanvasEditor({ model, page, selected, onSelect, cellSel, onCell
                       style={spin ? { transform: 'none' } : undefined}
                       title={
                         outNo
-                          ? `第 ${outNo} 条连接从这里流出去；拖到空白处＝断开`
-                          : '流出：按住拖到另一件文字上，这一框装不下的字就流进它；拖到空白处＝断开'
+                          ? tr('icanvas.editor.portOutTitle', {
+                              defaultValue: '第 {{n}} 条连接从这里流出去；拖到空白处＝断开',
+                              n: outNo,
+                            })
+                          : tr('icanvas.editor.flowOutTip', {
+                              defaultValue: '流出：按住拖到另一件文字上，这一框装不下的字就流进它；拖到空白处＝断开',
+                            })
                       }
                     >
-                      {outNo ?? '出'}
+                      {outNo ?? tr('icanvas.editor.outLabel', { defaultValue: '出' })}
                     </span>
                   </span>
                 );
@@ -3241,8 +3258,8 @@ export function ICanvasEditor({ model, page, selected, onSelect, cellSel, onCell
                   key={`grab-${t.id}`}
                   className="ice-move-handle"
                   data-el-id={t.id}
-                  title="拖动表格"
-                  aria-label="拖动表格"
+                  title={tr('icanvas.editor.dragTable', { defaultValue: '拖动表格' })}
+                  aria-label={tr('icanvas.editor.dragTable', { defaultValue: '拖动表格' })}
                   style={{ left: at.x - 22, top: at.y - 22 }}
                 >
                   <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true">

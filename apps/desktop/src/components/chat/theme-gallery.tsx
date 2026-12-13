@@ -16,6 +16,7 @@ import { type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CheckOutlined } from '@ant-design/icons'
 import { REPORT_THEMES, THEME_AUTO_LABEL, themesByGroup, type ReportTheme } from '@gongweidazi/shared'
+import { THEME_GROUP_KEY } from '../../lib/report-theme'
 
 /** 预览区高度：主题卡与「让 AI 自己配」那张用同一个数，两张卡才是同一种形状 */
 const SWATCH_H = 62
@@ -89,7 +90,9 @@ export function ThemeCard({
   swatch?: ReactNode
 }) {
   const { i18n } = useTranslation()
-  const second = i18n.language?.startsWith('zh') ? theme.nameEn : theme.name
+  const zhUi = i18n.language?.startsWith('zh')
+  const primary = zhUi ? theme.name : theme.nameEn
+  const second = zhUi ? theme.nameEn : theme.name
   return (
     <button
       type="button"
@@ -111,7 +114,7 @@ export function ThemeCard({
       {/* 色板下方那两行**居中**（用户口径 2026-10-04：「色板下方的文本要居中」） */}
       <div style={{ padding: '5px 8px 7px', borderTop: '1px solid #f0f0f0', textAlign: 'center' }}>
         <div style={{ fontSize: 13, lineHeight: 1.3, color: '#1f2329', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {theme.name}
+          {primary}
         </div>
         <div style={{ fontSize: 11, color: '#86909c', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{second}</div>
       </div>
@@ -208,7 +211,9 @@ export function ThemeGallery({ value, onChange }: { value?: string; onChange: (l
 
       {themesByGroup().map(({ group, themes }) => (
         <div key={group} style={{ marginBottom: 10 }}>
-          <div style={{ fontSize: 12, color: '#86909c', margin: '4px 0 6px' }}>{group}</div>
+          <div style={{ fontSize: 12, color: '#86909c', margin: '4px 0 6px' }}>
+            {t(`report.theme.group.${THEME_GROUP_KEY[group] ?? 'business'}`, { defaultValue: group })}
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(132px, 1fr))', gap: 8 }}>
             {themes.map((theme) => (
               <ThemeCard key={theme.id} theme={theme} selected={value === theme.name} onPick={() => onChange(theme.name)} />
@@ -229,6 +234,8 @@ export function ThemeGallery({ value, onChange }: { value?: string; onChange: (l
 /** **色板小片**：回显里表示「用户挑了哪套」用（一行高、四个色块）。
  *  与画廊里的大预览同一份数据——回显看到的就是他当时看到的那一条。 */
 export function ThemeChip({ theme }: { theme: ReportTheme }) {
+  const { i18n } = useTranslation()
+  const zhUi = i18n.language?.startsWith('zh')
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
       <span style={{ display: 'inline-flex', border: `1px solid ${theme.border}`, borderRadius: 3, overflow: 'hidden' }}>
@@ -237,8 +244,8 @@ export function ThemeChip({ theme }: { theme: ReportTheme }) {
         ))}
       </span>
       <span>
-        {theme.name}
-        <span style={{ color: '#8c8c8c' }}> · {theme.nameEn}</span>
+        {zhUi ? theme.name : theme.nameEn}
+        <span style={{ color: '#8c8c8c' }}> · {zhUi ? theme.nameEn : theme.name}</span>
       </span>
     </span>
   )

@@ -118,6 +118,7 @@ import {
   PALETTE_MAX,
   REPORT_THEMES,
   REPORT_THEME_NAMES,
+  THEME_GROUP_KEY,
   THEME_SLOTS,
   customThemeOf,
   sharedThemeOf,
@@ -1225,7 +1226,9 @@ export function ReportSettingsPanes({
           ) : null}
           {themeGroups.map(({ group, themes }) => (
             <div key={group} style={{ marginBottom: 10 }}>
-              <div style={THEME_GROUP_LABEL}>{group}</div>
+              <div style={THEME_GROUP_LABEL}>
+                {t(`report.theme.group.${THEME_GROUP_KEY[group] ?? 'business'}`, { defaultValue: group })}
+              </div>
               <div style={THEME_GRID}>
                 {themes.map((theme) => (
                   <ThemeCard

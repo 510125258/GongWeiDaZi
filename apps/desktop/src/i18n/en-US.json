@@ -366,7 +366,9 @@
       "pause": "Pause",
       "resume": "Resume",
       "retry": "Retry",
-      "outputCount": "Total {{count}} output files"
+      "outputCount": "Total {{count}} output files",
+      "failedHuman": "That didn't work. Say it again, or try rephrasing.",
+      "emptyTurn": "This turn left no content."
     },
     "files": {
       "title": "File list",
@@ -1113,7 +1115,8 @@
           "viewRemoveFree": "Delete view '{{name}}'?",
           "cardStyle": "Card style",
           "headAlign": "Title alignment",
-          "legendAlign": "Legend alignment"
+          "legendAlign": "Legend alignment",
+          "legacyTheme": "Current theme"
         },
         "view": {
           "paged": "Paged",
@@ -1505,7 +1508,11 @@
           "decimals": "Auto",
           "unitLabel": "Unit",
           "decimalsLabel": "Decimal places",
-          "unitHint": "Unit, e.g., 10,000 yuan"
+          "unitHint": "Unit, e.g., 10,000 yuan",
+          "example": "Example",
+          "exampleNone": "No formatting (use local default)",
+          "templateHint": "e.g. #,##0.00",
+          "presets": "Common"
         },
         "dateFormat": {
           "YYYY-MM-DD": "2026-09-24",
@@ -1652,7 +1659,10 @@
           "outline": "Outline",
           "shadow": "Shadow",
           "round": "Rounded"
-        }
+        },
+        "aiSession": "Report assistant",
+        "aiEmpty": "Tell me how to change this report — add cards, switch chart types, change colors or adjust the layout. It edits the report on the left; a version is saved automatically before each change so you can roll back.",
+        "aiPlaceholder": "How would you like to change this report?"
       },
       "source": {
         "title": "Data Source",
@@ -2261,6 +2271,9 @@
     },
     "interrupted": {
       "upstreamBody": "Adjust it under Models as described above (address / key / model name), then try again. Everything already done is still here."
+    },
+    "session": {
+      "defaultName": "Conversation {{n}}"
     }
   },
   "picker": {
@@ -2348,7 +2361,8 @@
       "provTheme": "Later replaced by theme switch",
       "provRegenerate": "Later replaced by regeneration",
       "provLayout": "Later replaced by layout adjustment",
-      "provDesign": "Later replaced by designer changes"
+      "provDesign": "Later replaced by designer changes",
+      "unsupported": "This version's content cannot be previewed"
     },
     "share": {
       "title": "Share",
@@ -2371,7 +2385,11 @@
       "downloadAllowed": "Download allowed",
       "viewOnly": "Online preview only"
     },
-    "kind.ick": "iCook document"
+    "kind.ick": "iCook document",
+    "officeDetecting": "Detecting local Office/WPS…",
+    "wpsSheet": "WPS Spreadsheets",
+    "wpsWriter": "WPS Writer",
+    "wpsPresentation": "WPS Presentation"
   },
   "home": {
     "hero.badge": "AI-Powered Document Processing",
@@ -2708,7 +2726,21 @@
         "local": "The selected {{count}} projects will be removed from the list; local files stay on disk."
       }
     },
-    "moreCount": " and {{count}} more"
+    "moreCount": " and {{count}} more",
+    "cap": {
+      "clean": "Clean up",
+      "merge": "Merge sheets",
+      "calc": "Formulas & pivots",
+      "vba": "VBA macros",
+      "chart": "Charts & reports",
+      "convert": "Format conversion",
+      "chat": "Chat while you view"
+    },
+    "hero": {
+      "title": "Hand Excel, Word, PPT, PDF and images to AI",
+      "desc1": "Clean, merge, analyze and convert in one sentence — preview results live and download with one click.",
+      "desc2": "You can also open files in Excel / WPS and chat while you edit."
+    }
   },
   "points": {
     "balance": "Points Balance",
@@ -3275,7 +3307,8 @@
     "execSyntaxError": "⚠️ AI-generated code is incomplete (syntax error, possibly truncated). Please regenerate, or modify the requirement description to let AI simplify it.",
     "dangerRowsCount": "The loop upper bound uses ws.Rows.Count (will loop to the bottom row of the worksheet, about 1.04 million times). Ask the AI to rewrite using the actual data row count (ws.UsedRange).",
     "dangerColumnsCount": "The loop upper bound uses ws.Columns.Count (will loop to the rightmost column of the worksheet, about 16,000 columns). Ask the AI to rewrite using the actual data column count.",
-    "dangerBigNumber": "The loop upper bound is a hardcoded large number {{n}}, most likely not the actual data volume. If the table indeed has that many rows, use the actual row count (ur = ws.UsedRange; last = ur.Row + ur.Rows.Count - 1); if it is a made-up number, change it to the user-requested quantity."
+    "dangerBigNumber": "The loop upper bound is a hardcoded large number {{n}}, most likely not the actual data volume. If the table indeed has that many rows, use the actual row count (ur = ws.UsedRange; last = ur.Row + ur.Rows.Count - 1); if it is a made-up number, change it to the user-requested quantity.",
+    "inputPlaceholder": "Describe what you want to do with this file…"
   },
   "shares": {
     "title": "My Shares",
@@ -3506,6 +3539,11 @@
       "NOT_FOUND": "No license record found, please contact customer support",
       "DAYS_INVALID": "License days must be a positive integer",
       "REFRESH_PENDING": "License status is refreshing, please try again later"
+    },
+    "tool": {
+      "FAILED": "Processing failed",
+      "CANCELLED": "Cancelled",
+      "UNAVAILABLE": "Processing could not start. Reopen the app and try again."
     }
   },
   "dodo": {
@@ -4440,6 +4478,70 @@
       "scan-to-word": {
         "name": "Scan to Word",
         "desc": "OCR a scan or photo into an editable Word file — for files with no text layer; for text PDFs use the regular converter"
+      },
+      "pdf-to-pptx": {
+        "name": "PDF to PPT",
+        "desc": "One slide per page, **layout preserved** (slide size follows the page); ⚠️ content is an **image**, text is not editable"
+      },
+      "url-to-pdf": {
+        "name": "Web page to PDF",
+        "desc": "⚠️ **Requires internet**: prints headlessly with the system Edge. Page size follows the browser default (A4 portrait)"
+      },
+      "qr-decode": {
+        "name": "QR code reader",
+        "desc": "QR codes in an image → text; multiple codes become one line each"
+      },
+      "markdown-to-docx": {
+        "name": "Markdown to Word",
+        "desc": "**Basic version**: supports headings, paragraphs, lists, tables and code blocks; no complex nesting — the reverse of the 'to Markdown' tools"
+      },
+      "pdf-to-docx": {
+        "name": "PDF to Word",
+        "desc": "Moves the text layer of a **text-based PDF** into an editable Word file (font sizes preserved); for scans use 'Scanned document to Word'"
+      },
+      "unpack-archive": {
+        "name": "Extract archive",
+        "desc": "Extracts **zip / tar / tar.gz** into a same-named folder next to the source file; entries containing `..` are blocked (path traversal protection)"
+      },
+      "scan-to-excel": {
+        "name": "Scanned document to Excel",
+        "desc": "Recognizes **tables** in **scans / photos** as rows and columns and writes xlsx (one sheet per table) — tables only; for body text use 'Scanned document to Word'"
+      },
+      "pdf-form-export": {
+        "name": "Export form data",
+        "desc": "Exports this PDF form's fields and filled values as a spreadsheet (xlsx)"
+      },
+      "pdf-form-import": {
+        "name": "Batch fill forms",
+        "desc": "Pick a template PDF, then a data sheet (first row = field names); each data row produces a filled PDF"
+      },
+      "docx-comments": {
+        "name": "Word comments",
+        "desc": "Lists who commented where and what; can also clear them all (body text untouched)"
+      },
+      "docx-protect": {
+        "name": "Restrict editing",
+        "desc": "Set to read-only / comments only / tracked changes only (no password; meant to prevent accidental edits)"
+      },
+      "docx-unprotect": {
+        "name": "Remove protection",
+        "desc": "Removes Word's 'Restrict Editing' and 'Read-only recommended' — works even if the password is forgotten"
+      },
+      "pptx-comments": {
+        "name": "PPT comments",
+        "desc": "Lists which slide, who, and what; can also clear them all (slides untouched)"
+      },
+      "pptx-protect": {
+        "name": "Mark as final",
+        "desc": "Shows a 'Marked as final' banner when opened and blocks direct edits by default (you can still click 'Edit Anyway')"
+      },
+      "pptx-unprotect": {
+        "name": "Unmark",
+        "desc": "Removes the 'Mark as final' mark"
+      },
+      "xlsx-unprotect": {
+        "name": "Unprotect worksheets",
+        "desc": "Removes worksheet protection and workbook structure protection — works even if the password is forgotten"
       }
     },
     "split": {
@@ -4454,7 +4556,45 @@
       "text": "Text layer",
       "hasText": "Yes",
       "noText": "None (likely a scan)",
-      "encrypted": "Encrypted"
+      "encrypted": "Encrypted",
+      "sizes": "Page size",
+      "has_text": "Text layer",
+      "paragraphs": "Paragraphs",
+      "tables": "Tables",
+      "chars": "Characters",
+      "images": "Images",
+      "page": "Page",
+      "title": "Title",
+      "author": "Author",
+      "format": "Format",
+      "mode": "Color mode",
+      "alpha": "Alpha channel",
+      "dpi": "Resolution",
+      "frames": "Frames",
+      "bytes_kb": "Size (KB)",
+      "count": "Count",
+      "hits": "Hits",
+      "query": "Keyword",
+      "snippet": "Snippet",
+      "total": "Total hits",
+      "bookmarks": "Bookmarks",
+      "cell": "Cell",
+      "comments": "Comments",
+      "items": "Items",
+      "sheet": "Sheet",
+      "sheets": "Sheets",
+      "sheet_count": "Sheet count",
+      "cols": "Columns",
+      "rows": "Rows",
+      "formulas": "Formulas",
+      "merged": "Merged cells",
+      "name": "Name",
+      "target": "Target",
+      "renamed": "Renamed",
+      "skipped": "Skipped",
+      "yes": "Yes",
+      "no": "No",
+      "unset": "Not set"
     },
     "group": {
       "all": "All",
@@ -4621,7 +4761,10 @@
       "target": "Output as",
       "max_pages": "Max pages",
       "width": "Width",
-      "bg": "Background"
+      "bg": "Background",
+      "url": "URL",
+      "wait_ms": "Max wait (ms)",
+      "name_col": "Name from column"
     },
     "optv": {
       "mode": {
@@ -4660,7 +4803,10 @@
         "FullScreen": "Full screen",
         "UseNone": "No panel",
         "UseOutlines": "Show bookmarks",
-        "UseThumbs": "Show thumbnails"
+        "UseThumbs": "Show thumbnails",
+        "readOnly": "Read-only",
+        "comments": "Comments only",
+        "trackedChanges": "Tracked changes only"
       },
       "by": {
         "percent": "By percent",
@@ -4713,7 +4859,8 @@
         "trim-lines": "Trim lines",
         "upper": "UPPERCASE",
         "lower": "lowercase",
-        "frames": "Split frames"
+        "frames": "Split frames",
+        "remove": "Clear"
       },
       "agg": {
         "sum": "Sum",
@@ -4888,13 +5035,7 @@
         "passport": "Passport",
         "visa": "Visa"
       },
-      "font": {
-        "auto": "Automatic",
-        "simsun": "SimSun",
-        "simhei": "SimHei",
-        "yahei": "Microsoft YaHei",
-        "arial": "Arial"
-      }
+      "font": {}
     },
     "sub": {
       "base": "Basics",
@@ -4985,10 +5126,8 @@
     "meta.title": "Editable metadata",
     "meta.pickFirst": "Add a file above and its editable fields show up here",
     "meta.none": "This file has no editable metadata (readable, but no writable fields)",
-    "addFile": "Add files",
     "reading": "Reading %d file(s)…",
     "countFiles": "%d file(s)",
-    "pendingEmpty": "No files yet — drop some in, or use “Add files” above",
     "meta": {
       "skipped": "%d file(s) had no metadata configured for their type — left untouched",
       "emptyMeansKeep": "Empty means unchanged (grey = current value)",
@@ -5021,7 +5160,15 @@
       "mockColumns": "name,phone,email,city,amount"
     },
     "search": "Search tools",
-    "noMatch": "No matching tools"
+    "noMatch": "No matching tools",
+    "open": "Open",
+    "clearAll": "Clear all",
+    "clearConfirm": "Clear both the 'Pending' and 'Generated' lists?",
+    "clearHint": "This only removes them from the list; files on disk are untouched",
+    "previewPickOutput": "Outputs are in 'Generated' on the left — click one to preview it here",
+    "readoutSuffix": "Overview",
+    "refine": "Refine",
+    "searchAll": "Search all categories · %d tools"
   },
   "webTools": {
     "title": "Free Toolbox",
@@ -5163,7 +5310,16 @@
   },
   "ooxml": {
     "unknownExt": "Unsupported file type: ",
-    "openFailed": "This file can't be opened"
+    "openFailed": "This file can't be opened",
+    "loading": "Opening…",
+    "tooComplex": "This document has too much content for in-app preview. Open it with WPS / Word, or export a PDF first and preview that.",
+    "tooLarge": "This document is too large for in-app preview. Open it with WPS / Word, or export a PDF first and preview that.",
+    "timeout": "Previewing this document took too long and stopped. Open it with WPS / Word, or export a PDF first and preview that.",
+    "oom": "Not enough memory to preview this document. Close some preview tabs and try again, or open it with WPS / Word.",
+    "notOoxml": "This file is not a valid Office document (its extension does not match its content).",
+    "legacyBinary": "This is a legacy binary format; convert it once before previewing.",
+    "encrypted": "This document is encrypted; a password is required to preview it.",
+    "badPassword": "Incorrect password; the document cannot be opened."
   },
   "webAi": {
     "title": "AI Capabilities",
@@ -5310,7 +5466,15 @@
       "ownOn": "Page {{n}}: this page has its own settings",
       "ownOff": "Page {{n}}: follows the previous page (change any control below to override just this page)",
       "follow": "Follow previous page",
-      "mixedPaper": "Pages use different paper sizes: PDF / PNG / Word exports currently use page 1's size (HTML and preview are unaffected)."
+      "mixedPaper": "Pages use different paper sizes: PDF / PNG / Word exports currently use page 1's size (HTML and preview are unaffected).",
+      "label": "Paper",
+      "marginLabel": "Margins",
+      "blockPage": "Page",
+      "blockFrame": "Frame",
+      "mirror": "Mirror odd/even pages",
+      "baseline": "Baseline grid",
+      "keepNone": "No 'question stem + consecutive options' groups found",
+      "keepQuestions": "Keep questions and options on the same page"
     },
     "lib": {
       "examHeader": "Exam header (title + name/ID + score table)",
@@ -5418,7 +5582,8 @@
       "pagenum": {
         "nOfM": "Page N of M",
         "n": "N",
-        "dash": "- N -"
+        "dash": "- N -",
+        "format": "Format"
       },
       "alignLeft": "Left",
       "alignCenter": "Center",
@@ -5426,7 +5591,8 @@
       "watermark": {
         "angle": "Angle",
         "opacity": "Opacity",
-        "size": "Font size"
+        "size": "Font size",
+        "text": "Watermark text"
       },
       "layer": "Layer",
       "layerUp": "Up",
@@ -5525,9 +5691,95 @@
         "diag": "Diagonal header",
         "headRows": "Header rows",
         "headRepeat": "Repeat the first row on each page",
-        "headRowsHint": "When on, the first row is drawn again at the top of each page the table continues onto."
+        "headRowsHint": "When on, the first row is drawn again at the top of each page the table continues onto.",
+        "indentNone": "No text in the table can be indented",
+        "indentDone": "Unified the indent of {{n}} cells",
+        "equalCols": "Equal column widths",
+        "headerCenter": "Center header",
+        "numericRight": "Right-align numeric columns",
+        "indent": "Unified indent",
+        "explode": "Break apart table",
+        "indentTitle": "Unified indent",
+        "alignCard": "Align",
+        "fitCols": "Fit column widths to content",
+        "padT": "Top",
+        "padR": "Right",
+        "padB": "Bottom",
+        "padL": "Left"
       },
-      "spanBoth": "Span both ends"
+      "spanBoth": "Span both ends",
+      "geom": "Position & size",
+      "weight": "Weight",
+      "style": "Style",
+      "length": "Length",
+      "text": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strike": "Strikethrough",
+        "color": "Color",
+        "colorNone": "Default color",
+        "bg": "Background color",
+        "bgNone": "No background",
+        "sup": "Superscript",
+        "sub": "Subscript",
+        "emph": "Emphasis mark",
+        "emphNone": "None",
+        "emphDot": "Dot",
+        "emphCircle": "Circle",
+        "emphComma": "Comma",
+        "font": "Font",
+        "size": "Font size",
+        "paraGap": "Paragraph spacing",
+        "indent": "First-line indent",
+        "hang": "Hanging indent",
+        "indentLeft": "Left indent",
+        "tabSize": "Tab size",
+        "tabStops": "Tab stops",
+        "tabStopsHint": "e.g. 2,8,14 (characters)",
+        "indentRight": "Right indent"
+      },
+      "alignJustify": "Justify",
+      "leader": "Leader",
+      "leaderNone": "None",
+      "leaderDot": "Dotted",
+      "leaderDash": "Dashed",
+      "overflow": "Overflow",
+      "link": "Link",
+      "ratioNoSize": "Cannot measure the image's original size, so the ratio cannot be corrected (the image may be broken)",
+      "ratioOk": "This image's ratio was not off to begin with",
+      "ratioHint": "Restore this frame to the image's original ratio (only shrinks, never grows)",
+      "ratio": "Restore ratio",
+      "formula": {
+        "number": "Number",
+        "alignNone": "Needs at least two lines with a bare equals sign (already aligned formulas are not wrapped again)",
+        "alignEquals": "Align on equals signs",
+        "texPlaceholder": "LaTeX, e.g. \\frac{a}{b}",
+        "numberPlaceholder": "e.g. 1"
+      },
+      "grid": {
+        "tian": "Tian grid",
+        "mi": "Mi grid",
+        "square": "Square grid",
+        "fourline": "Four-line three-space (English/pinyin)",
+        "ruled": "Ruled lines (answer area)",
+        "axis": "Coordinate grid",
+        "cols": "Columns",
+        "rows": "Rows"
+      },
+      "bubbles": {
+        "letters": "Multiple-choice bubbles",
+        "digits": "Exam ID digits",
+        "from": "From",
+        "to": "To",
+        "count": "Options per question",
+        "perColumn": "Questions per column",
+        "shape": "Bubble shape",
+        "box": "Square",
+        "circle": "Circle",
+        "showNumbers": "Show question numbers"
+      },
+      "leaderSolid": "Solid"
     },
     "tier": {
       "title": "Title",
@@ -5556,7 +5808,18 @@
       "left": "Align left",
       "center": "Center",
       "right": "Align right",
-      "hint": "Align selected items to the page area; text also spans the width, images/tables only move"
+      "hint": "Align selected items to the page area; text also spans the width, images/tables only move",
+      "distributeNone": "Select at least 3 items, and total width must not exceed the first-to-last span",
+      "fillNone": "Select at least 2 fill-in lines",
+      "keepNeedTwo": "Select at least 2 items to keep them on the same page",
+      "tableNeedTwo": "Select at least 2 items (except tables) to convert into a table",
+      "distributeX": "Distribute horizontally",
+      "distributeY": "Distribute vertically",
+      "keep": "Keep on same page",
+      "keepOff": "Remove same-page keep",
+      "tableRow": "Convert to horizontal table",
+      "tableColumn": "Convert to vertical table",
+      "fillLength": "Equalize fill-in line lengths"
     },
     "imgFit": "Fit images to page width",
     "imgFitHint": "Scale images wider than the page area down proportionally; smaller images stay unchanged",
@@ -5586,7 +5849,9 @@
       "save": {
         "docx": "Export Word",
         "xlsx": "Export Excel"
-      }
+      },
+      "menu": "Export",
+      "saveHtml": "Export HTML"
     },
     "arrange": {
       "row": "Arrange horizontally",
@@ -5608,7 +5873,32 @@
       "splitDone": "Split into {{n}} boxes by option",
       "breakDone": "Each option is now on its own line",
       "rowTableDone": "Converted to a horizontal table",
-      "columnTableDone": "Converted to a vertical table"
+      "columnTableDone": "Converted to a vertical table",
+      "indentBoxSplit": "Split this frame's options into {{n}} frames and indented them",
+      "indentBoxRestored": "Restored the current frame to its original position",
+      "indentBoxAlready": "This frame has no extra indent; it is already in place",
+      "indentBoxNoop": "'Follow question' adds no extra indent to a single frame; choose left, first-line or hanging indent",
+      "indentBoxDone": "Applied the indent to the current frame",
+      "indentBoxInline": "Options and stem are on the same line, so per-paragraph indent cannot be separated; switch to 'Split'",
+      "indentBoxParaDone": "Indented {{n}} option lines in this frame (not split)",
+      "indent": {
+        "none": "No indent",
+        "follow": "Follow question",
+        "left": "Left indent",
+        "first": "First-line indent",
+        "hang": "Hanging indent",
+        "hangLabel": "Hanging by label"
+      },
+      "indentTitle": "Option indent",
+      "indentOk": "OK",
+      "indentCancel": "Cancel",
+      "indentEntry": "Option indent",
+      "indentMode": "Indent style",
+      "indentChars": "Indent amount",
+      "indentCharsUnit": "chars",
+      "indentApplyMode": "Apply to",
+      "indentKeepMode": "Inline",
+      "indentSplitMode": "Split"
     },
     "merge": {
       "action": "Merge these {{n}} boxes",
@@ -5638,7 +5928,9 @@
       "hint": "Write LaTeX (e.g. \frac{a}{b}). Inserts at the caret while editing, otherwise at the end.",
       "title": "Insert formula",
       "ok": "Insert",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "edit": "Edit formula",
+      "update": "OK"
     },
     "flow": {
       "on": "Auto flow",
@@ -5650,7 +5942,13 @@
       "placeAbs": "Anywhere",
       "placeFlow": "In the flow",
       "card": "Flow",
-      "whole": "(whole document)"
+      "whole": "(whole document)",
+      "block": "Layout",
+      "break": {
+        "head": "There is nothing before it, so it already starts on a new page",
+        "none": "This page has no content in the layout — a page break must attach to the first item",
+        "tip": "This page no longer flows from the previous page: it inserts a page break here and moves itself down when the previous page overflows"
+      }
     },
     "cols": {
       "label": "Columns",
@@ -5661,7 +5959,8 @@
       "hint": "Down first fills column 1 then column 2; across first fills a row left to right. Text taller than one column is split at the column when you press \"Reflow now\" and continues in the next column/page (typing never splits it — otherwise boxes would pop up while you type). Everything stays inside its column — place full-width items with \"Anywhere\".",
       "flow": "Direction",
       "flowV": "↓ Down first",
-      "flowH": "→ Across first"
+      "flowH": "→ Across first",
+      "block": "Columns"
     },
     "hf": {
       "title": "Header & footer",
@@ -5681,9 +5980,17 @@
       "alignC": "Center",
       "alignR": "Align right",
       "from": "Page numbers start at",
-      "fromEnd": "",
+      "fromEnd": "Page start",
       "auto": "Page numbers start at the first column that has one: earlier blank columns neither print nor count (no cover-page setup needed), and a blank column in the middle still uses its number.",
-      "line2": "Second line (optional)"
+      "line2": "Second line (optional)",
+      "blank": "Optional",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "color": "Color",
+      "quickHint": "Insert at cursor",
+      "font": "Font",
+      "fontDefault": "Default"
     },
     "new.ick": "Document",
     "ai": {
@@ -5692,13 +5999,105 @@
       "clearHint": "This cannot be undone. The canvas file itself is not affected.",
       "clearOk": "Clear",
       "clearBusy": "Still generating — clear after this turn ends",
-      "clearBtn": "Clear"
+      "clearBtn": "Clear",
+      "sessionName": "{{name}} · Canvas assistant",
+      "empty": "Tell me what to change — add questions, adjust font size, set columns, change paper, and more. It edits the canvas on the left; a version is saved automatically before each change so you can roll back.",
+      "placeholder": "How would you like to change this canvas?",
+      "sessionSuffix": "Canvas assistant"
     },
     "quotaOut": "Today’s quota is used up (shared platform-wide). It resets after midnight",
     "quotaUserOut": "Your daily quota is used up ({{n}} page(s)/day). It resets after midnight",
     "quotaUserLabel": "Your quota",
     "quotaSharedLabel": "Shared quota",
-    "quotaPages": "{{n}} pages"
+    "quotaPages": "{{n}} pages",
+    "manage": {
+      "block": "Page manager",
+      "add": "Add page",
+      "pageN": "Page {{n}}",
+      "current": "Current",
+      "count": "{{n}} pages",
+      "dragHint": "Drag the handle on the left to reorder",
+      "pagesHint": "Drag handles to reorder",
+      "remove": "Delete this page",
+      "removeConfirm": "Delete 'Page {{n}}'? Content on this page will be deleted too.",
+      "lastOne": "Keep at least one page",
+      "full": "Page limit reached ({{n}} pages)"
+    },
+    "tab": {
+      "setup": "Settings",
+      "page": "Page",
+      "els": "Elements",
+      "ocr": "Convert"
+    },
+    "imageNone": "Drop files here (images / PDFs, mix and match)",
+    "imagePick": "Add files",
+    "imageOther": "Choose again",
+    "imageSearch": "Search by name",
+    "imageNoMatch": "No matching images",
+    "imageNotImage": "That wasn't an image — try another",
+    "pdfNoPages": "This PDF has no recognizable pages",
+    "pdfTooMany": "This PDF has {{n}} pages; at most {{max}} can be converted at a time. Split it first",
+    "waitingPage": "Recognition service is working: page {{i}} / {{n}}, waited {{s}}s",
+    "runningPage": "Converting… {{i}}/{{n}}",
+    "bg": {
+      "page": "Background",
+      "hf": "Background",
+      "add": "Add background image",
+      "change": "Replace",
+      "remove": "Remove",
+      "fit": "Fit",
+      "cover": "Cover",
+      "contain": "Contain",
+      "repeat": "Tile",
+      "opacity": "Opacity"
+    },
+    "imagePickedN": "{{n}} selected (the order below is the page order)",
+    "pick": {
+      "removeTitle": "Remove this from the list?"
+    },
+    "chain": {
+      "blank": "(Empty text item)",
+      "whyCycle": "Would loop back on itself",
+      "whyUpstream": "Already the next item in another chain",
+      "whyNotText": "Not a text frame",
+      "none": "(None)",
+      "pageNo": "Page {{p}}",
+      "upstream": "Upstream",
+      "downstream": "Downstream"
+    },
+    "text": {
+      "flowsOn": "Overflow flows into the next item",
+      "hidden": "{{n}} characters not shown"
+    },
+    "actions": {
+      "options": "Options",
+      "blankLines": "Blank lines",
+      "more": "More actions ({{n}})",
+      "spacingPage": "Spacing & pagination",
+      "tableContent": "Table & content",
+      "arrangeMerge": "Arrange & merge",
+      "table": "Table"
+    },
+    "editor": {
+      "linkHint": "Drag onto another text item to link · drag to empty space to disconnect",
+      "flowInHint": "Drag onto another text item: its text flows in here · drag to empty space to disconnect",
+      "thisItem": "This item",
+      "releaseDisconnect": "Release to disconnect",
+      "flowConflict": "Another frame's text already flows in here (an item can have only one upstream)",
+      "flowCycle": "That would make the text loop; it cannot be linked",
+      "releaseStay": "Release: stay in place",
+      "flowInTip": "Inflow: drag onto another text item and its overflowing text flows in here; drag to empty space to disconnect",
+      "flowOutTip": "Outflow: drag onto another text item and this frame's overflowing text flows into it; drag to empty space to disconnect",
+      "inLabel": "In",
+      "outLabel": "Out",
+      "dragTable": "Drag table",
+      "releaseFlowIn": "Release: {{name}}'s text flows in here",
+      "releaseFlowOut": "Release: the text here flows into {{name}}",
+      "hasUpstreamOther": "{{name}} is already the next item of another frame and cannot be linked",
+      "notTextRefusal": "{{name}} is not a text frame and cannot connect",
+      "portInTitle": "Connection {{n}} flows in here (the same as the upstream item's 'Out {{n}}'); drag to empty space to disconnect",
+      "portOutTitle": "Connection {{n}} flows out from here; drag to empty space to disconnect"
+    }
   },
   "aiSettings": {
     "title": "AI Settings",
@@ -5714,5 +6113,69 @@
     "cleared": "AI configuration cleared",
     "saved": "Saved",
     "needConfig": "Configure a remote AI endpoint in AI Settings first"
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "agent": {
+    "status": {
+      "running": "Running",
+      "idle": "Idle"
+    },
+    "step": "Step {{n}}",
+    "interrupted": {
+      "title": "This run didn't finish",
+      "upstreamBody": "Try again later; everything already done is still here.",
+      "retry": "Try again",
+      "body": "Something went wrong with the service and this turn stopped here. Everything already done is still here — you can try again."
+    },
+    "truncated": {
+      "title": "This run isn't finished",
+      "body": "The assistant's reply hit the output limit and was cut off, so it stopped here. Everything already done is still here — just ask it to continue.",
+      "continue": "Continue"
+    },
+    "confirm": {
+      "echoCancelled": "(Cancelled, not confirmed)",
+      "echoPickOne": "· {{item}}",
+      "aiDecides": "Let AI decide",
+      "echoNote": "Note: {{text}}",
+      "echoConfirmed": "(Confirmed, starting)",
+      "choiceBlockTitle": "Your choice",
+      "themeDefault": "Default",
+      "themeAuto": "AI picks a coordinated palette from the data",
+      "themeHint": "{{n}} themes. The chosen palette is applied as-is to the output; you can also add a note below."
+    }
+  },
+  "reports": {
+    "colVersionTime": "Time",
+    "colVersionArtifacts": "Outputs",
+    "colVersionSource": "Source",
+    "colAction": "Actions",
+    "noVersions": "No versions yet",
+    "loadVersionsFailed": "Failed to load version history",
+    "preview": "Preview",
+    "previewTitle": "Preview {{name}}",
+    "previewFailed": "Preview failed",
+    "rollback": "Roll back",
+    "rollbackConfirm": "Roll back to this version?",
+    "rollbackConfirmDetail": "Restore {{kinds}} ({{n}} files) to this version? The current version is saved to history first.",
+    "rollbackOk": "Rolled back {{n}} file(s)",
+    "rollbackPartial": "Rollback incomplete: {{done}} restored; {{kind}} failed ({{reason}})"
+  },
+  "icanvas.flow.break": "Non-continuous (start a new page)",
+  "icanvas.options.indent": "Option indent",
+  "report": {
+    "theme": {
+      "group": {
+        "business": "Business",
+        "minimal": "Minimal",
+        "tech": "Tech",
+        "education": "Education",
+        "nature": "Nature",
+        "vivid": "Vibrant",
+        "dark": "Dark",
+        "newspaper": "Newspaper"
+      }
+    }
   }
 }

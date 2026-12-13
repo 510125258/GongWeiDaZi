@@ -1622,6 +1622,19 @@ export const LEGACY_THEME_NAMES: string[] = [
 
 /** 新报表的起手主题（共享表第一套）。**老报表缺省仍回落 `business`**（`DEFAULT_REPORT_THEME`）：
  *  它们定义里没写主题，换成新名字会当场换颜色。 */
+/** 主题**分组名是数据键**（`THEME_GROUPS` 里就是中文），界面上要按语言显示：
+ *  分组名 → `report.theme.group.<key>` 的后缀。组件里 t(`report.theme.group.${…}`) 取。 */
+export const THEME_GROUP_KEY: Record<string, string> = {
+  商务: 'business',
+  极简: 'minimal',
+  科技: 'tech',
+  教育: 'education',
+  自然: 'nature',
+  活力: 'vivid',
+  暗色: 'dark',
+  报刊: 'newspaper',
+}
+
 export const DEFAULT_SHARED_THEME: string = REPORT_THEME_NAMES[0]
 
 export const DEFAULT_REPORT_THEME: ReportThemeName = 'business'

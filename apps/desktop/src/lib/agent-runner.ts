@@ -205,9 +205,18 @@ function syncGroupNameOnSessionRename(groups: ProjectGroup[], oldName: string, n
 
 /** 生成默认会话名：「会话 1」「会话 2」…（序号即名称的一部分，重命名时连同编辑）。与源一致 */
 function defaultSessionName(existingNames: string[]): string {
+  // 新会话名跟界面语言走；查重时把两种语言的写法都算上（切过语言的库里有存量「会话 N」）
+  const make = (n: number): string =>
+    i18n.t('ai.session.defaultName', { defaultValue: '会话 {{n}}', n });
   let n = 1;
-  while (existingNames.includes(`会话 ${n}`)) n += 1;
-  return `会话 ${n}`;
+  while (
+    existingNames.includes(make(n)) ||
+    existingNames.includes(`会话 ${n}`) ||
+    existingNames.includes(`Conversation ${n}`)
+  ) {
+    n += 1;
+  }
+  return make(n);
 }
 
 /** 会话列表摘要：按最近更新降序，带消息数 */

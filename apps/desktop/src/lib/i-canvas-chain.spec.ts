@@ -401,7 +401,7 @@ describe('🔴 连通把手松手那一档：**空白才断开**（图片 / 表�
     expect(editor).toContain("linkTo.current = { kind: 'none' };");
     expect(editor).not.toContain("linkTo.current = { kind: 'cut' }");
     // 指引按拖的那颗点说（拖「入」点时字是流**进来**的）—— 两句分开，见 `LINK_TIP_IN`
-    expect(editor).toContain("setLinkUI({ id: null, ok: false, hint: dir === 'in' ? LINK_TIP_IN : LINK_TIP });");
+    expect(editor).toContain("setLinkUI({ id: null, ok: false, hint: dir === 'in' ? linkTipIn() : linkTip() });");
   });
 
   it('原地松手那一档：`subtreeIds` 认出「自己」⇒ 不当作空白；且要**真的动过**才算一次手势', () => {
@@ -411,7 +411,8 @@ describe('🔴 连通把手松手那一档：**空白才断开**（图片 / 表�
   });
 
   it('那句话只说两件事：拖到文字＝连通、拖到空白＝断开（别的落点不许往里加）', () => {
-    expect(editor).toContain("const LINK_TIP = '拖到另一件文字上：连通 · 拖到空白处：断开';");
+    expect(editor).toContain("tr('icanvas.editor.linkHint'");
+    expect(editor).toContain("tr('icanvas.editor.flowInHint'");
     // 落点接不上时说**它是什么**（词从元素库那张表现取，不另写中文表）
     expect(editor).toContain('const name = brief ? `「${brief}」` : kindNoun(el?.kind);');
     expect(editor).toContain('I_CANVAS_EL_SPECS[kind as keyof typeof I_CANVAS_EL_SPECS]?.fallback');

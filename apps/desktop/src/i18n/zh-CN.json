@@ -366,7 +366,9 @@
       "pause": "暂停",
       "resume": "继续",
       "retry": "重试",
-      "outputCount": "共 {{count}} 个产出文件"
+      "outputCount": "共 {{count}} 个产出文件",
+      "failedHuman": "这次没做成。可以再说一次，或者换个说法试试。",
+      "emptyTurn": "这一轮没有留下内容。"
     },
     "files": {
       "title": "文件列表",
@@ -1116,7 +1118,8 @@
           "viewRemoveFree": "删掉视图「{{name}}」？",
           "cardStyle": "卡片样式",
           "headAlign": "标题对齐",
-          "legendAlign": "图例对齐"
+          "legendAlign": "图例对齐",
+          "legacyTheme": "当前主题"
         },
         "view": {
           "paged": "分页",
@@ -1508,7 +1511,11 @@
           "decimals": "自动",
           "unitLabel": "单位",
           "decimalsLabel": "保留小数位",
-          "unitHint": "单位，如 万元"
+          "unitHint": "单位，如 万元",
+          "example": "示例",
+          "exampleNone": "不格式化（按本地默认）",
+          "templateHint": "如 #,##0.00 元",
+          "presets": "常用"
         },
         "dateFormat": {
           "YYYY-MM-DD": "2026-09-24",
@@ -2264,6 +2271,9 @@
     },
     "interrupted": {
       "upstreamBody": "按上面那句去「模型」页改一下（地址 / Key / 模型名），再试一次。已经做好的部分都还在。"
+    },
+    "session": {
+      "defaultName": "会话 {{n}}"
     }
   },
   "picker": {
@@ -2351,7 +2361,8 @@
       "provTheme": "后被主题切换替换",
       "provRegenerate": "后被重新生成替换",
       "provLayout": "后被布局调整替换",
-      "provDesign": "后被设计器改动替换"
+      "provDesign": "后被设计器改动替换",
+      "unsupported": "这一版的内容不支持预览"
     },
     "share": {
       "title": "分享",
@@ -2374,7 +2385,11 @@
       "downloadAllowed": "已允许下载",
       "viewOnly": "仅在线预览"
     },
-    "kind.ick": "iCook 文档"
+    "kind.ick": "iCook 文档",
+    "officeDetecting": "正在检测本机 Office/WPS…",
+    "wpsSheet": "WPS 表格",
+    "wpsWriter": "WPS 文字",
+    "wpsPresentation": "WPS 演示"
   },
   "home": {
     "hero.badge": "AI 智能文档处理",
@@ -3293,7 +3308,8 @@
     "execSyntaxError": "⚠️ AI 生成的代码不完整（语法错误，可能被截断）。请重新生成，或修改需求描述让 AI 简化处理。",
     "dangerRowsCount": "循环上界用了 ws.Rows.Count（会循环到工作表最底行，约 104 万次）。请让 AI 用真实数据行数（ws.UsedRange）重写。",
     "dangerColumnsCount": "循环上界用了 ws.Columns.Count（会循环到工作表最右列，约 1.6 万列）。请让 AI 用真实数据列数重写。",
-    "dangerBigNumber": "循环上界是硬编码的大数字 {{n}}，多半不是真实数据量。表里确有这么多行就用实际行数（ur = ws.UsedRange; last = ur.Row + ur.Rows.Count - 1）；若是凭空凑的数，改成用户要求的数量。"
+    "dangerBigNumber": "循环上界是硬编码的大数字 {{n}}，多半不是真实数据量。表里确有这么多行就用实际行数（ur = ws.UsedRange; last = ur.Row + ur.Rows.Count - 1）；若是凭空凑的数，改成用户要求的数量。",
+    "inputPlaceholder": "描述你要对这份文件做什么…"
   },
   "shares": {
     "title": "我的分享",
@@ -5294,7 +5310,16 @@
   },
   "ooxml": {
     "unknownExt": "不认识这种后缀：",
-    "openFailed": "这份文件打不开"
+    "openFailed": "这份文件打不开",
+    "loading": "正在打开…",
+    "tooComplex": "这份文档内容太多，页面里的预览处理不了。可以用 WPS / Word 打开，或先导出成 PDF 再预览。",
+    "tooLarge": "这份文档超出了页面预览能处理的大小。可以用 WPS / Word 打开，或先导出成 PDF 再预览。",
+    "timeout": "预览这份文档花的时间太长了，已经停下。可以用 WPS / Word 打开，或先导出成 PDF 再预览。",
+    "oom": "预览这份文档时内存不够。关掉几个预览标签再试，或直接用 WPS / Word 打开。",
+    "notOoxml": "这个文件不是有效的 Office 文档（后缀与实际内容不符）。",
+    "legacyBinary": "这是旧版二进制格式，预览前需要先转换一次。",
+    "encrypted": "这份文档加了密，预览需要口令。",
+    "badPassword": "口令不对，打不开这份文档。"
   },
   "webAi": {
     "title": "AI 能力",
@@ -5445,7 +5470,11 @@
       "label": "纸张",
       "marginLabel": "边距",
       "blockPage": "页面",
-      "blockFrame": "画幅"
+      "blockFrame": "画幅",
+      "mirror": "奇偶页镜像",
+      "baseline": "基线网格",
+      "keepNone": "没有识别到「题干 + 连续选项」的题组",
+      "keepQuestions": "题与选项保持同页"
     },
     "manage": {
       "block": "页面管理",
@@ -5612,7 +5641,12 @@
         "size": "字号",
         "paraGap": "段间距",
         "indent": "首行缩进",
-        "hang": "悬挂缩进"
+        "hang": "悬挂缩进",
+        "indentLeft": "左缩进",
+        "tabSize": "制表位",
+        "tabStops": "停靠点",
+        "tabStopsHint": "如 2,8,14（字）",
+        "indentRight": "右缩进"
       },
       "alignStretch": "撑满",
       "alignTop": "顶",
@@ -5701,9 +5735,64 @@
         "diag": "斜线表头",
         "headRows": "表头行",
         "headRepeat": "首行跨页重复",
-        "headRowsHint": "勾上之后，表格跨到下一页时第一行会在那一页顶上再画一遍。"
+        "headRowsHint": "勾上之后，表格跨到下一页时第一行会在那一页顶上再画一遍。",
+        "indentNone": "表格里没有可缩进的文字",
+        "indentDone": "已统一设置 {{n}} 个单元格的缩进",
+        "equalCols": "列宽均分",
+        "headerCenter": "表头居中",
+        "numericRight": "数字列右对齐",
+        "indent": "统一缩进",
+        "explode": "打散表格",
+        "indentTitle": "统一缩进",
+        "alignCard": "对齐",
+        "fitCols": "按内容分列宽",
+        "padT": "上",
+        "padR": "右",
+        "padB": "下",
+        "padL": "左"
       },
-      "spanBoth": "两端撑满"
+      "spanBoth": "两端撑满",
+      "alignJustify": "两端",
+      "leader": "引导线",
+      "leaderNone": "无",
+      "leaderDot": "点线",
+      "leaderDash": "虚线",
+      "overflow": "超出",
+      "link": "连通",
+      "ratioNoSize": "量不出这张图的原图尺寸，比例纠不了（图可能坏了）",
+      "ratioOk": "这张图的比例本来就没歪",
+      "ratioHint": "按原图比例把这个框纠回正确的形状（只会缩、不会长）",
+      "ratio": "恢复比例",
+      "formula": {
+        "number": "编号",
+        "alignNone": "需要至少两行、且行内有裸等号（已经是 aligned 的不重复套）",
+        "alignEquals": "按等号对齐",
+        "texPlaceholder": "LaTeX，如 \\frac{a}{b}",
+        "numberPlaceholder": "如 1"
+      },
+      "grid": {
+        "tian": "田字格",
+        "mi": "米字格",
+        "square": "方格",
+        "fourline": "四线三格（英语/拼音）",
+        "ruled": "横线（作答区）",
+        "axis": "坐标格",
+        "cols": "列数",
+        "rows": "行数"
+      },
+      "bubbles": {
+        "letters": "选择题涂点",
+        "digits": "考号位数",
+        "from": "从第",
+        "to": "到",
+        "count": "每题选项",
+        "perColumn": "每列几题",
+        "shape": "涂点形状",
+        "box": "方块",
+        "circle": "圆圈",
+        "showNumbers": "画题号"
+      },
+      "leaderSolid": "实线"
     },
     "tier": {
       "title": "标题",
@@ -5732,7 +5821,18 @@
       "left": "左对齐",
       "center": "居中",
       "right": "右对齐",
-      "hint": "按版心对齐选中的件；文字同时铺满宽度，图片/表格只挪位置"
+      "hint": "按版心对齐选中的件；文字同时铺满宽度，图片/表格只挪位置",
+      "distributeNone": "至少选 3 件，且总宽没有超过首尾范围",
+      "fillNone": "至少选 2 条填空线",
+      "keepNeedTwo": "至少选 2 件才能保持同页",
+      "tableNeedTwo": "至少选 2 件（表格除外）才能转成表格",
+      "distributeX": "横向等间距",
+      "distributeY": "竖向等间距",
+      "keep": "保持同页",
+      "keepOff": "取消同页",
+      "tableRow": "转为横向表格",
+      "tableColumn": "转为竖向表格",
+      "fillLength": "填空线等长"
     },
     "imgFit": "图片适应版心",
     "imgFitHint": "超出版心的图片按比例缩小；小图不动",
@@ -5763,7 +5863,8 @@
         "docx": "导出 Word",
         "xlsx": "导出 Excel"
       },
-      "menu": "导出"
+      "menu": "导出",
+      "saveHtml": "导出 HTML"
     },
     "arrange": {
       "row": "横向排列",
@@ -5785,7 +5886,32 @@
       "splitDone": "已按选项拆成 {{n}} 个框",
       "breakDone": "已按选项分行",
       "rowTableDone": "已按选项转成横向表格",
-      "columnTableDone": "已按选项转成竖向表格"
+      "columnTableDone": "已按选项转成竖向表格",
+      "indentBoxSplit": "已把本框的选项拆成 {{n}} 个框并缩进",
+      "indentBoxRestored": "已恢复当前框原位",
+      "indentBoxAlready": "当前框没有额外缩进，已经在原位",
+      "indentBoxNoop": "「跟随题目」不会给单个框加额外缩进，请选左缩进 / 首行缩进 / 悬挂缩进",
+      "indentBoxDone": "已把缩进应用到当前框",
+      "indentBoxInline": "选项和题干在同一行，逐段缩进分不开；请改成「拆分」",
+      "indentBoxParaDone": "已缩进本框 {{n}} 个选项行（未拆框）",
+      "indent": {
+        "none": "不缩进",
+        "follow": "跟随题目",
+        "left": "左缩进",
+        "first": "首行缩进",
+        "hang": "悬挂缩进",
+        "hangLabel": "悬挂按标签"
+      },
+      "indentTitle": "选项缩进",
+      "indentOk": "确认",
+      "indentCancel": "取消",
+      "indentEntry": "选项缩进",
+      "indentMode": "缩进方式",
+      "indentChars": "缩进量",
+      "indentCharsUnit": "字",
+      "indentApplyMode": "应用方式",
+      "indentKeepMode": "行内",
+      "indentSplitMode": "拆分"
     },
     "merge": {
       "action": "合并这 {{n}} 个框",
@@ -5830,7 +5956,12 @@
       "placeFlow": "随文档流",
       "card": "纵排",
       "whole": "（整份）",
-      "block": "版式"
+      "block": "版式",
+      "break": {
+        "head": "它前面还没有内容，本来就是从新的一页开始的",
+        "none": "这一页没有参与排版的内容 —— 分页要挂在第一件上",
+        "tip": "这一页不再接着上一页排：相当于在这里插一个分页符，前面装不下时它自己往后挪"
+      }
     },
     "cols": {
       "label": "栏数",
@@ -5889,7 +6020,8 @@
       "clearHint": "清完收不回来；画布文件本身不受影响。",
       "clearOk": "清空",
       "clearBusy": "正在生成，等这一轮结束再清空",
-      "clearBtn": "清空"
+      "clearBtn": "清空",
+      "sessionSuffix": "画布助手"
     },
     "imageNone": "把文件拖到这里（图片 / PDF，可混选）",
     "imagePick": "添加文件",
@@ -5922,7 +6054,50 @@
     "quotaUserOut": "今日个人额度已用完（{{n}} 页/天），明天 0 点后恢复",
     "quotaUserLabel": "个人剩余",
     "quotaSharedLabel": "共享剩余",
-    "quotaPages": "{{n}} 页"
+    "quotaPages": "{{n}} 页",
+    "chain": {
+      "blank": "（空文字件）",
+      "whyCycle": "会绕成一个圈",
+      "whyUpstream": "已经是别条链的下一条",
+      "whyNotText": "不是文字框",
+      "none": "（无）",
+      "pageNo": "第 {{p}} 页",
+      "upstream": "上游",
+      "downstream": "下游"
+    },
+    "text": {
+      "flowsOn": "超出部分流入下一件",
+      "hidden": "还有 {{n}} 字未显示"
+    },
+    "actions": {
+      "options": "选项",
+      "blankLines": "空行",
+      "more": "更多操作（{{n}}）",
+      "spacingPage": "间距与分页",
+      "tableContent": "表格与内容",
+      "arrangeMerge": "排列与合并",
+      "table": "表格"
+    },
+    "editor": {
+      "linkHint": "拖到另一件文字上：连通 · 拖到空白处：断开",
+      "flowInHint": "拖到另一件文字上：它的字流进这里 · 拖到空白处：断开",
+      "thisItem": "这一件",
+      "releaseDisconnect": "松手断开连通",
+      "flowConflict": "这里已经有别的框的字流进来了（一件只能有一条上一条）",
+      "flowCycle": "这样会让字绕成一个圈，不能连",
+      "releaseStay": "松手：原地不动",
+      "flowInTip": "流入：按住拖到另一件文字上，它的字装不下就流进这里；拖到空白处＝断开",
+      "flowOutTip": "流出：按住拖到另一件文字上，这一框装不下的字就流进它；拖到空白处＝断开",
+      "inLabel": "入",
+      "outLabel": "出",
+      "dragTable": "拖动表格",
+      "releaseFlowIn": "松手：{{name}}的字接下去流进这里",
+      "releaseFlowOut": "松手：这里的字接下去流进{{name}}",
+      "hasUpstreamOther": "{{name}}已经是别的框的下一条，不能连",
+      "notTextRefusal": "{{name}}不是文字框，接不上",
+      "portInTitle": "第 {{n}} 条连接流进来（与上游那一件的「出{{n}}」是同一条）；拖到空白处＝断开",
+      "portOutTitle": "第 {{n}} 条连接从这里流出去；拖到空白处＝断开"
+    }
   },
   "aiSettings": {
     "title": "AI 设置",
@@ -5938,5 +6113,69 @@
     "cleared": "已清除 AI 配置",
     "saved": "已保存",
     "needConfig": "请先在「AI 设置」配置远程 AI 接口"
+  },
+  "common": {
+    "cancel": "取消"
+  },
+  "agent": {
+    "status": {
+      "running": "运行中",
+      "idle": "空闲"
+    },
+    "step": "第 {{n}} 步",
+    "interrupted": {
+      "title": "这次没跑完",
+      "upstreamBody": "稍后再试一次；已经做好的部分都还在。",
+      "retry": "再来一次",
+      "body": "服务中途出了点问题，这一轮就停在这里了。已经做好的部分都还在，可以再来一次。"
+    },
+    "truncated": {
+      "title": "这次没做完",
+      "body": "助手的回答写得过长，到了上限就被截断了，所以停在这里。已经做好的部分都还在，让它接着做就行。",
+      "continue": "接着做"
+    },
+    "confirm": {
+      "echoCancelled": "（取消，没有确认）",
+      "echoPickOne": "· {{item}}",
+      "aiDecides": "交给 AI 自主决策",
+      "echoNote": "补充：{{text}}",
+      "echoConfirmed": "（已确认，开始执行）",
+      "choiceBlockTitle": "你的选择",
+      "themeDefault": "默认",
+      "themeAuto": "AI 按数据挑一套协调的配色",
+      "themeHint": "共 {{n}} 套。选中的那套配色会原样用到产出里；也可以在下面补一句要求。"
+    }
+  },
+  "reports": {
+    "colVersionTime": "时间",
+    "colVersionArtifacts": "产出",
+    "colVersionSource": "来源",
+    "colAction": "操作",
+    "noVersions": "还没有历史版本",
+    "loadVersionsFailed": "历史版本加载失败",
+    "preview": "预览",
+    "previewTitle": "预览 {{name}}",
+    "previewFailed": "预览失败",
+    "rollback": "回滚",
+    "rollbackConfirm": "回滚到这个版本？",
+    "rollbackConfirmDetail": "将把 {{kinds}}（{{n}} 份）恢复到这一版；当前版本会先存一份历史。",
+    "rollbackOk": "已回滚 {{n}} 份产出",
+    "rollbackPartial": "回滚未完成：{{done}} 份已恢复，{{kind}} 失败（{{reason}}）"
+  },
+  "icanvas.flow.break": "不连续（另起一页）",
+  "icanvas.options.indent": "选项缩进",
+  "report": {
+    "theme": {
+      "group": {
+        "business": "商务",
+        "minimal": "极简",
+        "tech": "科技",
+        "education": "教育",
+        "nature": "自然",
+        "vivid": "活力",
+        "dark": "暗色",
+        "newspaper": "报刊"
+      }
+    }
   }
 }

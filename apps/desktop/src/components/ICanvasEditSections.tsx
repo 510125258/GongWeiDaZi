@@ -3541,12 +3541,12 @@ export function CanvasPropsSection({ edit }: { edit: ICanvasEdit }) {
               rows={2}
               value={(el as { tex: string }).tex}
               onChange={(e) => patch({ tex: e.target.value } as never)}
-              placeholder="LaTeX，如 \frac{a}{b}"
+              placeholder={t('icanvas.props.formula.texPlaceholder', { defaultValue: 'LaTeX，如 \\frac{a}{b}' })}
             />
             <FormRow label={t('icanvas.props.formula.number', { defaultValue: '编号' })}>
               <Input
                 size="small"
-                placeholder="如 1"
+                placeholder={t('icanvas.props.formula.numberPlaceholder', { defaultValue: '如 1' })}
                 value={(el as { number?: string }).number ?? ''}
                 onChange={(e) => patch({ number: e.target.value.trim() || undefined } as never)}
               />

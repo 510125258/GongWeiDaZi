@@ -682,9 +682,9 @@ const LazyPdfPreview = forwardRef<PreviewToolHandle, Omit<React.ComponentProps<P
       wpsTitleKey: string
     }
   > = {
-    sheet: { ms: 'excel', msName: 'Excel', msIcon: <FileExcelOutlined />, msAvail: 'excel', wpsName: 'WPS 表格', wpsAvail: 'wps', msTitleKey: 'preview.realOpenExcel', wpsTitleKey: 'preview.realOpenWps' },
-    doc: { ms: 'word', msName: 'Word', msIcon: <FileWordOutlined />, msAvail: 'word', wpsName: 'WPS 文字', wpsAvail: 'wps_word', msTitleKey: 'preview.realOpenWord', wpsTitleKey: 'preview.realOpenWpsDoc' },
-    deck: { ms: 'ppt', msName: 'PowerPoint', msIcon: <FilePptOutlined />, msAvail: 'ppt', wpsName: 'WPS 演示', wpsAvail: 'wps_ppt', msTitleKey: 'preview.realOpenPpt', wpsTitleKey: 'preview.realOpenWpsPpt' },
+    sheet: { ms: 'excel', msName: 'Excel', msIcon: <FileExcelOutlined />, msAvail: 'excel', wpsName: t('preview.wpsSheet', { defaultValue: 'WPS 表格' }), wpsAvail: 'wps', msTitleKey: 'preview.realOpenExcel', wpsTitleKey: 'preview.realOpenWps' },
+    doc: { ms: 'word', msName: 'Word', msIcon: <FileWordOutlined />, msAvail: 'word', wpsName: t('preview.wpsWriter', { defaultValue: 'WPS 文字' }), wpsAvail: 'wps_word', msTitleKey: 'preview.realOpenWord', wpsTitleKey: 'preview.realOpenWpsDoc' },
+    deck: { ms: 'ppt', msName: 'PowerPoint', msIcon: <FilePptOutlined />, msAvail: 'ppt', wpsName: t('preview.wpsPresentation', { defaultValue: 'WPS 演示' }), wpsAvail: 'wps_ppt', msTitleKey: 'preview.realOpenPpt', wpsTitleKey: 'preview.realOpenWpsPpt' },
   }
   const engineBusy = pendingOpen != null || openedEngine != null
   const appInfo = officeFamily ? APP_OF[officeFamily] : null
