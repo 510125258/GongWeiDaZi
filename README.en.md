@@ -127,7 +127,10 @@ security boundaries.
 
 ### Install (end users)
 
-1. Download `GongWeiDaZi_<version>_x64-setup.exe` from [Releases](https://github.com/510125258/GongWeiDaZi/releases).
+1. Download `GongWeiDaZi_<version>_x64-setup.exe` from either channel:
+   - **GitHub**: [Releases](https://github.com/510125258/GongWeiDaZi/releases)
+   - **Gitee**: [Releases](https://gitee.com/i510125258/gong-wei-da-zi/releases) (direct installer link points to
+     GitHub; the page also lists the SHA-256 checksum)
 2. Install and launch, then open **Settings → AI Settings** and fill in any OpenAI-compatible endpoint:
    `Base URL` (e.g. `https://api.deepseek.com/v1`), `API Key`, model name.
 3. Use the **Toolbox** directly, or create a project and hand files to the AI.

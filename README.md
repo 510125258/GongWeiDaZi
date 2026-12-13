@@ -122,7 +122,9 @@ flowchart LR
 
 ### 安装（普通用户）
 
-1. 从 [Releases](https://github.com/510125258/GongWeiDaZi/releases) 下载 `GongWeiDaZi_<version>_x64-setup.exe`。
+1. 从下方任一渠道下载 `GongWeiDaZi_<version>_x64-setup.exe`：
+   - **GitHub**：[Releases](https://github.com/510125258/GongWeiDaZi/releases)
+   - **Gitee**：[发行版](https://gitee.com/i510125258/gong-wei-da-zi/releases)（安装包直链指向 GitHub，页面同时提供 SHA-256 校验值）
 2. 安装并启动，在「设置 → AI 设置」里填写任意 OpenAI 兼容接口：
    `Base URL`（如 `https://api.deepseek.com/v1`）、`API Key`、模型名。
 3. 打开「工具箱」直接处理文件，或在「项目」里新建项目交给 AI。
