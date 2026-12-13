@@ -645,7 +645,7 @@
           "step1": "Open console.anthropic.com, register an account, and complete the verification as prompted.",
           "step2": "Add balance in Billing: when the balance is 0, even with a correct Key, it will be rejected.",
           "step3": "On the API Keys page, create a key, copy and save it (shown only once).",
-          "step4": "Return to this page: keep the API endpoint as default (/v1 is Anthropic's OpenAI-compatible layer); you can fill in claude-sonnet-4-5 for both the intelligent processing and vision recognition models—Claude natively supports image input.",
+          "step4": "Return to this page: keep the API endpoint as default (/v1 is Anthropic's OpenAI-compatible layer); fill in any model name available in the console for both the intelligent processing and vision recognition models—the models support image input.",
           "note": "Mainland China networks usually cannot directly reach api.anthropic.com; you need to set up your own network environment. Vision tasks call its compatibility layer; images are sent in OpenAI format."
         },
         "gemini": {
@@ -706,7 +706,7 @@
         "openrouter": {
           "step1": "Open openrouter.ai and sign up with a Google/GitHub account or email.",
           "step2": "On the Keys page, click Create Key, then copy and save it.",
-          "step3": "Return to this page: fill in the model name with the full id in 'vendor/model' format, e.g., openai/gpt-4o-mini, anthropic/claude-sonnet-4.",
+          "step3": "Return to this page: fill in the model name with the full id in 'vendor/model' format, e.g., openai/gpt-4o-mini, google/gemini-2.5-flash.",
           "note": "OpenRouter is an aggregation gateway; one key covers multiple models (including vision models), suitable for those who don't want to register on each platform individually."
         },
         "ollama": {

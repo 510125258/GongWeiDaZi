@@ -645,7 +645,7 @@
           "step1": "打开 console.anthropic.com 注册账号，按提示完成验证。",
           "step2": "在 Billing 里添加余额：余额为 0 时即使 Key 正确也会被拒。",
           "step3": "在 API Keys 页创建密钥，复制保存（只显示一次）。",
-          "step4": "回到本页：接口地址保持默认（/v1 就是 Anthropic 的 OpenAI 兼容层）；智能处理与视觉识别模型都可以填 claude-sonnet-4-5——Claude 本身就能读图。",
+          "step4": "回到本页：接口地址保持默认（/v1 就是 Anthropic 的 OpenAI 兼容层）；智能处理与视觉识别模型填控制台中可用的模型名即可，该系列模型支持图片输入。",
           "note": "中国大陆网络通常无法直连 api.anthropic.com，需要自备网络环境；视觉任务调用的是它的兼容层，图片按 OpenAI 的格式发送。"
         },
         "gemini": {
@@ -706,7 +706,7 @@
         "openrouter": {
           "step1": "打开 openrouter.ai，用 Google / GitHub 账号或邮箱注册。",
           "step2": "在 Keys 页面点 Create Key，复制保存。",
-          "step3": "回到本页：模型名填「厂商/模型」格式的完整 id，如 openai/gpt-4o-mini、anthropic/claude-sonnet-4。",
+          "step3": "回到本页：模型名填「厂商/模型」格式的完整 id，如 openai/gpt-4o-mini、google/gemini-2.5-flash。",
           "note": "OpenRouter 是聚合网关，一个 Key 就能覆盖多家模型（含视觉模型），适合不想逐个平台注册的情况。"
         },
         "ollama": {
