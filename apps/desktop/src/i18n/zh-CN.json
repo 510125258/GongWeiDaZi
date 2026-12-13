@@ -1,0 +1,5947 @@
+{
+  "nav": {
+    "projects": "项目",
+    "points": "我的账户",
+    "orders": "我的订单",
+    "cards": "兑换卡密",
+    "recharge": "套餐",
+    "packages": "套餐",
+    "renew": "续费",
+    "myLicense": "我的授权",
+    "pointsLabel": "积分",
+    "pointsTitle": "积分余额",
+    "changePassword": "修改密码",
+    "deleteAccount": "注销账号",
+    "systemSettings": "系统设置",
+    "logout": "退出登录",
+    "contact": "客服",
+    "home": "首页",
+    "shares": "我的分享",
+    "reports": "我的作品",
+    "forgot": "找回密码",
+    "login": "登录",
+    "register": "注册",
+    "invite": "邀请有礼",
+    "openDesktop": "在桌面端打开",
+    "modelConfig": "模型配置",
+    "tools": "工具箱",
+    "pointsLeft": "剩 {{points}} 积分",
+    "aiSettings": "AI 设置"
+  },
+  "account": {
+    "oldPassword": "当前密码",
+    "newPassword": "新密码",
+    "confirmPassword": "确认新密码",
+    "currentPassword": "请输入当前密码",
+    "passwordRequired": "请输入密码",
+    "passwordTooShort": "密码至少 6 位",
+    "passwordMismatch": "两次输入的密码不一致",
+    "passwordChanged": "密码已修改，下次请用新密码登录",
+    "changeFailed": "修改失败: {{error}}",
+    "deleteWarn": "注销账号将删除你的全部数据",
+    "deleteWarnDetail": "账号下的全部文件、项目、AI 会话与未消费积分将被永久删除且不可恢复；订单与退款记录将保留但匿名化。请谨慎操作。",
+    "deleteConfirm": "确认注销",
+    "deleted": "账号已注销",
+    "deleteFailed": "注销失败: {{error}}",
+    "confirm": "确定",
+    "cancel": "取消"
+  },
+  "pricing": {
+    "title": "定价方案",
+    "buy": "立即支付",
+    "pkgTitle": "选择套餐",
+    "contact": "联系客服",
+    "hubTitle": "两种付费方式，任选其一",
+    "hubSubtitle": "账号同一时刻只用一种：界面只呈现该方式的入口与套餐。另一种的资产仍保留并继续生效，随时可切换。",
+    "hubTitleOne": "当前开放的付费方式",
+    "hubSubtitleOne": "账号同一时刻只用一种付费方式，界面只呈现该方式的入口与套餐。另一种当前未对外开放。",
+    "unavailable.title": "该模式暂未开放",
+    "unavailable.desc": "暂时不对外开放购买，可以先看看另一种付费方式。",
+    "modePoints": "积分",
+    "modeLicense": "授权套餐",
+    "track.points.title": "积分套餐",
+    "track.points.tagline": "买积分，平台代付 token",
+    "track.points.f1": "无需自备 API Key，开通即用",
+    "track.points.f2": "按真实用量扣积分，用多少扣多少",
+    "track.points.f3": "购买与赠送记录随时可查",
+    "track.points.cta": "查看积分定价",
+    "track.license.title": "授权套餐",
+    "track.license.tagline": "买可用时长，AI 走你自己的 Key",
+    "track.license.intro": "有效期内不限调用次数，平台不扣积分；到期只停 AI 与云端，本地编辑照常使用。",
+    "track.license.f1": "调用走你自己的 Key，平台不扣积分",
+    "track.license.f2": "有效期内不限调用次数",
+    "track.license.f3": "到期只停 AI 与云端，本地编辑不受影响",
+    "track.license.cta": "查看时长定价",
+    "license.noPoints": "本页套餐按可用时长计价，不消耗积分；AI 调用走你自备的 API Key。",
+    "license.consumeTitle": "授权说明",
+    "ownKeyBadge": "需自备 API Key",
+    "selectMode": "选择此模式",
+    "loginAndSelect": "登录并选择",
+    "currentMode": "当前模式",
+    "selectFailed": "切换模式失败，请稍后重试",
+    "selectOk": "已切换到「{{mode}}」模式"
+  },
+  "footer": {
+    "pricing": "定价",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "refund": "退款政策"
+  },
+  "legal": {
+    "terms": {
+      "title": "服务条款",
+      "updated": "更新日期：2026年9月15日",
+      "s1": {
+        "h": "1. 服务说明",
+        "body": "工位搭子（以下简称“本服务”）提供在线表格、文档的创建、编辑与协作功能，以及基于大语言模型的 AI 辅助能力（文本生成、分析、AI 绘图等）。\n用户可通过网页端或桌面客户端访问本服务。\nAI 功能有两种计费方式，账号同一时刻只用其中一种：按实际使用量消耗积分（见第 3 条），或按可用时长授权（见第 4 条）。"
+      },
+      "s2": {
+        "h": "2. 账号与注册",
+        "body": "注册本服务需提供有效邮箱。您对账号项下的所有操作负责，应妥善保管账号凭据。\n禁止共享、转售或违规处置账号。如发现账号异常登录或疑似被盗用，请立即联系客服。\n对于存在滥用、欺诈或其他违规行为的账号，我们有权采取限制功能、冻结或停用等措施。"
+      },
+      "s3": {
+        "h": "3. 积分制度",
+        "body": "积分为本服务内的预付费使用额度，仅可用于本服务内的功能消费，不具有现金价值，不可转让、不可兑换、不可提现。\n积分有效期以购买页面公示为准；未公示的默认长期有效，但因服务调整需要时我们会给予合理宽限期。\n积分按功能实际使用量扣减（例如大模型 token、AI 生图），扣减规则以各功能页面公示为准。\n因本服务方原因导致的积分异常，我们负责核查并修复。"
+      },
+      "s4": {
+        "h": "4. 授权服务",
+        "body": "授权按购买时长计时，自开通时起算；有效期内 AI 调用不消耗积分，也不限调用次数。\n授权到期后，仅停止 AI 与云端功能，本地文件的编辑不受影响；有效期内可随时续费以延长。\n积分与授权是相互独立的两种计费方式，账号同一时刻只启用其中一种。切换计费方式不会使另一方失效：原有积分余额或授权剩余时长都会保留，随时可以切回。"
+      },
+      "s5": {
+        "h": "5. 支付",
+        "body": "本服务通过第三方支付服务商处理付款。付款行为同时受该服务商的服务条款约束。\n页面展示价格可能因汇率、税费等因素略有出入，最终以收银台结算金额为准。"
+      },
+      "s6": {
+        "h": "6. 退款",
+        "body": "积分套餐按订单中未消费的部分退款，已消费（已扣减）的积分不予退还。\n授权套餐在冷却期内且该授权从未被使用过时可全额退款；已被使用过、已超出冷却期或已被撤销的授权不予退款。\n退款条件、申请方式与到账时间详见《退款政策》。"
+      },
+      "s7": {
+        "h": "7. 用户行为规范",
+        "body": "您承诺在使用本服务时不得：\n· 上传、存储、生成违反法律法规或公序良俗的内容；\n· 侵犯他人知识产权、隐私权等合法权益；\n· 利用本服务从事网络攻击、恶意爬取、批量滥用等行为；\n· 对本服务进行反向工程、破解或规避技术保护措施。"
+      },
+      "s8": {
+        "h": "8. 知识产权",
+        "body": "本服务的软件、界面、文档及其知识产权归我方所有。\n您上传或生成的内容归您所有；您授予我们为提供本服务所必需的存储、传输与处理权利。\nAI 生成内容的权利归属及合规责任由您自行判断与承担。"
+      },
+      "s9": {
+        "h": "9. AI 输出免责",
+        "body": "AI 输出基于模型自动生成，可能存在错误、过时或不准确的内容，仅供参考，不构成任何专业建议。\n对于 AI 输出的重要信息，请自行核实，并对使用后果负责。"
+      },
+      "s10": {
+        "h": "10. 责任限制",
+        "body": "本服务按“现状”提供，我们不对特定用途的适用性、不间断运行或数据绝对不丢失作保证。\n在法律允许的最大范围内，我方对因使用本服务产生的间接、偶然、特殊或惩罚性损失不承担责任；对直接损失的赔偿责任上限不超过争议发生前 3 个月内您实际支付的费用。"
+      },
+      "s11": {
+        "h": "11. 条款变更",
+        "body": "我们可能不时更新本条款。重大变更将通过站内公告或邮件等方式提前通知。"
+      },
+      "s12": {
+        "h": "12. 服务终止",
+        "body": "您可以随时停止使用并注销账号。账号注销后，未消费积分不予退还，法律法规要求退还的除外；未到期的授权随账号注销一并终止。\n严重违反本条款时，我们有权立即中止向您提供服务。"
+      },
+      "s13": {
+        "h": "13. 适用法律与争议解决",
+        "body": "本条款适用中华人民共和国法律。因本条款产生的争议，双方应友好协商解决；协商不成的，任何一方可向有管辖权的人民法院提起诉讼。"
+      }
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "updated": "更新日期：2026年8月18日",
+      "s1": {
+        "h": "1. 我们收集的信息",
+        "body": "账号信息：注册邮箱、用户名、头像、语言偏好等。\n使用信息：文件列表、AI 调用记录、积分余额与消耗流水、订单记录、操作日志等。\n设备与技术信息：IP 地址、浏览器与设备型号，用于安全防护与故障排查。"
+      },
+      "s2": {
+        "h": "2. 支付信息",
+        "body": "本服务通过第三方支付服务商处理付款。您的卡号、账单地址等支付敏感信息会直接提交给该服务商，并由其按照自身隐私政策处理。\n我们不会收集、存储您的支付卡数据。"
+      },
+      "s3": {
+        "h": "3. 信息的使用",
+        "body": "我们使用上述信息：\n· 提供、维护、改进本服务；\n· 处理支付、积分与退款；\n· 客服支持与安全防护（防滥用、防欺诈）；\n· 履行法律法规义务。"
+      },
+      "s4": {
+        "h": "4. 数据的存储与 AI 处理",
+        "body": "您的文件与数据存储在我方云端（包括对象存储）。\n当您主动调用 AI 功能时，相关文件内容会发送至 AI 模型服务商进行处理。\n我们不会将您的数据用于训练第三方模型，除非另行征得您的明确同意。"
+      },
+      "s5": {
+        "h": "5. 第三方服务",
+        "body": "我们可能与以下第三方共享为履行服务所必需的最少数据：\n· 第三方支付服务商（支付处理）；\n· AI 模型服务商（仅在您主动调用时）；\n· 对象存储与云基础设施提供商。"
+      },
+      "s6": {
+        "h": "6. Cookie 与登录态",
+        "body": "本服务使用 Cookie 保持登录状态。您可以清除浏览器 Cookie，但之后需要重新登录。"
+      },
+      "s7": {
+        "h": "7. 您的权利",
+        "body": "您可以访问、更正账号信息，导出或删除您的文件，并申请注销账号。\n我们会在合理时间内响应您的请求。适用于您所在地法律的数据保护权利（如 GDPR、CCPA 等）同样得到尊重。"
+      },
+      "s8": {
+        "h": "8. 数据安全",
+        "body": "我们采取传输加密（HTTPS）、访问控制、最小权限等合理措施保护您的数据。但任何网络传输与存储都无法保证绝对安全，请您理解。"
+      },
+      "s9": {
+        "h": "9. 政策变更与联系方式",
+        "body": "本政策如有更新，会在本页面公示。\n如您对本政策或数据处理有任何疑问，可通过站内客服或支持邮箱与我们联系。"
+      }
+    },
+    "refund": {
+      "title": "退款政策",
+      "updated": "更新日期：2026年9月15日",
+      "s1": {
+        "h": "1. 退款原则",
+        "body": "本平台有两类套餐，退款规则各不相同：\n· 积分套餐：预付费的使用额度，按订单中未消费的部分退款。\n· 授权套餐：按时间授权，仅在冷却期内且从未被使用过时支持全额退款。\n请对照您购买的套餐类型阅读下文。"
+      },
+      "s2": {
+        "h": "2. 积分套餐：按未消费余额退款",
+        "body": "· 支持对订单中未消费部分的退款；已消费（已扣减）的积分不支持退款。\n· 申请时您的账户中仍需保有该订单对应的未消费积分。\n· 退款金额 = 该订单实付金额 × 该订单未消费积分比例；若该订单积分已全部消费，则无可退金额。\n· 卡密/激活码已兑换使用的，视为已消费，不予退款。\n建议在购买后 7 天内申请退款；超出该期限我们酌情处理，但已消费部分一律不予退还。"
+      },
+      "s3": {
+        "h": "3. 授权套餐：冷却期内且从未使用可全额退款",
+        "body": "授权套餐按时间授权，一经使用即已开始消耗有效期，因此：\n· 购买后 7 天内（冷却期）、且该授权从未被使用过：可申请全额退款；退款后该授权将被撤销。\n· 授权已被使用过（即使只调用过 1 次）、已超出冷却期、或授权已被撤销：不支持退款。\n· 冷却期天数以购买时平台公布的规则为准，当前为 7 天。"
+      },
+      "s4": {
+        "h": "4. 如何申请",
+        "body": "登录后进入「我的订单」，选择相应订单，点击「申请退款」并填写原因提交。\n客服审核确认后，将通过原支付渠道为您发起退款。\n积分套餐按未消费积分比例核算金额；授权套餐在通过上述资格校验后，按订单实付金额全额退回。"
+      },
+      "s5": {
+        "h": "5. 到账时间",
+        "body": "退款经支付服务商处理后原路退回，通常为 3–10 个工作日到账，具体以发卡行及支付服务商处理时间为准。"
+      },
+      "s6": {
+        "h": "6. 例外情况",
+        "body": "对于存在滥用、欺诈迹象的账户，我们有权拒绝退款并保留追究相关责任的权利。\n本政策不影响法律法规赋予消费者的法定权利。"
+      }
+    }
+  },
+  "site": {
+    "name": "工位搭子",
+    "announcement": ""
+  },
+  "quota": {
+    "storage": "存储配额",
+    "storageShort": "存储",
+    "local": "本地",
+    "cloud": "云端",
+    "usageBytes": "存储 {{used}}/{{total}}",
+    "filesUsage": "{{used}}/{{total}} 文件",
+    "singleFileLimit": "单文件≤{{max}}"
+  },
+  "contact": {
+    "title": "联系客服",
+    "empty": "暂未配置客服渠道",
+    "scanHint": "请使用对应 App 扫码添加",
+    "loadFailed": "加载客服渠道失败"
+  },
+  "cs": {
+    "tabChat": "在线客服",
+    "tabChannels": "联系渠道",
+    "welcome": "您好，我是 工位搭子 在线客服，请描述您的问题。",
+    "inputPlaceholder": "请输入消息，Enter 发送 / Shift+Enter 换行",
+    "send": "发送",
+    "loadFailed": "加载会话失败",
+    "sendFailed": "发送失败，请重试",
+    "uploadFailed": "上传失败，请重试",
+    "loadOlder": "加载更早消息",
+    "noMore": "没有更多消息了",
+    "image": "发送图片",
+    "file": "发送文件",
+    "closedHint": "该会话已由客服关闭，发送消息将重新开启",
+    "autoClosedHint": "该会话已因超过 15 分钟无消息自动关闭，发送消息将重新开启",
+    "download": "下载",
+    "guestHint": "游客身份聊天：登录后聊天记录将自动保留到账号",
+    "refundRequestTitle": "退款申请已提交",
+    "refundResultTitle": "退款已完成",
+    "refundWaiting": "等待客服处理",
+    "refundReasonLabel": "申请原因",
+    "refundResult": "退回 {{amount}}，扣回 {{points}} 积分",
+    "refundResultLicense": "已退回 {{amount}}，对应授权天数已收回",
+    "refundRejectedTitle": "退款申请未通过",
+    "refundRejectedBody": "未执行退款，订单保持已支付；如仍有疑问可重新提交申请",
+    "offerTitle": "选择套餐发给客服",
+    "offerSent": "已发送给客服，客服会回复收款方式",
+    "offerFailed": "发送失败，请重试",
+    "payMethodTitle": "收款方式",
+    "payMethodHint": "请按以上方式付款，付款后把截图或凭证发到本会话",
+    "orderCreatedTitle": "订单已创建",
+    "orderCreatedHint": "积分已到账，可在套餐页查看",
+    "orderCreatedHintLicense": "授权已到账，可在「我的订单」查看",
+    "loginRequired": "请先登录后再购买套餐",
+    "packagePoints": "积分",
+    "licenseDays": "授权 {{days}} 天",
+    "licenseMonths": "授权 {{months}} 个月",
+    "orderId": "订单号",
+    "cardCode": "卡密",
+    "sellPrice": "售价",
+    "received": "实收"
+  },
+  "lang": {
+    "switched": "语言已切换",
+    "switchFailed": "切换语言失败",
+    "switchTip": "切换语言"
+  },
+  "ai": {
+    "common": {
+      "cancel": "取消",
+      "delete": "删除",
+      "close": "关闭",
+      "save": "保存"
+    },
+    "md": {
+      "listCollapsed": "…共 {{count}} 项（内容较长已折叠）"
+    },
+    "copy": {
+      "copy": "复制",
+      "done": "已复制",
+      "doneLabel": "已复制「{{label}}」",
+      "failed": "复制失败",
+      "demandText": "复制需求文本"
+    },
+    "sess": {
+      "placeholder": "选择会话",
+      "new": "新建",
+      "rename": "重命名",
+      "renameTitle": "重命名会话",
+      "renameFailed": "重命名失败: {{error}}",
+      "namePlaceholder": "会话名称",
+      "deleteConfirm": "删除会话？此操作不可恢复。",
+      "deleteBatchConfirm": "删除选中的 {{count}} 个会话？此操作不可恢复。",
+      "deleteFailed": "删除失败: {{error}}",
+      "selectAll": "全选",
+      "deselectAll": "反选",
+      "selectedCount": "已选 {{count}} 项",
+      "created": "已新建会话",
+      "createFailed": "新建会话失败",
+      "renamed": "已重命名",
+      "deleted": "会话已删除",
+      "deletedCount": "已删除 {{count}} 个会话",
+      "loadFailed": "加载会话失败"
+    },
+    "plan": {
+      "analyzing": "正在分析文件结构，制定处理方案…",
+      "generating": "正在生成方案…",
+      "steps": "处理步骤",
+      "output": "预期产出",
+      "goalTitle": "业务目标",
+      "superseded": "已修订",
+      "confirmStart": "确认并开始处理",
+      "redescribe": "重新描述",
+      "generateFailed": "生成方案失败：{{error}}。请重试或换个说法。",
+      "discarded": "已取消该方案，请重新描述需求。"
+    },
+    "status": {
+      "done": "完成",
+      "failed": "失败",
+      "cancelled": "已取消",
+      "paused": "已暂停"
+    },
+    "run": {
+      "generatingScript": "正在生成处理脚本…",
+      "agentRunning": "智能处理中…",
+      "agentConfirm": "请确认是否继续",
+      "agentConfirmBtn": "确认并执行",
+      "agentExecBtn": "开始执行",
+      "agentCancelBtn": "取消",
+      "agentConfirmed": "已确认",
+      "executing": "正在执行…",
+      "converting": "正在转换…",
+      "identifyingPage": "正在识别第 {{done}}/{{total}} 页并生成文件…",
+      "pausedProduced": "已暂停（已产出 {{count}} 个文件）",
+      "pausedPages": "已暂停（已识别 {{done}}/{{total}} 页）",
+      "pausedIdentified": "已识别 {{done}}/{{total}} 页，已产出文件保留",
+      "cancelled": "处理已取消",
+      "failed": "处理失败",
+      "failedRetry": "处理失败，请重试。",
+      "startFailed": "启动处理失败: {{error}}",
+      "reviseFailed": "方案修订失败: {{error}}",
+      "retryFailed": "重试失败: {{error}}",
+      "rerunFailed": "再次执行失败: {{error}}",
+      "continue": "继续处理",
+      "continueFailed": "继续处理失败: {{error}}",
+      "cancelFailed": "取消失败: {{error}}",
+      "pauseFailed": "暂停失败: {{error}}",
+      "resumeFailed": "继续失败: {{error}}",
+      "rerun": "再次执行",
+      "continueExec": "继续执行",
+      "pause": "暂停",
+      "resume": "继续",
+      "retry": "重试",
+      "outputCount": "共 {{count}} 个产出文件"
+    },
+    "files": {
+      "title": "文件列表",
+      "total": "共 {{count}} 个文件",
+      "produced": "已产出 {{count}} 个文件",
+      "producedEllipsis": "已产出 {{count}} 个文件…",
+      "updated": "已更新",
+      "viewAll": "查看更多({{count}})",
+      "summary": "已选（文件 {{process}} · 模板 {{template}}）",
+      "expand": "展开",
+      "collapse": "收起",
+      "collapseTitle": "收起文件列表",
+      "chooseHint": "设为格式模板",
+      "showAll": "全部",
+      "choose": "添加文件",
+      "chooseEmpty": "添加需要处理的文件到此处",
+      "remove": "移除",
+      "setTemplate": "设为格式模板",
+      "unsetTemplate": "取消模板",
+      "templateBadge": "模板",
+      "templateNoMedia": "图片/PDF 不支持设为模板（模板须为普通格式文件，如 Excel/Word）",
+      "mixedNotSupported": "处理文件不能同时包含普通文件和图片/PDF（模板除外）。可先将图片/PDF 转换为 Excel 文件，再进行二次处理。",
+      "templateHint": "目标格式参考（0-1 个，任意格式）",
+      "chooseTemplate": "选择模板",
+      "updateTemplate": "更新模板",
+      "templateEmpty": "可选：提供目标格式模板让 AI 参考",
+      "search": "搜索文件",
+      "noMatch": "未找到「{{keyword}}」匹配的文件",
+      "none": "没有文件",
+      "selectedCount": "已选 {{count}} 个"
+    },
+    "tab": {
+      "process": "文件",
+      "processCount": "文件（{{count}}）",
+      "template": "模板",
+      "templateCount": "模板（1）"
+    },
+    "input": {
+      "placeholder": "请输入需求描述提示词",
+      "charCount": "{{count}} 字"
+    },
+    "optimize": {
+      "button": "一键优化",
+      "done": "提示词已优化，可再修改后发送",
+      "failed": "优化失败：{{error}}"
+    },
+    "send": {
+      "button": "发送",
+      "resend": "重新发送",
+      "resendTitle": "重新发送给 AI 处理"
+    },
+    "result": {
+      "title": "处理结果"
+    },
+    "modal": {
+      "processFiles": "文件列表",
+      "outputs": "产出文件（{{count}}）"
+    },
+    "picker": {
+      "processTitle": "选择要处理的文件（可多选）",
+      "noProcessFiles": "项目中没有可选的文件",
+      "templateTitle": "选择模板文件（单选，任意格式）",
+      "templateSearch": "搜索模板文件",
+      "noTemplateFiles": "没有更多可选的模板文件（已排除处理文件与当前模板）"
+    },
+    "quota": {
+      "singleFileTooLarge": "单个文件过大",
+      "tooManyFiles": "文件数已达上限",
+      "storageFull": "存储容量已达上限",
+      "singleFileTooLargeDesc": "最大 {{max}}",
+      "tooManyFilesDesc": "已用 {{used}} / {{total}} 个文件",
+      "storageFullDesc": "已用 {{used}} / {{total}}",
+      "scriptHint": "脚本已生成，清理文件后可重新执行，不消耗积分",
+      "mediaHint": "清理文件释放空间后可继续处理剩余内容"
+    },
+    "err": {
+      "goUpdateKey": "去更新 Key",
+      "goConfigKey": "去配置 Key",
+      "goConfigModel": "去配置模型",
+      "goCheckConfig": "去检查配置",
+      "goRenew": "去续费",
+      "goRecharge": "去购买",
+      "BYOK": {
+        "KEY_INVALID": "你的 API Key 无效或已失效",
+        "QUOTA_EXHAUSTED": "你的 Key 额度已用完",
+        "NO_KEY": "还没配置 API Key",
+        "NO_VISION_MODEL": "你的 Key 未配置图像模型，无法处理图片/PDF",
+        "UNREACHABLE": "连接不上你配置的接口地址",
+        "MODEL_MISSING": "你配置的模型不存在或名称有误",
+        "MODEL_UNSUPPORTED": "你填的这个模型不支持这一档要用的能力（例如出图），请换一个支持它的模型",
+        "CONFIG_INVALID": "Key 配置不完整或供应商不受支持",
+        "NO_IMAGE_MODEL": "你的 Key 还没配「图片生成模型」，请到「模型」页里补上",
+        "RATE_LIMITED": "请求太频繁了，请稍等一会儿再试",
+        "MODEL_LIMIT": "超出了这个模型能处理的上限",
+        "MODEL_LIMIT.desc": "这一轮的内容超过了你在「模型」页配的那个模型的上限（上下文长度或最大输出）。文件拆小一点再试，或者换一个上限更大的模型。"
+      },
+      "POINTS": {
+        "INSUFFICIENT": "积分余额不足"
+      },
+      "pointsShortDesc": "当前积分余额不足以支付本次调用，请先购买积分套餐。",
+      "LICENSE": {
+        "EXPIRED": "授权已到期",
+        "REQUIRED": "该功能需要有效的授权",
+        "NOT_FOUND": "未找到授权记录",
+        "REFRESH_PENDING": "授权状态刷新中，请稍后重试"
+      }
+    },
+    "license": {
+      "pillActive": "自有 Key · 至 {{date}}",
+      "pillExpired": "授权已到期",
+      "pillTrial": "体验中",
+      "expiresAt": "有效期至 {{date}}",
+      "daysLeft": "剩 {{days}} 天",
+      "notActivated": "未开通",
+      "expired": "已到期",
+      "renew": "续费",
+      "rechargeRenew": "购买 / 续费",
+      "bannerBefore": "授权将于 {{date}} 到期",
+      "bannerExpired": "授权已到期，AI 与云端功能已停用；本地编辑、打开、保存不受影响",
+      "bannerLocalOk": "本地编辑、打开、保存不受影响",
+      "bannerRenew": "续费",
+      "bannerDismiss": "知道了",
+      "activated": "授权已开通 · 有效期至 {{date}}",
+      "renewed": "已续期 · 有效期至 {{date}}",
+      "stackHint": "购买后叠加到现有到期时间",
+      "ownKeyBadge": "需自备 API Key",
+      "needKeyFirst": "先配置 Key",
+      "segLicense": "授权包",
+      "segPoints": "积分包",
+      "historyTitle": "续费记录",
+      "historyEmpty": "暂无续费记录",
+      "days": "{{days}} 天",
+      "durDaysFmt": "{{days}} 天",
+      "durMonthsFmt": "{{months}} 个月",
+      "buyLicenseHint": "购买后即刻生效，时长可叠加至现有到期时间",
+      "keyNoticeTitle": "授权模式需自备 API Key",
+      "keyNoticeDesc": "在「模型」里填；Key 只加密保存在服务端，换 Key 不影响剩余时长。",
+      "keyNoticeAction": "去配置 API Key",
+      "keyStateReady": "已配置 API Key",
+      "keyStateMissing": "尚未配置 API Key",
+      "needKeyWarn": "尚未配置 API Key，购买前请先到「模型」完成配置",
+      "expiredWarn": "授权已到期，AI 与云端功能已停用；本地编辑、打开、保存不受影响",
+      "segEmptyLicense": "暂无时长套餐",
+      "segEmptyPoints": "暂无积分套餐",
+      "overviewKpi": "剩余时长",
+      "overviewKpiExpired": "已到期",
+      "overviewCalls": "近30天 AI 调用",
+      "overviewNoPoints": "你正在使用自有 API Key，不消耗积分",
+      "overviewConsumeEmpty": "你正在使用自有 API Key，不消耗积分",
+      "pointsZeroOwnKey": "不使用积分（当前走自有 API Key）",
+      "txEmptyOwnKey": "你正在使用自有 API Key，AI 调用不消耗积分；购买与赠送记录会显示在这里",
+      "cardsEmptyLicense": "还没有兑换记录",
+      "trialHint": "你正在用体验积分（剩 {{points}} 分）",
+      "trialLearnMore": "想长期用？了解时长套餐",
+      "guideTitle": "如何注册并获取 API Key",
+      "guideDesc": "点「接入方法」看该平台怎么申请；用哪个平台就在「模型」里选哪个。",
+      "guideGo": "去申请",
+      "guideMethod": "接入方法",
+      "guideNoKey": "无需 Key",
+      "guideGroup": {
+        "cn": "国内平台",
+        "intl": "海外平台",
+        "local": "本地与自定义"
+      },
+      "guide": {
+        "ark": {
+          "step1": "打开火山引擎官网注册账号，并按提示完成实名认证（个人/企业均可）。",
+          "step2": "进入火山方舟控制台，在「开通管理」里开通要用的模型：智能处理模型（如 doubao-seed 系列）与视觉模型（doubao-vision 系列）分别开通。",
+          "step3": "在「API Key 管理」页创建密钥，复制保存——密钥只在创建时完整显示一次，关掉就再也看不到。",
+          "step4": "回到本页：供应商选「火山方舟 Ark」，模型名填模型的完整 ID（如 doubao-seed-1-6-250615），或你在「在线推理」里创建的接入点 ID（ep- 开头）。",
+          "note": "对话与识别可以在同一个账号下各创建一个 Key，本页三档也支持各填一套——不同 Key 的配额和账单互不影响。"
+        },
+        "deepseek": {
+          "step1": "打开 platform.deepseek.com，用手机号或邮箱注册。",
+          "step2": "在控制台按需付费——平台按量计费，余额不足时调用会直接失败。",
+          "step3": "在「API Keys」页面创建密钥，复制保存（只显示一次）。",
+          "step4": "回到本页：接口地址保持默认，智能处理模型填 deepseek-chat（或推理模型 deepseek-reasoner）。",
+          "note": "DeepSeek 目前没有视觉识别模型，只用它填智能处理档即可；视觉识别档请另配一个能看图的平台（如火山方舟、通义千问）。"
+        },
+        "dashscope": {
+          "step1": "用阿里云账号登录百炼控制台，首次进入按提示开通服务（新用户通常有免费额度）。",
+          "step2": "在控制台右上角的「API-KEY」入口创建密钥，复制保存。",
+          "step3": "回到本页：智能处理模型填 qwen-plus 或 qwen-max；视觉识别模型填 qwen-vl-max（VL 即视觉语言模型）。",
+          "step4": "免费额度用完后需要保证阿里云账户有余额，否则会报欠费。"
+        },
+        "zhipu": {
+          "step1": "打开 open.bigmodel.cn 注册账号并完成实名认证。",
+          "step2": "进入「API Keys」页面创建密钥，复制保存。",
+          "step3": "回到本页：智能处理模型填 glm-4-plus（便宜快速可用 glm-4-flash）；视觉识别模型填 glm-4v-plus。"
+        },
+        "moonshot": {
+          "step1": "打开 platform.moonshot.cn，用手机号注册。",
+          "step2": "在控制台给账户补充额度（新账号一般有少量体验额度）。",
+          "step3": "在「API Key 管理」页面新建密钥，复制保存。",
+          "step4": "回到本页：智能处理模型填 moonshot-v1-8k 或 kimi-k2 系列。",
+          "note": "Kimi 的视觉能力有限，视觉识别档建议另配平台。"
+        },
+        "siliconflow": {
+          "step1": "打开 cloud.siliconflow.cn，用手机号注册。",
+          "step2": "在「账户管理 → API 密钥」里新建密钥，复制保存。",
+          "step3": "回到本页：模型名填模型广场里的**完整名称**，如 deepseek-ai/DeepSeek-V3、Qwen/Qwen2.5-VL-72B-Instruct。",
+          "note": "同一个 Key 既能调智能处理模型也能调视觉模型，所以三档可以填同一个 Key、只是模型名不同——这是最省事的组合方式。"
+        },
+        "qianfan": {
+          "step1": "打开百度智能云注册账号，并完成实名认证（个人/企业均可）。",
+          "step2": "进入千帆大模型平台，在「模型服务」里开通要用的模型（ERNIE 4.5 系列等），文本与多模态模型分别开通。",
+          "step3": "在「API Key 管理」里创建密钥（形如 bce-v3/ALTAK-…），复制保存——千帆 v2 接口只认这种 Key。",
+          "step4": "回到本页：智能处理模型填 ernie-4.5-turbo-128k 这类名称；视觉识别模型填多模态的 ernie-4.5-turbo-vl。",
+          "note": "千帆的「API Key」和百度智能云的「访问密钥 AK/SK」不是一回事，本页要填的是前者，别拿错。"
+        },
+        "hunyuan": {
+          "step1": "用腾讯云账号登录后进入「腾讯混元大模型」控制台，按提示开通服务（新用户通常有免费额度）。",
+          "step2": "在「API Key 管理」页新建密钥，复制保存（只在创建时完整显示一次）。",
+          "step3": "回到本页：智能处理模型填 hunyuan-turbos-latest（快而便宜）或 hunyuan-large；视觉识别模型填混元的视觉模型（hunyuan-vision 系列，需先在控制台开通）。",
+          "note": "混元的开通是按模型逐个来的：没在控制台开通的模型，填了名字也会报「模型不存在」。"
+        },
+        "spark": {
+          "step1": "打开讯飞开放平台注册账号，并完成实名认证。",
+          "step2": "在控制台创建应用，然后在「星火认知大模型」服务下领取或购买 tokens 套餐。",
+          "step3": "进入该服务的详情页，找到 APIPassword（HTTP 兼容接口认的就是这一串），复制保存。",
+          "step4": "回到本页：接口地址保持默认，模型名按你领的套餐填 generalv3.5、4.0Ultra 或 lite。",
+          "note": "星火的 Key 与具体「服务」绑定：没领券的服务即使填对 Key 也用不了。另外它以文本模型为主，视觉识别档建议另配能看图的平台。"
+        },
+        "minimax": {
+          "step1": "打开 MiniMax 开放平台，用手机号注册并完成实名认证。",
+          "step2": "在「账户管理 → 接口密钥」里新建密钥，复制保存（一个 Key 归属一个 Group）。",
+          "step3": "回到本页：智能处理模型填 MiniMax-Text-01 或 MiniMax-M1；视觉识别模型填 MiniMax-VL-01。",
+          "note": "国内站（minimaxi.com）与海外站（minimax.io）账号不通用，本页预设的是国内站地址；海外账号请把接口地址改成 https://api.minimax.io/v1。"
+        },
+        "stepfun": {
+          "step1": "打开阶跃星辰开放平台注册账号，并完成实名认证。",
+          "step2": "在「接口密钥」页新建密钥，复制保存。",
+          "step3": "回到本页：智能处理模型填 step-2-16k 或更新的版本号；视觉识别模型填阶跃的视觉模型 step-1v-8k。"
+        },
+        "baichuan": {
+          "step1": "打开百川智能开放平台注册账号，并完成实名认证。",
+          "step2": "在控制台创建应用，并按需购买额度。",
+          "step3": "在「API Key」页新建密钥，复制保存。",
+          "step4": "回到本页：智能处理模型填 Baichuan4-Turbo（便宜快速）或 Baichuan4。",
+          "note": "百川以文本模型为主，视觉识别档建议另配能看图的平台。"
+        },
+        "sensenova": {
+          "step1": "打开商汤大装置控制台（SenseCore）注册账号，并完成实名认证。",
+          "step2": "进入「日日新大模型」开通服务，在密钥管理里新建 API Key，复制保存。",
+          "step3": "回到本页：接口地址保持默认（地址里的 compatible-mode 就是它的 OpenAI 兼容层）；智能处理模型填 SenseChat-5 或 SenseNova-V6-Pro，视觉识别模型填多模态的 SenseNova-V6-Turbo。"
+        },
+        "infini": {
+          "step1": "打开无问芯穹云平台（Infini-AI）注册账号。",
+          "step2": "进入「大模型服务平台（MaaS）」，在密钥管理里新建 API Key，复制保存。",
+          "step3": "回到本页：接口地址保持默认；模型名填模型广场里的名称，如 qwen2.5-7b-instruct、deepseek-v3。",
+          "note": "平台聚合了多家开源模型，一个 Key 既能调文本也能调视觉模型，模型名以模型广场上写的为准。"
+        },
+        "ppio": {
+          "step1": "打开 PPIO 派欧云（ppinfra.com）注册账号，并完成实名认证。",
+          "step2": "在控制台的「密钥管理」里新建 API Key，复制保存。",
+          "step3": "回到本页：接口地址保持默认（结尾的 v3/openai 是它的兼容前缀）；模型名必须带厂商前缀，如 deepseek/deepseek-v3、qwen/qwen-2.5-72b-instruct。",
+          "note": "PPIO 是聚合平台，一个 Key 覆盖多家开源模型；模型名漏掉厂商前缀会直接报「模型不存在」。"
+        },
+        "huawei": {
+          "step1": "打开华为云注册账号，并完成实名认证。",
+          "step2": "进入 ModelArts Studio（MaaS）控制台，在「在线推理 → 预置服务」里开通要用的模型（盘古、DeepSeek 等）。",
+          "step3": "在「API Key 管理」里创建密钥，复制保存。",
+          "step4": "回到本页：接口地址保持默认；模型名照抄控制台里的「服务名称」（如盘古/DeepSeek 各版本），它没有统一的短名。",
+          "note": "华为云按区域提供服务，Key 与开通的区域绑定——控制台切到哪个区域，就用那个区域开通的模型。"
+        },
+        "openai": {
+          "step1": "打开 platform.openai.com 注册账号并完成邮箱验证。",
+          "step2": "在 Billing 页面添加余额：账户没有余额时，即使 Key 正确也会返回 429，看起来像「额度用完」。",
+          "step3": "进入 API keys 页面，点 Create new secret key，复制保存（只显示一次）。",
+          "step4": "回到本页：智能处理模型填 gpt-4o-mini 这类文本模型；视觉识别模型填支持图片输入的 gpt-4o。",
+          "note": "中国大陆网络通常无法直连 api.openai.com，需要自备网络环境；否则连接测试会一直报「无法连接」。"
+        },
+        "anthropic": {
+          "step1": "打开 console.anthropic.com 注册账号，按提示完成验证。",
+          "step2": "在 Billing 里添加余额：余额为 0 时即使 Key 正确也会被拒。",
+          "step3": "在 API Keys 页创建密钥，复制保存（只显示一次）。",
+          "step4": "回到本页：接口地址保持默认（/v1 就是 Anthropic 的 OpenAI 兼容层）；智能处理与视觉识别模型都可以填 claude-sonnet-4-5——Claude 本身就能读图。",
+          "note": "中国大陆网络通常无法直连 api.anthropic.com，需要自备网络环境；视觉任务调用的是它的兼容层，图片按 OpenAI 的格式发送。"
+        },
+        "gemini": {
+          "step1": "用 Google 账号登录 Google AI Studio，点「Get API key」创建密钥。",
+          "step2": "复制保存——这串 Key 在 AI Studio 里可随时查看，但仍建议单独存好。",
+          "step3": "回到本页：接口地址保持默认（/v1beta/openai 是 Google 的 OpenAI 兼容层）；智能处理模型填 gemini-2.5-flash，视觉识别模型填 gemini-2.5-pro——Gemini 全系都能读图。",
+          "note": "中国大陆网络通常无法直连 generativelanguage.googleapis.com，需要自备网络环境；免费档有每分钟请求数限制，超额会报 429。"
+        },
+        "xai": {
+          "step1": "打开 console.x.ai 注册账号，并在 Billing 里添加余额。",
+          "step2": "在 API Keys 页创建密钥，复制保存。",
+          "step3": "回到本页：智能处理模型填 grok-4（想省钱可用 grok-3-mini）；视觉识别模型同样填 grok-4——Grok 支持图片输入。",
+          "note": "中国大陆网络通常无法直连 api.x.ai，需要自备网络环境。"
+        },
+        "mistral": {
+          "step1": "打开 console.mistral.ai 注册账号（需海外邮箱）。",
+          "step2": "在 Billing 里绑定支付方式——新账号一般有免费试用额度。",
+          "step3": "在 API Keys 页创建密钥，复制保存。",
+          "step4": "回到本页：智能处理模型填 mistral-large-latest；视觉识别模型填 pixtral-large-latest（Pixtral 是 Mistral 的视觉系列）。",
+          "note": "中国大陆网络通常无法直连 api.mistral.ai，需要自备网络环境。"
+        },
+        "groq": {
+          "step1": "打开 console.groq.com，用 Google 或 GitHub 账号登录。",
+          "step2": "在 API Keys 页创建密钥，复制保存。",
+          "step3": "回到本页：智能处理模型填 llama-3.3-70b-versatile 或 llama-3.1-8b-instant（Groq 主打推理速度）。",
+          "note": "Groq 以文本模型为主，视觉识别档建议另配能看图的平台；中国大陆网络通常无法直连。"
+        },
+        "together": {
+          "step1": "打开 api.together.ai 注册账号，并在 Billing 里添加余额。",
+          "step2": "在 Settings → API Keys 里新建密钥，复制保存。",
+          "step3": "回到本页：模型名填「厂商/模型」格式的完整 id，如 meta-llama/Llama-3.3-70B-Instruct-Turbo。",
+          "note": "平台上文本与视觉模型都有（如 Qwen2.5-VL 系列），三档可共用一个 Key；中国大陆网络通常无法直连。"
+        },
+        "fireworks": {
+          "step1": "打开 fireworks.ai 注册账号，并在 Billing 里添加余额。",
+          "step2": "在 Account → API Keys 里新建密钥，复制保存。",
+          "step3": "回到本页：模型名必须写全路径，如 accounts/fireworks/models/llama-v3p3-70b-instruct。",
+          "note": "模型名漏掉 accounts/fireworks/models/ 前缀会直接报「模型不存在」；中国大陆网络通常无法直连。"
+        },
+        "deepinfra": {
+          "step1": "打开 deepinfra.com 注册账号（支持 Google / GitHub 登录）。",
+          "step2": "在 Dashboard → API Keys 里创建密钥，复制保存。",
+          "step3": "回到本页：接口地址保持默认（结尾的 /v1/openai 是它的兼容层）；模型名填平台上的完整 id，如 meta-llama/Meta-Llama-3.1-8B-Instruct。",
+          "note": "平台上文本与视觉模型都有，三档可共用一个 Key；中国大陆网络通常无法直连。"
+        },
+        "perplexity": {
+          "step1": "打开 perplexity.ai 注册账号（API 需海外支付方式）。",
+          "step2": "先在 Billing 里充入额度，再到 Settings → API 生成密钥并复制保存。",
+          "step3": "回到本页：接口地址保持默认（它的兼容前缀就是根路径）；智能处理模型填 sonar 或 sonar-pro。",
+          "note": "Sonar 自带联网检索，适合查资料类问题；中国大陆网络通常无法直连 api.perplexity.ai。"
+        },
+        "cerebras": {
+          "step1": "打开 cloud.cerebras.ai，用邮箱或 Google 账号注册。",
+          "step2": "在 API Keys 页创建密钥，复制保存。",
+          "step3": "回到本页：智能处理模型填 llama3.1-8b 或 llama-3.3-70b（Cerebras 主打超快推理）。",
+          "note": "Cerebras 以文本模型为主，视觉识别档建议另配能看图的平台；中国大陆网络通常无法直连。"
+        },
+        "openrouter": {
+          "step1": "打开 openrouter.ai，用 Google / GitHub 账号或邮箱注册。",
+          "step2": "在 Keys 页面点 Create Key，复制保存。",
+          "step3": "回到本页：模型名填「厂商/模型」格式的完整 id，如 openai/gpt-4o-mini、anthropic/claude-sonnet-4。",
+          "note": "OpenRouter 是聚合网关，一个 Key 就能覆盖多家模型（含视觉模型），适合不想逐个平台注册的情况。"
+        },
+        "ollama": {
+          "step1": "从官网下载并安装 Ollama（Windows / macOS / Linux 都有安装包）。",
+          "step2": "安装后在命令行拉取模型，例如 ollama pull qwen2.5:7b；需要图像识别就拉 llava 这类视觉模型。",
+          "step3": "回到本页：接口地址填 http://localhost:11434/v1，API Key 留空（本地服务不校验密钥），模型名填刚才拉取的模型名。",
+          "note": "本地方案不产生任何费用，但模型跑在你的电脑上，需要足够的显存/内存；7B 级别模型建议 8GB 以上显存。"
+        },
+        "custom": {
+          "step1": "先确认你的服务提供 OpenAI 兼容接口（路径形如 /v1/chat/completions）——中转站、自建网关、企业内网代理都算。",
+          "step2": "回到本页：接口地址填服务商给的 base url，**填到 /v1 为止**，不要带 /chat/completions。",
+          "step3": "填入该服务要求的 Key 与模型名（模型名以服务商文档为准，各家中转的叫法不一样）。",
+          "note": "自定义端点没有预设地址，接口地址必须手填；地址填错时「测试连接」会直接报错，可据此排查。"
+        },
+        "link": {
+          "register": "注册账号",
+          "console": "控制台",
+          "keys": "获取 API Key",
+          "download": "下载安装",
+          "docs": "官方文档"
+        }
+      }
+    },
+    "empty": {
+      "tip": "开始对话吧——描述你希望怎么处理这些文件。表格、图片、PDF、Word 都可以交给它：它会自己看内容、自己算，按你的要求产出文件。"
+    },
+    "download": {
+      "file": "下载文件",
+      "batch": "打包下载",
+      "batchAll": "打包下载全部文件",
+      "failed": "下载失败: {{error}}",
+      "batchFailed": "打包下载失败: {{error}}"
+    },
+    "paste": {
+      "title": "粘贴数据",
+      "hint": "从 Excel/表格复制内容后粘贴到此处（自动识别 Tab/逗号分隔），导入为 CSV 文件并加入处理文件。",
+      "placeholder": "在此粘贴表格数据…",
+      "import": "导入",
+      "empty": "粘贴内容为空",
+      "success": "已导入「{{name}}」（{{rows}} 行 × {{cols}} 列）",
+      "fileName": "粘贴数据"
+    },
+    "step": {
+      "other": "正在处理",
+      "webSnapshot": "正在截图预览",
+      "webPdf": "正在生成 PDF",
+      "openInApp": "正在应用内打开",
+      "dataExec": "正在分析数据",
+      "createWorkbook": "正在生成表格",
+      "writeCells": "正在写入数据",
+      "styleRange": "正在设置格式",
+      "setColumnWidths": "正在调整列宽",
+      "setRowHeights": "正在调整行高",
+      "mergeCells": "正在合并单元格",
+      "addChart": "正在添加图表",
+      "addPivotTable": "正在添加透视表",
+      "addTable": "正在添加表格",
+      "addComment": "正在添加批注",
+      "addPicture": "正在插入图片",
+      "openWorkbook": "正在读取文件",
+      "listSheets": "正在读取文件",
+      "readRows": "正在读取数据",
+      "createDocx": "正在生成 Word 文档",
+      "createPptx": "正在生成 PPT 演示",
+      "createXlsm": "正在生成宏工作簿",
+      "injectVba": "正在处理宏功能",
+      "readVba": "正在读取宏",
+      "scanVba": "正在检查宏",
+      "deleteVbaModule": "正在整理宏",
+      "renameVbaModule": "正在整理宏",
+      "visionExtract": "正在识别图片/PDF",
+      "pdfPages": "正在读取 PDF",
+      "inspectDataset": "正在查看数据字段",
+      "queryData": "正在统计汇总",
+      "createReport": "正在生成报表",
+      "appendFile": "正在写入文件",
+      "confirm": "正在准备方案",
+      "finalize": "正在完成"
+    },
+    "rerun": {
+      "instruction": "再次执行"
+    },
+    "report": {
+      "title": "报表预览",
+      "loading": "正在取数…",
+      "empty": "报表没有可显示的内容",
+      "cellEmpty": "（无数据）",
+      "error": "取数失败",
+      "rows": "共 {{count}} 行",
+      "collapsed": "收起报表",
+      "expanded": "展开报表",
+      "exportHtml": "导出 HTML",
+      "exportPng": "导出长图",
+      "exportCards": "导出卡片",
+      "exportPdf": "导出 PDF",
+      "exportMenu": "导出",
+      "print": "打印",
+      "exportDone": "已导出",
+      "exporting": "正在导出…",
+      "exportFailed": "导出失败",
+      "exportFilterDisabled": "此浏览器不支持筛选：筛选栏照常显示默认数据，但拨动不会生效。换用新版 Chrome / Edge / Safari 打开即可。",
+      "exportOptions": "导出设置",
+      "exportLayout": "版式",
+      "exportPageName": "页名",
+      "exportPageNameShow": "显示",
+      "exportPageNameHide": "隐藏",
+      "exportScope": "导出范围",
+      "exportScopeAll": "全选",
+      "exportScopeNone": "清空",
+      "exportScopeHint": "只导出勾选的内容：没勾的不会进这份文件（不是藏起来，是根本不在里面）。点一页会连带勾上它下面的卡片；只想去掉其中一张，展开后单独取消它。",
+      "exportScopeEmpty": "一页都没勾，这份文件会是空的",
+      "exportPassphrase": "打开口令",
+      "exportPassphrasePlaceholder": "留空 = 不加密",
+      "exportPassphraseHint": "这是内容加密，不是访问控制：口令弱的挡不住暴力破解，也挡不住本来就有口令的人。它管用的地方是——文件被转出去之后，没有口令的人仍然看不了。",
+      "exportWatermark": "水印",
+      "exportWatermarkPlaceholder": "留空 = 不加",
+      "exportWatermarkHint": "本件为谁而发就写谁（如「华东大区」）：页脚多一行、纸面铺一层极淡的水印，编号每份都不同——截图流出去之后能对上是谁的那一份。",
+      "watermarkLine": "本件为 {name} 于 {date} 专阅 · {id}",
+      "scoped": "本件为节选：未包含报表的全部页面与卡片",
+      "exportPagedPngHint": "分页会把每页各存成一张图，下一步选择保存目录",
+      "insightPageTitle": "AI 解读",
+      "editNoBase": "这份报表的基准定义已不可读，请重新生成报表",
+      "seal": {
+        "title": "加密报表",
+        "prompt": "请输入打开口令",
+        "open": "打开",
+        "wrong": "口令不对（或者这份文件在传递中被改坏了）",
+        "broken": "这份文件不完整，打不开",
+        "unsupported": "此浏览器不支持解密，请换用新版 Chrome / Edge / Safari 打开"
+      },
+      "theme": {
+        "menu": "主题配色",
+        "business": "商务",
+        "vivid": "鲜明",
+        "muted": "素雅",
+        "pastel": "粉彩",
+        "paper": "纸白",
+        "inkwash": "写意",
+        "ink": "墨玉",
+        "glacier": "冰蓝",
+        "sky": "天青",
+        "lake": "湖蓝",
+        "sea": "海蓝",
+        "azure": "蔚蓝",
+        "indigo": "靛青",
+        "navy": "藏青",
+        "celadon": "青瓷",
+        "billow": "碧波",
+        "mint": "薄荷",
+        "fresh": "清新",
+        "peacock": "孔雀",
+        "deepgreen": "墨绿",
+        "bamboo": "竹青",
+        "olive": "橄榄",
+        "sage": "艾绿",
+        "lime": "柠檬",
+        "turmeric": "姜黄",
+        "champagne": "香槟",
+        "khaki": "卡其",
+        "apricot": "杏黄",
+        "warm": "暖阳",
+        "oat": "燕麦",
+        "camel": "驼色",
+        "latte": "奶咖",
+        "cocoa": "可可",
+        "dousha": "豆沙",
+        "pomegranate": "石榴",
+        "wine": "酒红",
+        "rose": "绯樱",
+        "rosegold": "玫瑰",
+        "coral": "珊瑚",
+        "peach": "蜜桃",
+        "magenta": "梅红",
+        "rouge": "胭脂",
+        "violetblue": "青莲",
+        "violet": "紫藤",
+        "grape": "葡萄",
+        "lilac": "丁香",
+        "mulberry": "绛紫",
+        "lotus": "藕荷",
+        "forest": "松林",
+        "abyss": "深海",
+        "screen": "夜幕",
+        "midnight": "午夜",
+        "starry": "星空",
+        "nocturne": "夜紫",
+        "ember": "余烬",
+        "ingot": "暗金",
+        "graphite": "石墨",
+        "obsidian": "玄墨",
+        "dusk": "暮色",
+        "custom": "自定义",
+        "applied": "已换成「{{name}}」主题",
+        "customBase": "基础主题",
+        "customReset": "恢复这一格",
+        "customPaletteAdd": "加一色",
+        "customPaletteRemove": "去掉这一色",
+        "slot": {
+          "ecTick": "坐标轴刻度",
+          "ecLegend": "图例文字",
+          "ecAxisLine": "轴线",
+          "ecSplit": "网格线",
+          "ecPalette": "图表色板",
+          "pageBg": "页面底色",
+          "pageText": "正文文字",
+          "pageMuted": "次要文字",
+          "pageCardBg": "卡片底色",
+          "pageCardBorder": "卡片边框",
+          "pageRowBorder": "行分隔线",
+          "pageHeadBg": "表头底色",
+          "toneGood": "上升色",
+          "toneWarn": "警示色",
+          "toneBad": "下降色",
+          "scale": "色阶"
+        }
+      },
+      "regenerate": {
+        "menu": "按 JSON 定义重新生成",
+        "running": "正在按 JSON 重新生成…",
+        "done": "已按 JSON 重新生成",
+        "failed": "重新生成失败"
+      },
+      "layout": {
+        "menu": "编辑布局",
+        "title": "编辑布局",
+        "hint": "拖动卡片移动，拖右下角改大小；红框表示这个位置放不下",
+        "modeEdit": "编辑",
+        "modePreview": "预览",
+        "apply": "应用",
+        "cancel": "取消",
+        "applying": "正在重出报表…",
+        "applied": "布局已应用，报表已更新",
+        "unchanged": "布局没有改动",
+        "dirty": "{{n}} 处改动",
+        "emptyPage": "这一页没有组件",
+        "loadFailed": "读不到报表定义，无法编辑布局"
+      },
+      "design": {
+        "menu": "设计报表",
+        "createMenu": "新建报表",
+        "createNoGroup": "先建一个文件夹，报表要放进文件夹里",
+        "aiSession": "报表助手",
+        "aiEmpty": "跟我说要怎么改这份报表 —— 加卡片、换图型、改配色、调版式都行。改的就是左边这份报表，改动前会自动留一份版本，可回退。",
+        "aiPlaceholder": "想要怎么改这份报表？",
+        "creating": "正在新建报表…",
+        "created": "已建好，可以开始设计了",
+        "createFailed": "新建报表失败",
+        "noJson": "找不到这份报表的定义文件，无法打开设计器",
+        "sessionName": "手工报表",
+        "instructions": "手工新建",
+        "blankName": "新建报表",
+        "blankInstructions": "手工新建空报表",
+        "pageTitle": "概览",
+        "textDefault": "从这里开始",
+        "blankText": "从左边选一份数据源开始",
+        "hint": "拖卡片移位置，拖右下角改大小；点一下卡片，在右侧改它的数据与外观",
+        "dirty": "有未保存的改动",
+        "unchanged": "没有改动",
+        "undo": "撤销",
+        "redo": "重做",
+        "undoHint": "撤销（Ctrl+Z）",
+        "redoHint": "重做（Ctrl+Shift+Z）",
+        "save": "保存",
+        "saving": "正在保存并更新报表…",
+        "saved": "已保存，报表已更新",
+        "saveIssues": "有 {{n}} 处需要改，已标在对应的卡片或数据源上",
+        "noRoom": "这一页排不下了",
+        "panels": {
+          "picked": "已选 {{n}} 张",
+          "new": "建窗口",
+          "clear": "取消选择",
+          "block": "窗口",
+          "hint": "把几张卡片装进一个带标题的框里。框有自己固定的位置和大小——拖框只动框，卡片还在原地；想让一张卡属于这个框，把它拖进框里（整个落在里面才算）",
+          "cards": "框里 {{n}} 张卡片",
+          "nestedSkipped": "只有同一个父（同一层）下的卡片才能圈在一起：窗口里那 {{n}} 张不跟着圈",
+          "title": "标题",
+          "titlePlaceholder": "给这一块起个名字",
+          "headerRows": "标题栏高度",
+          "headerRowsHint": "标题栏占几整行，一行 48px。框里的卡片从标题栏下面开始算。",
+          "headFilters": "标题栏筛选",
+          "headFiltersHint": "被列上的筛选器画在这个窗口的标题栏上，并且只作用于这个窗口里的卡片（含嵌在里面的窗口）。页面级的筛选器格子里照旧也画它——两处是同一份取值，拨哪一处另一处都跟着变（标题栏上这颗只拨得动这个窗口，格子里那颗也同上）。最多摆 3 条：再多就会超出一行被裁掉，读者拨不到；另外范围里得有卡认得出这条的字段才有用，一份都不吃时拨它那几块不会变。",
+          "headFiltersPlaceholder": "标题栏上不摆筛选器",
+          "headFiltersNone": "这份报表还没有筛选器",
+          "fill": "底色",
+          "border": "边框",
+          "pad": "内边距",
+          "padHint": "往内收：数字越大，框里的卡片离框边越远。缺省「与卡片间距一致」= 12，全仓别处那一圈间隔也是 12（页边距、卡片之间、标题栏到内容区）。",
+          "padTiers": {
+            "0": "贴边",
+            "12": "与卡片间距一致",
+            "24": "宽松"
+          },
+          "arrange": "框内排列",
+          "arrangeHint": "把窗口里的卡片排整齐：纵向排开 = 满宽等高铺满它们现在占的那几行；一行排开 = 等宽从左起；压紧 = 保持各自大小，把竖直方向的空档收掉（缝就是栅格缝）。只动位置与大小，别的都不碰，而且可以撤销。",
+          "arrangeModes": {
+            "stack": "纵向排开",
+            "row": "一行排开",
+            "pack": "压紧"
+          },
+          "childChrome": "框内卡片",
+          "childChromeHint": "一次给这个窗口里**声明过的**卡片写底色与边框（只写关掉那一侧，所以「恢复默认」是把键删掉）。卡放进窗口里必然双重描边——框一圈、卡一圈，这两颗是那件事的解药。",
+          "chromeOff": "去掉边框底色",
+          "chromeOn": "恢复默认",
+          "remove": "删除窗口",
+          "removeConfirm": "删除这个窗口？框里的 {{n}} 张卡片会一起删掉。",
+          "issue": {
+            "NO_ROOM": "这儿放不下：标题栏得占在最上面那张卡片的上方，往下挪又撞上别的卡片了。先把上面的东西腾出一行，或者少选几张。",
+            "TOO_MANY": "窗口到上限了（最多 20 个）",
+            "TOO_SHALLOW": "这个窗口太矮了：标题栏吃完就什么都不剩，至少再高一行",
+            "TOO_DEEP": "套得太深了（最多 8 层）",
+            "PARTIAL_OVERLAP": "框压着别的卡片了，而且没整个罩住它。要么把框拉大到能装下它，要么把它让开——卡在框边上半进半出是不行的。",
+            "DUPLICATE": "这个位置上已经有一个一模一样的窗口了"
+          }
+        },
+        "filterCell": {
+          "removeConfirm": "删掉这一格？这上面还有 {{n}} 条筛选器没有别处可放，会一起删掉。"
+        },
+        "palette": {
+          "title": "组件",
+          "kpi": "指标卡",
+          "table": "明细表",
+          "compare": "对比卡",
+          "text": "文本",
+          "filter": "筛选器",
+          "image": "图片",
+          "panel": "窗口",
+          "components": "组件",
+          "imageFull": "这份报表的图片数已经到顶（版本历史会逐份复制定义，图片跟着走）",
+          "search": "搜索组件",
+          "searchEmpty": "没有匹配的组件",
+          "global": "设置",
+          "globalHint": "打开这份报表的全局设置：页面 / 视图 / 版式 / 主题",
+          "divider": "分隔线",
+          "heading": "标题条",
+          "spacer": "占位块",
+          "progress": "进度",
+          "rank": "排行",
+          "metric_group": "指标组",
+          "chart_table": "图表+明细表"
+        },
+        "tab": {
+          "page": "页面"
+        },
+        "page": {
+          "title": "页标题",
+          "label": "页",
+          "prev": "前移",
+          "next": "后移",
+          "lastOne": "正文至少要留一页",
+          "count": "共 {{n}} 页",
+          "newTitle": "第 {{n}} 页",
+          "add": "新建页面",
+          "addView": "新建视图",
+          "newViewTitle": "视图 {{n}}",
+          "viewBadge": "视图",
+          "viewBadgeHint": "这一页只在抽屉/弹窗里出现，不进正文、不进打印",
+          "rename": "重命名",
+          "renameTitle": "重命名页面",
+          "dragHint": "按住左右拖动可调整页序",
+          "removeConfirm": "删掉「{{name}}」这一页？这一页上的组件会一起没了。"
+        },
+        "manage": {
+          "pages": "页面管理",
+          "views": "视图管理",
+          "layout": "版式管理",
+          "theme": "主题管理",
+          "headPages": "正文页",
+          "headViews": "视图",
+          "headLayout": "版式",
+          "headCard": "卡片",
+          "headTheme": "配色",
+          "themeSearch": "搜索主题",
+          "themeFamilyAll": "全部",
+          "themeFamily": {
+            "neutral": "中性",
+            "blue": "蓝",
+            "cyan": "青",
+            "green": "绿",
+            "yellow": "黄",
+            "orange": "橙棕",
+            "red": "红粉",
+            "purple": "紫",
+            "dark": "深色"
+          },
+          "pagesHint": "拖动手柄可以排序",
+          "viewsHint": "拖动手柄可以排序",
+          "layoutHint": "这份报表打开时摊成哪种版式。",
+          "themeHint": "这份报表打开时用哪套配色。",
+          "themeHintCustom": "改过的颜色只作用于这份报表，产物里也带着。",
+          "current": "当前",
+          "form": "页面形态",
+          "pageName": "分页名称",
+          "allow": "读者可切换",
+          "readerOn": "读者可换",
+          "readerOff": "读者不能换",
+          "pagesEmpty": "还没有正文页",
+          "viewEmpty": "还没有建过视图",
+          "namesOn": "显示",
+          "namesOff": "隐藏",
+          "viewCount": "共 {{n}} 个视图",
+          "viewUsed": "{{n}} 张卡片在用",
+          "viewUnused": "还没有卡片在用",
+          "viewWide": "偏宽",
+          "dragHint": "按住上下拖动可以改次序",
+          "openPage": "打开这一页",
+          "openView": "打开这个视图",
+          "openTheme": "打开主题设置",
+          "viewRemove": "删掉视图「{{name}}」？{{n}} 张卡片引用了它，删掉之后读者点开那几格不会有反应。",
+          "viewRemoveFree": "删掉视图「{{name}}」？",
+          "cardStyle": "卡片样式",
+          "headAlign": "标题对齐",
+          "legendAlign": "图例对齐"
+        },
+        "view": {
+          "paged": "分页",
+          "flow": "连续",
+          "current": "当前页"
+        },
+        "editView": {
+          "label": "编辑视角",
+          "flow": "连续视图",
+          "paged": "分页视图"
+        },
+        "pageTooMany": "最多 {{n}} 页",
+        "group": {
+          "data": "数据",
+          "style": "样式",
+          "interaction": "交互",
+          "head": "标题"
+        },
+        "panel": {
+          "title": "配置",
+          "none": "选一张卡片来改它",
+          "text": "文本内容",
+          "insertVar": "插入变量",
+          "insertVarPick": "选一个插到光标处",
+          "textTier": "样式",
+          "textAlign": "水平对齐",
+          "align": "水平对齐",
+          "valign": "垂直对齐",
+          "textValign": "垂直对齐",
+          "textBoxed": "背景与边框",
+          "textRich": "段落与强调",
+          "textRichHint": "开：换行分成段落、段间留空，**两个星号**之间的字加粗。关：整串字原样印出来——存量报表里写过的 ** 会当场变粗，所以默认关着。",
+          "image": "图片",
+          "imageRepick": "换一张",
+          "imageFit": "铺法",
+          "imageAlt": "替代文字",
+          "imageAltHint": "一句话说明这张图",
+          "dims": "维度",
+          "addDim": "加维度",
+          "removeDim": "删除这个维度",
+          "grainOrphan": "这一条绑的列已经不在字段清单里了——在旁边改选一列即可",
+          "bin": "分档",
+          "binCount": "{{n}} 档",
+          "binHint": "把这一列的数值切成几档，档名就是图上的横轴。值正好等于分界点的归上一档（500 落在「≥500」里）",
+          "binEmpty": "还没有分界点——点「加分界点」开始",
+          "binEdges": "分界点",
+          "binLabels": "档名",
+          "binAddEdge": "加分界点",
+          "binRemoveEdge": "删掉这个分界点",
+          "binOff": "取消分档",
+          "grain": {
+            "raw": "不分组",
+            "day": "按日",
+            "month": "按月",
+            "quarter": "按季",
+            "year": "按年"
+          },
+          "measures": "指标",
+          "pick": "请选择",
+          "addMeasure": "加指标",
+          "removeMeasure": "删除这个指标",
+          "column": "列",
+          "alias": "别名",
+          "dupMeasure": "输出列名「{{name}}」和其它指标重名，保存会被拒",
+          "customAggHint": "改成自定义聚合（聚合方式 + 物理列）",
+          "refHint": "改成引用语义层里的指标",
+          "measureRef": "语义指标",
+          "measureAgg": "自定义聚合",
+          "measureRatio": "比值 ÷",
+          "measureSub": "差值 −",
+          "measureAdd": "求和 +",
+          "measureMul": "乘积 ×",
+          "measurePct": "占比 %",
+          "measureHint": "换成别的写法",
+          "opLeft": "左",
+          "opRight": "右",
+          "rawMeasureHint": "这种写法面板认不出来，只能原样保留——改动它的唯一方式是删掉重配",
+          "filters": "本卡筛选",
+          "filtersHint": "只作用于这一张卡片，读者改不了。整份报表的筛选在「筛选器」卡片上（选中它就能改）",
+          "addFilter": "加筛选",
+          "removeFilter": "删除这条筛选",
+          "listValue": "多个值，回车分隔",
+          "sort": "排序",
+          "asc": "升序",
+          "desc": "降序",
+          "addSort": "加排序",
+          "removeSort": "删除这个排序",
+          "limit": "行数上限",
+          "topN": "只看前 N",
+          "topNHint": "在**筛选结果**上取前 N 组，不是在全部数据上取——读者拨一下筛选器，前 N 组跟着变。按本卡的某个指标排，`n` 是组数。",
+          "topNCount": "组数",
+          "topNOrder": "降序（取最大的 N 组）",
+          "topNOrderAsc": "升序（取最小的 N 组）",
+          "topNWithTotals": "「只看前 N」截掉的那些组不进表尾合计：明细只有 N 行，底下那行却是全表的数。两个只能留一个。",
+          "topNNeedsDim": "**「前 N 组」要先有「组」**：这张卡没有分组维度，取前 N 组与不取是同一个结果。先去上面「维度」里加一个。",
+          "having": "指标筛选",
+          "havingHint": "**逐组算完再筛**（与「筛选」那一栏的「先筛行再算」是两件事）：留下满足条件的那些组，其余连图表里也不出现。",
+          "havingWithTotals": "「指标筛选」筛掉的行不进表尾合计，底下那行就成了筛后的数——两个口径同屏，读者分不出它是谁的和。两个只能留一个。",
+          "havingWithSubtotals": "分组小计是按当前筛选结果重算的，它不知道「指标筛选」——同一张表上会出现「上面几行的和与下面那行的和不相等」。两个只能留一个。",
+          "addHaving": "加一条",
+          "removeHaving": "删除这条度量筛选",
+          "chartType": "图表类型",
+          "chartMixed": "显示折线",
+          "chartMixedHint": "第 1 个指标画柱、其余画线——与「双轴组合」是同一件事，打开之后图型就是它",
+          "chartMixedNeeds": "至少要有两个指标才画得出线",
+          "series": "系列",
+          "axisLeft": "左轴",
+          "axisRight": "右轴",
+          "chartNeeds": {
+            "dims": "这张图要 {{n}} 个维度（现在不够），在下边的「维度」里加",
+            "measures": "这张图至少要 {{n}} 个指标（现在不够），在下边的「指标」里加",
+            "exact": "这张图的指标是逐位对齐读的（第 1 个当第 1 段用），恰好要 {{n}} 个，多一个少一个都不行"
+          },
+          "chartStyle": "样式",
+          "chartSmooth": "平滑曲线",
+          "chartNumbers": "数值标签",
+          "chartLegend": "图例位置",
+          "chartLegendAlign": "图例对齐",
+          "chartRadius": "柱角圆角",
+          "chartZoom": "缩放条",
+          "chartRefLine": "参考线",
+          "numberFormat": "数字格式",
+          "addNumberFormat": "加一行",
+          "removeNumberFormat": "删除这条数字格式",
+          "dateFormat": "日期格式",
+          "addDateFormat": "加一行",
+          "removeDateFormat": "删除这条日期格式",
+          "format": "条件格式",
+          "addStep": "加一档",
+          "removeStep": "删除这一档",
+          "formatBarHint": "条长按这一列的最小→最大归一：最小的一格几乎为空、最大的一格铺满。同一列里的条才比得出高低，跨列比长短没有意义",
+          "formatPctHint": "差额率是比值：写 0.05 才是 5%（写 5 一条都命中不了）。同一张卡上「差额」那一列是钱的数，两列单位不同，别拿同一个阈值套两列",
+          "addFormat": "加规则",
+          "removeFormat": "删除这条规则",
+          "remove": "删除组件",
+          "removeConfirm": "确定删掉这个组件？",
+          "removeBlocked": "每页至少留一个组件",
+          "fieldFailed": "字段清单没拉到，下面这几个下拉是空的（数据集可能刚被刷新，或取数服务正在重启）",
+          "noSource": "这张报表还没有数据源，先在左边选一份",
+          "retry": "重试",
+          "totals": "合计行",
+          "totalsNeedsDim": "这张表没有分组维度，整张表本身就是一行合计，没有表尾可加",
+          "subtotals": "分组小计",
+          "subtotalsNeedsDim": "这张表的分组维度不足 2 个，每一组就是它自己那一行，没有小计可加",
+          "subtotalsSummary": "按整组显示：每组末尾加一行小计。开启后这张表不排序、也不分页",
+          "tableMode": "形态",
+          "tableColumns": "显示列",
+          "tableColumnsLast": "至少要留一列显示",
+          "tableColumnsNone": "取到数之后才有列名可选",
+          "tableColumnsAxis": "这一列是透视的列轴，它折成了表头，藏不了",
+          "tableColumnsPivotMin": "透视要留一维当行、留一个度量当值——关掉它，透视就退回一张平表了",
+          "pivot": "列轴（透视）",
+          "pivotNone": "不透视",
+          "pivotHint": "透视要至少两个维度：一个留作行、一个折成列。这张表现在只有一个分组维度。",
+          "pivotOn": "选中的维度折成表头里的列，其余维度当行。列跟着筛选结果现算——筛掉的值不会留下一排空列。透视表上那颗「合计」是最右边多出来的一组：它按行轴重算一遍（不是把各列加起来），换成平均值、去重计数也对；「分维度小计」摆不进来，会被顺手关掉。",
+          "frozenCols": "冻结列",
+          "frozenColsHint": "左右各 n 列在横向滚动时钉住不动。只对屏幕与 HTML 有意义——导出成图片/PDF/PPT 是静态的，冻不了。",
+          "tableSearch": "表内搜索",
+          "tableSearchHint": "产物里给读者一只搜索框，按格里的文字筛行（先筛行再分页）",
+          "modeSummary": "汇总",
+          "modeDetail": "明细",
+          "detailCols": "列",
+          "detailHint": "明细表出的是原始行，不聚合：下面选的几列就是这张表的列。指标、合计、小计、下钻都不适用，切过来时已经清掉；条件格式和数字格式也一并清掉（切回去要重设）。行数按「上限」取（缺省 100），出明细通常要把它调大。",
+          "detailNoMeasures": "明细表没有指标——上面那几列就是它的全部内容。要按指标汇总，把形态切回「汇总」。",
+          "compare": "对比",
+          "compareHint": "对照值可以是手填的一个固定值、查询里的第二个指标，或同一段窗往前挪一期的同期数。前两档的差额、差额率、方向都由取数结果现算，不额外查库；同期那一档要多算一遍。",
+          "compareKpiHint": "指标卡上挂的是一枚涨跌徽标（▲ +24.0%）：拿一个手填的固定值（预算 / 目标）或同一段窗往前挪一期的同期数与这个数比。差额、差额率、方向都由取数结果现算，只有同期那一档要多算一遍。下面那个名字印在徽标左边（「较预算 ▲ +24.0%」）——不填就是一枚光秃秃的徽标。",
+          "compareNone": "无对照",
+          "compareConst": "固定值",
+          "compareMeasure": "第二个指标",
+          "comparePeriod": "同期",
+          "comparePrev": "上一期",
+          "compareYoy": "去年同期",
+          "compareLabel": "这一列的列名，如「预算」",
+          "compareVs": "跟什么比，如「较预算」",
+          "comparePresetBudget": "预算",
+          "comparePresetTarget": "目标",
+          "comparePresetPlan": "计划",
+          "comparePresetLastMonth": "上月",
+          "comparePresetLastYear": "去年同期",
+          "compareNeedMeasure": "对照取的是第二个指标，但这条查询只有一个——先在上面「指标」里再加一条",
+          "compareBaseIs": "对照取的是「{{name}}」这一列",
+          "compareNeedRange": "同期对照是把日期窗往前挪一个周期再算一遍，所以报表里得先有一条日期区间筛选器——去左边筛选器那一栏加一条",
+          "compareTooManyRanges": "报表里有 {{count}} 条日期区间筛选器，同期对照不知道该拿哪一条当时间轴——只留一条",
+          "comparePeriodHint": "按「{{name}}」当前选的那段窗，往前挪「{{mode}}」那么长再算一遍；窗没选（或只选了一端）时对照列是空的",
+          "compareShow": "显示哪几列",
+          "compareNoBase": "先选一个对照值",
+          "compareGood": "涨跌口径",
+          "compareGoodHint": "涨是好还是跌是好。这一个词同时决定差额那一格的颜色与方向标",
+          "compareGoodHintKpi": "涨是好还是跌是好。这一个词同时决定徽标的颜色与方向标",
+          "compareUp": "涨是好",
+          "compareDown": "跌是好",
+          "compareSort": "排序",
+          "compareSortHint": "按哪一列摆这些行。排序是在画的时候做的——差额与差额率是现算出来的，所以「变化最大的几行排在最前」是这张卡答得出、而查询排不出来的问题。不排就是取数结果本来的顺序；某一列没数的那几行一律沉在最后。",
+          "compareSortNone": "不排",
+          "compareSortLabel": "标签",
+          "compareSortAsc": "升序",
+          "compareSortDesc": "降序",
+          "compareTop": "只看前 N 行",
+          "compareTopHint": "排完序之后只画前 N 行（配着上面的排序用，就是「只看变化最大的 5 行」）。留空 = 全画——清掉这一项就是把它删空。",
+          "compareTopPlaceholder": "空 = 全画",
+          "compareTotalsHint": "在最下面加一条合计：去掉分组维度、整个报表重算一遍，所以标了就会让这张卡多取一次数。它永远在最后一行，不参与上面的排序与前 N；每一格都是本期的合计、对照的合计与两者的差额（对比条那一格不画——把一行合计的条长和单个分组的比，读不出任何东西）。",
+          "compareTitle": "标题",
+          "compareTitlePlaceholder": "这张卡的名字",
+          "compareTitleHint": "卡片顶上那一行字（如「各区域销售对比」）。空着不画——清掉这一项就是把它删空。它不参与取数，只是给这张卡一个名字。",
+          "compareTier": "字号",
+          "compareTierHint": "整张卡的字号（表头与正文同步）。行高跟着字号走——调大之后每行占的位置也一起变大，卡片装不下时会像普通表格那样裁掉末尾几行。",
+          "compareTierNote": "小",
+          "compareTierBody": "正常",
+          "compareTierSub": "中",
+          "compareTierTitle": "大",
+          "compareDensity": "行距",
+          "compareDensityHint": "每行上下留多少空。同一张卡装得下几行由它定：紧一档多塞几行，松一档更好读。",
+          "compareDensityCompact": "紧凑",
+          "compareDensityCozy": "适中",
+          "compareDensityLoose": "宽松",
+          "compareZebra": "隔行底色",
+          "compareZebraHint": "隔一行铺一层很淡的底，横着读数时不容易串行。颜色跟着主题走（浅色主题上是淡灰、深色主题上是淡白），不用挑。",
+          "compareZebraOff": "不铺",
+          "compareZebraOn": "隔行铺",
+          "compareHead": "表头",
+          "compareHeadHint": "表头那一行的样子。「带底色」再压一层主色浅底，卡片多的时候一眼能认出哪一行是头；「不画」整行都不出现，正文直接顶到最上面——只有一行、或者标题里已经说清了列名时才这么用。",
+          "compareHeadPlain": "素",
+          "compareHeadTinted": "带底色",
+          "compareHeadNone": "不画",
+          "compareBarStyle": "条样式",
+          "compareBarStyleHint": "这一列怎么画。「两根」是对照在上、本期在下的两根（今天的画法）；「差额」只画差额那一根，变化小的行也看得清；「背靠背」把对照翻到零线左边、本期留在右边，两根朝相反方向长。三档用的是同一批数（区间按档各配一份，卡里所有行共用）。",
+          "compareBarStyleRail": "两根",
+          "compareBarStyleDelta": "差额",
+          "compareBarStyleDuo": "背靠背",
+          "spark": "迷你趋势",
+          "sparkHint": "在这张卡下面再画一条小折线：把同一个数按一条日期轴（按月/季/年）重算一遍，取末几期。它不改这张卡的口径，筛选器和下钻一动它跟着变。",
+          "sparkPoints": "末几期（缺省 12）",
+          "sparkNoDate": "这条源里没有日期列（判据看值不看列名），迷你趋势用不了。",
+          "kpiTitle": "指标名",
+          "kpiTitleHint": "印在数旁边那一行（卡片顶上那两行是「标题」那一节）。留空就用**算**出来的那个：第一个维度的取值（没有维度时是度量名）——给度量改名是另一条路，这条是给这一张卡单独写一个。",
+          "kpiTitlePlaceholder": "留空 = 用第一个维度的取值",
+          "kpiTier": "字号",
+          "kpiArrange": "排布",
+          "kpiArrangeHint": "标签与数值怎么摆：上下两行、挤在同一行、或只印数值（标题那行也就不印了）。窄卡上装不下长数值时换小一档字号，是有意为之的手动挡——不会自动缩。",
+          "kpiAlign": "水平对齐",
+          "kpiValign": "垂直对齐",
+          "kpiProgress": "达成率",
+          "kpiProgressHint": "在数值下面加一行「达成率 + 一条横条」：本期 ÷ 手填目标（涨是好那一档），≥ 100% 就是达成。跌是好那一档倒过来（目标 ÷ 本期），于是 80% 就是没达成。本期取不到数、或分母不是正数，这一行整个不画。",
+          "kpiProgressNeedsConst": "达成率比的是手填的固定目标：去上面「对比」里选「固定值」并填一个数（同期 / 第二个指标的对照是动态的，「达成」无从谈起）",
+          "kpiProgressNeedsPositive": "目标是 0 或负数时没有达成率可言——上面那个固定值填一个正数",
+          "kpiShare": "占比",
+          "kpiShareHint": "在数值下面加一行「占比」：这个数 ÷ 同一筛选范围下的**全量**（一个分组维度都不留的那一行，不是把看得见的行加起来——平均与比率的加法是错的）。拨筛选器它跟着变，拨分组它不变。",
+          "kpiShareNeedsDims": "占比的分母是「一个分组维度都不留的那一行」——这张卡没有分组维度，它显示的本来就是全量，占比恒 100%。给这张卡加一个分组维度才有意义。",
+          "pickDate": "选一条日期轴",
+          "drill": "下钻",
+          "drillEnable": "启用下钻",
+          "drillPath": "下钻路径",
+          "clickMode": "点一格",
+          "clickModeNarrowHint": "点一格 = 拿它当条件，只收窄同源的别的卡（自己不变形、不开容器、面包屑不留步）。下面的路径仍决定它按哪几层收窄，每一级那个动作这时不生效。",
+          "clickModeDrillHint": "点一格 = 沿下面的路径往下钻一层（开容器或换维度），面包屑留一步",
+          "clickModeSelectHint": "点一格 = 把那一格标出来（其余淡下去），这张卡的数字一个都不变。选「同源的卡一起标」时，同源、同一列的卡会各自标出自己那一格（它手上没有那个取值就不标）。要让别的卡跟着变数，请用「当筛选器」。",
+          "clickModeJumpHint": "这张卡已经配了跳转——点一格只能干一件事：要么跳过去，要么收窄／下钻。要改回这一栏，先把下面「点一格跳到哪儿」里选的那一页清掉。",
+          "jumpTo": "点一格跳到哪儿",
+          "jumpHint": "点一格 = 跳到这一页，并把那一格的取值当条件带过去。这条条件只是这一次访问的落点、不跟着定义存——关掉重开就没有了。",
+          "jumpPickPage": "跳到哪一页（不选 = 不跳）",
+          "jumpNoPage": "这份报表没有别的正文页",
+          "jumpFieldPick": "带哪个字段过去（不选 = 那格自己的维度）",
+          "jumpNote": "目标页上要有卡片按这个字段筛才会生效——一份都不吃这条条件，跳过去看到的那一页与不带条件时逐字相同。",
+          "clickModes": {
+            "drill": "往下钻",
+            "narrow": "当筛选器",
+            "select": "高亮",
+            "jump": "跳到某一页"
+          },
+          "selectScopes": {
+            "card": "只标这一格",
+            "source": "同源的卡一起标"
+          },
+          "drillHint": "读者点某一项就沿这条路径下钻一层；前几层是卡片已经画在轴上的维度",
+          "drillAxisTip": "这一格是下钻的起点（第一个能点的维度）——换它只改「从哪一列开始钻」，表格怎么排不变",
+          "drillAxisTipChart": "图只画一根轴，下钻就从它起步——这一格改不了（要换先改「维度」里那一根）",
+          "drillAxisTipIdle": "还没开下钻：开着之后这一格就是起点（换它只改从哪一列开始钻，表格怎么排不受影响）",
+          "drillFollow": "跟随下钻",
+          "drillFollowHint": "这张卡自己不发起下钻（它没有可点的格子），只跟着别的卡的下钻走。关掉 = 它不再跟随，固定成一张基线卡。",
+          "drillNoDim": "这份源里没有可以当下钻下一级的维度了——先在语义层里加一个，或在「维度」里换一换",
+          "drillAdd": "加一层",
+          "drillAddDetail": "明细",
+          "drillPick": "选维度",
+          "drillRemove": "删掉这一层",
+          "drillDateFill": "按 年 › 季 › 月 › 日 填充",
+          "drillDepth": "已物化到第 {{n}} 级（更深的级别会把物化数据顶过行数上限）",
+          "drillSlow": "阶梯越深、维度基数越高，物化数据行数越多；下钻后更容易被 limit 截断",
+          "stepLevel": "第 {{n}} 级",
+          "stepDrillIn": "钻进动作",
+          "stepDrillInHint": "钻到这一级时用哪种方式：原位 = 在画布上换成这一级；抽屉 / 弹窗 / 页面 = 开一层容器装一份视图；结束 = 这一级不做钻进动作",
+          "stepAgain": "点击动作",
+          "stepAgainHint": "点最细这一级的格子会发生什么：抽屉 / 弹窗 / 页面 = 开一层容器装一份视图（视图里的卡片可以自己再配下钻，一层层进去）；原位 / 结束 = 什么都不开",
+          "cardChrome": "卡片样式",
+          "cardChromeHint": "卡片自己那圈底与边框。放进窗口里时通常两颗都关掉（框已经是一层边了），窗口那一节有一颗「统一去掉」一次给所有子卡关掉。",
+          "stepClick": "点它的格子",
+          "stepClickHint": "点这一级的格子会怎样：换到下一级 = 在画布上换成更深的那一维；抽屉／弹窗／页面 = 开一层容器装一份视图（视图里的卡片可以自己再配下钻，一层层进去）；当筛选器 = 只收窄同源的别的卡；高亮 = 只把那一格标出来；跳到某一页 = 跳到那一页并把这一格的取值带过去；不打开 = 这一格点了不做事。最后四种都不再往下钻——后面那几级要靠同源的别的卡推进路径才到得了",
+          "stepHow": "动作",
+          "howInplace": "换到下一级",
+          "howDrawer": "抽屉",
+          "howModal": "弹窗",
+          "howPage": "页面",
+          "howEnd": "不往下钻",
+          "howNothing": "不打开",
+          "howDetail": "明细",
+          "stepLabel": "标签",
+          "stepLabelClash": "「{{label}}」是这份源里真实存在的维度名，而这一步的「到」是个标签——换个名字，免得看定义的人以为它是一层维度",
+          "stepCount": "已配置 {{n}} 级（上限 {{max}}）",
+          "members": "成员",
+          "membersHint": "抽屉里画哪几张卡片（最多 {{max}} 张）；不选就是这张卡自己。可以挑别页的卡片。",
+          "memberDup": "成员若也在当前页，抽屉里会同时出现两份",
+          "withDetail": "末尾附明细块",
+          "withDetailNoFrame": "整条链没有链尾步，没有列可渲染。先点「+ 明细」加一个",
+          "viewPick": "在容器里展示哪份视图",
+          "viewNone": "还没有可选的视图，先去「设置 › 视图管理」新建一个",
+          "viewFollow": "视图里的卡片会跟随当前下钻层级；再往下一层怎么点，在那份视图里的卡片上配",
+          "viewNarrow": "视图里有 4 列以上的卡片，抽屉太窄会挤成一团——换「弹窗」或「页面」看",
+          "viewNeeded": "还没挑视图——这一格点了不会有反应（挑一份就能打开）",
+          "stepUnreachable": "上面某一级选了「不往下钻」，这一级点不到——从那一级起就不再往下钻了",
+          "tailUnreachable": "二维图上的末级容器走不到（最后两层是只显示的轴）。要挂容器就换成表格或一维图型",
+          "container": "容器",
+          "inconsistentHow": "「{{dim}}」在别的卡片上是另一种展开方式——点不同的卡片会走出不同的路",
+          "detailColumns": "显示列",
+          "detailPerGroup": "每组行数",
+          "detailEstimate": "预估上限：{{rows}} 行（每组最多 {{per}} 行）；超过 {{mb}} MB 会整块跳过",
+          "detailDropped": "明细太大，已跳过——产物里不会有明细块，这份报表照常",
+          "detailSampled": "已取样：{{groups}} 组 {{rows}} 行（每组最多 {{per}} 行）",
+          "detailActual": "上次保存已物化：{{rows}} 行（{{groups}} 组，每组最多 {{per}} 行）",
+          "detailNone": "还没选显示列——明细表里只会有路径那几列",
+          "detailUnreachable": "二维图上明细走不到（最后两层是只显示的轴）。要明细就换成表格或一维图型",
+          "params": "参数",
+          "paramsHint": "这张卡吃哪几样下钻参数；全开 = 与画布上的卡片一样跟着走",
+          "paramClick": "跟随点击值",
+          "paramFilters": "跟随筛选条件",
+          "paramPath": "跟随下钻路径",
+          "dividerDir": "方向",
+          "dividerDirH": "横",
+          "dividerDirV": "竖",
+          "dividerLine": "线型",
+          "dividerLineSolid": "实线",
+          "dividerLineDashed": "虚线",
+          "dividerLineDotted": "点线",
+          "dividerThick": "粗细",
+          "dividerThickHint": "线条画多粗（1–8 像素）。横线调粗之后它同时是一条间距——想要一段纯色的分隔带就调到 8。",
+          "headingText": "文字",
+          "headingTextHint": "标题条上那句话。写法与文本块**完全一样**：`{{月份}}` 这种变量照样能插（跟着下钻与筛选走）。清空这一格标题条就只剩一道竖条。",
+          "headingTextPlaceholder": "小标题",
+          "headingAlign": "对齐",
+          "headingBar": "左侧竖条",
+          "headingBarHint": "文字左边那道短竖条，颜色是主题主色。关掉之后标题条就只是一行加粗的字。",
+          "headingRule": "下方横线",
+          "headingRuleHint": "标题条底下一条通栏细线，把这之后的内容与上面划开。",
+          "spacerHint": "占位块在产物里什么都不画，只占住这一块地方。在画布上拖它右下角改大小；要它撑起版面就把旁边的卡片让开。",
+          "progressShape": "形状",
+          "progressShapeHint": "条：一行一个，可以有好几个（一个维度一行的写法）。环：**只画第一行**——一圈环已经占满这一格的方寸，再来第二个只能并排缩一半，读数就没地方了。",
+          "progressBar": "条",
+          "progressRing": "环",
+          "progressMax": "满格值",
+          "progressMaxHint": "条画满代表多少。缺省 100（百分比）。**超过满格的照实印读数**（完成了 137% 就写 137），只是条画满——把它夹到 100 等于把「超额完成」这件事抹掉。",
+          "progressTarget": "目标值",
+          "progressTargetHint": "达标线：条上画一条竖刻度、旁边一个小读数。留空就不画。它与「满格值」是两件事——满格值定条有多长，目标值只标一个刻度。",
+          "rankTop": "取前几名",
+          "rankTopHint": "最多画几行（1–50）。排序**不看上面「排序」那一节**：这张卡的定义就是「最大的那几个」，跟着查询的排序走的话，作者在别处改一下排序，这一格的名次就跟着变——而它叫「排行」。",
+          "rankBar": "底色条",
+          "rankBarHint": "每一行后面那条按大小的底色条。关掉就是一张纯名单——一格里行数多、或者数值相差不大（条都差不多长，反而看不出名次）时这么用。",
+          "metricCols": "一行几个",
+          "metricColsHint": "一格摆几个数（1–4），多出来的换行。**摆几个由上面「指标」那几栏决定**：配了四个度量就摆四个，这一格只管一行放得下几个。",
+          "metricLabel": "显示标签",
+          "metricLabelHint": "每个数上面那行标签（就是度量名）。关掉只剩几个数并排——卡片窄、或者标签长到要折行时这么用。",
+          "chartTableSplit": "图占几成高",
+          "chartTableSplitHint": "上面那张图占整格高度的百分之几（20–80），剩下的是明细表。缺省 55——图略微多一点，因为读者第一眼看的是趋势。",
+          "tableHeight": "高度",
+          "tableHeightFixed": "固定高度",
+          "tableHeightContent": "适应内容",
+          "tableHeightHint": "固定高度：设计时摆多高就多高。适应内容：编辑画布、预览与产物里都按数据行数自动撑高，表格不出现滚动条（下面的卡片跟着下移）。",
+          "chartTableHeightHint": "固定高度：图表与明细按设计时那一格分成两半。适应内容：上半图表保持设计高度，下半明细按行数撑高（不再裁掉/滚动）。",
+          "chartTableDragHint": "拖动调整图 / 表高度",
+          "chartTableDragShort": "调整高度",
+          "chartTableRows": "明细最多几行",
+          "chartTableRowsHint": "下半截最多画几行（1–20）。一格里两块共用，表那半只能是**摘要**；要完整明细请另摆一张明细表（两条查询各写各的，但那样也就不联动了）。",
+          "headTitle": "大标题",
+          "headTitleHint": "卡片顶上那一行，留空不显示",
+          "headSubtitle": "小标题",
+          "headSubtitleHint": "第二行小字，留空不显示"
+        },
+        "numberFormat": {
+          "plain": "数值",
+          "percent": "百分比",
+          "decimals": "自动",
+          "unitLabel": "单位",
+          "decimalsLabel": "保留小数位",
+          "unitHint": "单位，如 万元"
+        },
+        "dateFormat": {
+          "YYYY-MM-DD": "2026-09-24",
+          "YYYY-MM": "2026-09（不含日）",
+          "YYYY年M月": "2026年9月",
+          "M月D日": "9月24日",
+          "MM-DD": "09-24（不含年）"
+        },
+        "chart": {
+          "bar": "柱状图",
+          "h_bar": "条形图",
+          "stack_bar": "堆积柱",
+          "h_stack_bar": "堆积条",
+          "percent_bar": "百分比柱",
+          "h_percent_bar": "百分比条",
+          "pictorial_bar": "象形柱",
+          "gantt_end": "甘特图（至结束）",
+          "gantt_duration": "甘特图（工期）",
+          "line": "折线图",
+          "step_line": "阶梯线",
+          "stack_line": "堆积线",
+          "area": "面积图",
+          "stack_area": "堆积面积",
+          "combo": "双轴组合",
+          "h_combo": "条形组合",
+          "stack_combo": "堆积柱组合",
+          "h_stack_combo": "堆积条组合",
+          "percent_combo": "百分比柱组合",
+          "h_percent_combo": "百分比条组合",
+          "pictorial_combo": "象形柱组合",
+          "pie": "饼图",
+          "pie_plain": "实心饼",
+          "rose": "玫瑰图",
+          "funnel": "漏斗图",
+          "gauge": "仪表盘",
+          "scatter": "散点图",
+          "bubble": "气泡图",
+          "effect_scatter": "涟漪散点",
+          "heatmap": "热力图",
+          "calendar": "日历热力图",
+          "matrix": "矩阵热力图",
+          "polar_bar": "极坐标柱",
+          "polar_stack_bar": "极坐标堆",
+          "radar": "雷达图",
+          "treemap": "矩形树图",
+          "sunburst": "旭日图",
+          "tree": "树图",
+          "sankey": "桑基图",
+          "graph": "关系图",
+          "chord": "和弦图",
+          "theme_river": "主题河流",
+          "candlestick": "K 线图",
+          "boxplot": "箱线图",
+          "parallel": "平行坐标"
+        },
+        "chartGroup": {
+          "bar": "柱状 / 条形",
+          "line": "折线 / 面积",
+          "pie": "饼 / 占比",
+          "xy": "散点 / 分布",
+          "polar": "极坐标",
+          "flow": "层级 / 流向",
+          "stat": "统计"
+        },
+        "chartLegend": {
+          "auto": "自动",
+          "none": "隐藏",
+          "top": "顶部",
+          "bottom": "底部"
+        },
+        "chartRefLine": {
+          "none": "无",
+          "avg": "平均线",
+          "value": "目标值"
+        },
+        "format": {
+          "sign": "正负色",
+          "threshold": "阈值",
+          "scale": "色阶",
+          "bar": "数据条",
+          "icon": "图标集",
+          "else": "其余"
+        },
+        "icon": {
+          "up": "上升",
+          "flat": "持平",
+          "down": "下降",
+          "dot": "圆点",
+          "warn": "感叹号"
+        },
+        "tone": {
+          "good": "好",
+          "warn": "注意",
+          "bad": "差"
+        },
+        "textTier": {
+          "body": "正文",
+          "subhead": "小标题",
+          "title": "大标题",
+          "note": "说明"
+        },
+        "textAlign": {
+          "left": "左",
+          "center": "中",
+          "right": "右",
+          "auto": "自动"
+        },
+        "textValign": {
+          "top": "顶",
+          "middle": "中",
+          "bottom": "底"
+        },
+        "kpiArrange": {
+          "valueOnly": "只印数值",
+          "inline": "同一行",
+          "stack": "上下两行"
+        },
+        "textVar": {
+          "reportName": "报表名",
+          "pageTitle": "页名",
+          "dataSource": "数据源",
+          "date": "日期",
+          "clickValue": "点击值",
+          "clickDimension": "点击维度",
+          "drillPath": "下钻路径",
+          "filters": "筛选条件"
+        },
+        "imageFit": {
+          "contain": "完整",
+          "cover": "裁剪",
+          "fill": "拉伸"
+        },
+        "image": {
+          "filter": "图片文件",
+          "readFail": "读不到这个文件（权限不足或它已经被移走）",
+          "badType": "只认 png / jpg / gif / webp 这四种图片",
+          "tooLarge": "这张图太大了（上限 {{size}}）——先压一下再进来",
+          "full": "一份报表最多 {{n}} 张图片（版本历史会逐份复制定义，图片跟着走）",
+          "missing": "这一格还没有图"
+        },
+        "headingDefault": "小标题",
+        "cardStyle": {
+          "plain": "扁平",
+          "outline": "描边",
+          "shadow": "投影",
+          "round": "圆角"
+        }
+      },
+      "source": {
+        "title": "数据源",
+        "pick": "换数据源",
+        "empty": "这个项目里还没有 .xlsx / .csv 文件，先传一份上来",
+        "defaultSheet": "默认",
+        "pickDropTitle": "摘掉这 {{n}} 份数据源？",
+        "pickDropContent": "有 {{n}} 张卡片绑在它们上面。卡片会留着、显示为「没有可用的数据源」，要重新选一份源才能保存。",
+        "pickDropped": "已摘掉 {{n}} 份数据源",
+        "switched": "已换数据源：各卡片按新表重新绑定了，原来的筛选器一并清掉（它指着旧表的列名），记得保存",
+        "cleared": "已解绑数据源：卡片与版式都留着，选一份新的就整张重绑回去（选源之前这份报表存不下去）",
+        "switchFailed": "换数据源失败",
+        "loadFailed": "读不到项目文件清单",
+        "remove": "删除这份数据源",
+        "removeConfirm": "删掉数据源「{{name}}」？",
+        "removeCards": "有 {{n}} 张卡片绑在它上面，卡片会留着、显示为「没有可用的数据源」，要重新选一份源才能保存。",
+        "join": "新建关联数据源",
+        "joinEdit": "编辑关联",
+        "joinEditBtn": "编辑关联",
+        "joinUpdated": "已更新「{{name}}」上的关联",
+        "joinMain": "主表",
+        "joinMainLabel": "主表：{{name}}",
+        "joinMainLocked": "主表就是这份数据源自己（换主表＝换一份源，删了重配）",
+        "joinMainHint": "主表是左边那张表：它的列在报表里不加前缀，左连接时它的行全部保留。",
+        "joinMainLockedChain": "左边已经是前 {{n}} 条关联之后那张视图了——所以「左边那列」里能选到它们带进来的列（例如「客户·区域」）。",
+        "joinWith": "关联表",
+        "joinWithLabel": "关联表：{{name}}",
+        "joinWithHint": "关联表的列在报表里叫「表名·列名」，所以与主表同名的列（两边都有「客户ID」时）分得开。",
+        "joinRows": "主表 {{left}} 行 → 关联后 {{rows}} 行",
+        "joinMissing": "选好两侧的表与至少一组关联键，这里会显示行数对比",
+        "joinGroupTables": "连哪两张表",
+        "joinGroupTablesNext": "第 {{n}} 条：接上哪张表",
+        "joinGroupHow": "按什么连",
+        "joinOn": "关联键",
+        "joinKeysLabel": "关联键",
+        "joinKeyTip": "主表 {{left}} = 关联表 {{right}}",
+        "joinKeyColsLeft": "主表列",
+        "joinKeyColsLeftChain": "左边那列",
+        "joinKeyColsRight": "关联表列",
+        "joinAddKey": "添加关联键",
+        "joinKeyDelete": "删掉这一组",
+        "joinType": "关联方式",
+        "joinTypeHint": "左连接：主表的行全部保留，关联表没对上的那些列留空。\n内连接：只保留两张表都对上的行（关联后的行数可能变少）。",
+        "joinLeft": "左连接",
+        "joinInner": "内连接",
+        "joinTagLeft": "左",
+        "joinTagInner": "内",
+        "joinPickFile": "选择文件",
+        "joinPickSheet": "选择表",
+        "joinPickColumn": "选择列",
+        "joinNoSheet": "这份文件里没有一张有数据的表",
+        "joinClear": "取消关联",
+        "joinClearHint": "用到关联表那几列的卡片会取不到数，保存时会被拒并指出是哪几张。",
+        "joinDone": "已配好关联：{{left}} × {{right}}",
+        "joinEditOne": "改第 {{n}} 条",
+        "joinRemoveOne": "摘掉第 {{n}} 条关联？",
+        "joinRemoveOneTip": "摘掉第 {{n}} 条关联",
+        "joinRemoveOneMid": "后面那条关联键写的就是它带进来的列，摘掉之后那条会当场配不出来（保存时被拒并指出是第几条）。",
+        "joinMore": "再加一条关联：{{source}}",
+        "joinMoreBtn": "再加一条关联",
+        "joinView": "关联关系",
+        "joinViewNoKeys": "（这一条还没有配关联键）",
+        "joinViewChain": "（整条链之后）"
+      },
+      "filter": {
+        "title": "筛选",
+        "empty": "还没有筛选器，在右栏添加",
+        "add": "添加筛选",
+        "global": "全局筛选",
+        "label": "显示名",
+        "field": "字段",
+        "control": "控件",
+        "select": "单选",
+        "multi": "多选",
+        "date": "日期",
+        "dateRange": "日期范围",
+        "number": "指标",
+        "dateStart": "开始日期",
+        "dateEnd": "结束日期",
+        "today": "今天",
+        "clear": "清空",
+        "selected": "已选 {n} 项",
+        "default": "默认值",
+        "defaultHint": "打开这份报表时默认选中（读者还能自己改）",
+        "all": "全部",
+        "blank": "（空）",
+        "remove": "删除筛选器？",
+        "removeLabel": "删除这条筛选",
+        "scope": "作用范围",
+        "scopeAuto": "自动：凡是有这个字段的源都筛",
+        "scopeHint": "留空就按字段名自动匹配；限定之后就只筛选中的那几份源。",
+        "hit": "命中 {{n}}/{{m}} 份源",
+        "notResolve": "认不出这个字段",
+        "notAnywhere": "勾中的源里都解析不出「{{field}}」，保存会被拒",
+        "dimensionOnly": "筛选器建在真实列上。要筛聚合值（比如「销售额大于 100 万」），把控件换成「指标」。",
+        "measureOnly": "指标筛选器比的是聚合之后的数（比如「销售额大于 100 万」），字段写的是指标名。",
+        "op": "比较方式",
+        "opHint": "读者填的数和它怎么比。「大于等于」就是只看不低于这个数的。",
+        "op_eq": "等于",
+        "op_ne": "不等于",
+        "op_gt": "大于",
+        "op_ge": "大于等于",
+        "op_lt": "小于",
+        "op_le": "小于等于",
+        "range": "数值范围",
+        "rangeHint": "给读者那颗输入框的上下界（只限制他能填多大）；留空的那一端不限。",
+        "unbounded": "不限",
+        "noDimension": "还没拿到这份数据源的字段清单，暂时加不了筛选器"
+      },
+      "data": {
+        "stale": "数据需要重算",
+        "staleHint": "这份报表的物化数据和定义对不上了（文件被换过、或报表改过还没保存）。现在显示的是现查现算的结果；保存后会用新数据重算一遍。"
+      },
+      "output": {
+        "menu": "设置",
+        "view": "版式",
+        "pageName": "显示分页名称",
+        "theme": "主题",
+        "allow": "读者可切换"
+      },
+      "totals": "合计",
+      "subtotal": "{name} 小计",
+      "search": "搜索…",
+      "searchNone": "没有匹配的行",
+      "rowsTotal": "共 {n} 条",
+      "pageSize": "每页 {n} 条",
+      "compare": {
+        "cur": "本期",
+        "base": "对照",
+        "diff": "差额",
+        "pct": "差额率",
+        "rate": "达成率",
+        "bar": "对比条",
+        "share": "占比"
+      },
+      "drill": {
+        "back": "上一层",
+        "clear": "清除",
+        "home": "首页",
+        "noData": "未包含下钻数据",
+        "slow": "下钻较慢",
+        "detail": "明细",
+        "detailEmpty": "这一格未包含明细",
+        "detailSampled": "明细为抽样，仅含 {groups} 组 {rows} 行",
+        "detailDrop": "明细数据未随产物带出",
+        "close": "关闭"
+      },
+      "narrow": {
+        "label": "联动收窄（按住 Ctrl 点别的格子可多选）",
+        "clear": "清除全部收窄",
+        "removeOne": "取消这一个取值"
+      },
+      "jump": {
+        "from": "从『{page}』带过来的",
+        "clear": "撤掉这条跳转条件"
+      }
+    },
+    "doc": {
+      "title": "文档预览",
+      "exportDocx": "导出 DOCX",
+      "exportDocxHint": "内容会变成 Word 的段落：并排的块转为上下排列，块的高度不再管用（字一个不少，位置不再一一对应）；纸与分页由 Word 定，因此不问版式",
+      "design": {
+        "addPage": "加一页",
+        "blankInstructions": "手工新建空文档",
+        "blankName": "新建文档",
+        "blockActions": "这一块的操作",
+        "blocksFull": "这份文档的块数已经到顶了",
+        "calloutDefault": "说明",
+        "calloutTone": {
+          "info": "提示",
+          "warn": "警告",
+          "tip": "技巧"
+        },
+        "cellFull": "一格最多 {{n}} 样东西（删掉一样再加）",
+        "createFailed": "新建文档失败",
+        "createMenu": "新建文档",
+        "created": "已建好，可以开始设计了",
+        "creating": "正在新建文档…",
+        "dirty": "有未保存的改动",
+        "headingDefault": "标题",
+        "headingLevel": {
+          "1": "H1",
+          "2": "H2",
+          "3": "H3",
+          "4": "H4"
+        },
+        "imagesFull": "这份文档的图片数已经到顶（版本历史会逐份复制定义，图片跟着走）",
+        "import": {
+          "failed": "这份文件读不出来：{{msg}}",
+          "notDoc": "这是一份别的族的产物（报表或演示），不是文档",
+          "ok": "覆盖草稿",
+          "overwrite": "这份文档现在的正文会被整份换掉，设计器里没有撤销。",
+          "summary": "读出 {{n}} 块",
+          "title": "用这份 HTML 覆盖草稿？",
+          "warnHead": "有 {{n}} 处读不准，已按最接近的写法收下：",
+          "warnMore": "…还有 {{n}} 条"
+        },
+        "importHtml": "导入 HTML",
+        "insert": "＋ 插入",
+        "kind": {
+          "heading": "标题",
+          "para": "正文",
+          "fill": "填空",
+          "list": "列表",
+          "table": "表格",
+          "image": "图片",
+          "callout": "提示",
+          "rule": "横线",
+          "pageBreak": "分页",
+          "columns": "分栏"
+        },
+        "listItem1": "条目一",
+        "listItem2": "条目二",
+        "loadFailed": "读不到这份文档的定义",
+        "manage": {
+          "title": "设置",
+          "paper": "纸张"
+        },
+        "menu": "设计文档",
+        "mergePrev": "与上一块合并",
+        "mergePrevHint": "接在上一块后面",
+        "mergePrevOff": "上一块不是同一种块，接不上",
+        "modeEdit": "编辑",
+        "modePreview": "预览",
+        "moveDown": "下移一块",
+        "moveUp": "上移一块",
+        "noJson": "找不到这份文档的定义文件，无法打开设计器",
+        "outline": {
+          "title": "大纲",
+          "counts": "{{t}} 张表 · {{i}} 张图",
+          "empty": "这份文档还没有标题"
+        },
+        "palette": {
+          "title": "添加",
+          "components": "组件",
+          "search": "搜索组件",
+          "searchEmpty": "没有匹配的组件",
+          "imageFull": "这份文档的图片数已经到顶（版本历史会逐份复制定义，图片跟着走）"
+        },
+        "panel": {
+          "align": "水平对齐",
+          "backToTable": "返回表格设置",
+          "calloutColor": "主色",
+          "calloutColorHint": "跟着主题走",
+          "calloutTitle": "抬头",
+          "calloutTitleHint": "可以不写——只留一行正文",
+          "calloutTone": "语气",
+          "calloutToneHint": "决定左边那条粗边与抬头字的颜色",
+          "cellImageBody": "第 {{r}} 行第 {{c}} 列",
+          "cellImageHead": "表头第 {{n}} 列",
+          "cellImageRemove": "把这张图从格子里删掉",
+          "cellImageWidth": "这一格第 {{n}} 张图的宽度百分比",
+          "cellItemDown": "下移",
+          "cellItemGone": "这一样已经不在了",
+          "cellItemNo": " · 第 {{n}} 样",
+          "cellItemRemove": "删除",
+          "cellItemUp": "上移",
+          "cellMerge": "合并",
+          "cellMergeCols": "横",
+          "cellMergeRows": "纵",
+          "cellSplit": "拆分",
+          "colorReset": "跟主题走",
+          "columns": "分栏",
+          "columnsDropHint": "最后一栏里还有块，先把它拖走或删掉",
+          "columnsHint": "分栏里的每一栏各自放块；栏里那一块点它、双击改字",
+          "columnsWidth": "第 {{n}} 栏的宽度比例",
+          "columnsWidths": "栏宽",
+          "columnsWidthsHint": "宽度是比例：都写 1 就是等宽，写成 1 / 2 就是右边那栏占三分之二",
+          "content": "内容",
+          "headingLevel": "层级",
+          "image": "图片",
+          "imageAlign": "位置",
+          "imageAlignFull": "满幅时居中、居左、居右是同一个位置",
+          "imageAlt": "替代文字",
+          "imageAltHint": "一句话说明这张图",
+          "imageCaption": "图注",
+          "imageCaptionAt": {
+            "bottom": "下方",
+            "top": "上方"
+          },
+          "imageCaptionHint": "印在图下面的一行小字",
+          "imageFrame": "加一圈细边",
+          "imageFrameHint": "给图加一圈细边 + 小圆角（\"卡片\"那个形体）。Word 那一面只有边框，圆角做不到",
+          "imageMissing": "这一块还没有图",
+          "imageRepick": "换一张",
+          "imageWidth": "宽度",
+          "imageWidthHint": "占正文宽度的百分比，高度按原图比例走",
+          "indent": "首行缩进",
+          "indentHint": "两个字就是 2；按本段字号算",
+          "indentLeft": "左缩",
+          "indentRight": "右缩",
+          "keepLines": "段中不分页",
+          "keepNext": "与下段同页",
+          "lineHeight": "行距",
+          "listAdd": "加一条",
+          "listFull": "一份文档最多 100 条",
+          "listItems": "条目",
+          "listItemsHint": "最多 100 条、每条 200 字",
+          "listKind": "编号",
+          "listRemove": "删掉这一条",
+          "none": "点画布上的一块，在这里改它",
+          "pageBreakHint": "这一块之后的正文从新的一页开始",
+          "paraBold": "加粗",
+          "paraFace": "字型",
+          "paraFaceHint": "整段的字重与颜色（段内那几处强调记号是另一件事）",
+          "paraItalic": "斜体",
+          "paraLayout": "排版",
+          "paraLayoutHint": "行距按本段字号算倍数；段前留白是加在块间距之上的那一段（0 = 跟别的块一样）；缩进单位是「字」",
+          "paraPaging": "分页",
+          "paraPagingHint": "「与下段同页」= 这一段的最后一行不单独留在页尾；「段中不分页」= 整段挪到下一张纸上",
+          "remove": "删除组件",
+          "removeConfirm": "确定删掉这一块？",
+          "rich": "段落与强调",
+          "richHint": "开：换行分成段落、段间留空，**两个星号**之间的字加粗。关：整串字原样印出来。",
+          "rowAlignAuto": "随列",
+          "ruleHint": "横线把正文断成两段，没有别的可改",
+          "spaceBefore": "段前",
+          "tableAddImage": "加一张图",
+          "tableCaption": "表题",
+          "tableCaptionHint": "印在表上方的一行小字",
+          "tableCells": "格子",
+          "tableCellsHint": "最多 500 行、20 列；第一行是表头。图片可以拖进某一格、选中它粘贴，或点一下某一格再按「加一张图」",
+          "tableColAdd": "加一列",
+          "tableColCount": "列",
+          "tableColWidth": "第 {{n}} 列的宽度比例",
+          "tableCols": "列宽与对齐",
+          "tableColsHint": "宽度是比例：每列都写 1 就是等宽，写成 1 / 2 / 1 就是中间那列占一半",
+          "tableGrid": "表格线条",
+          "tableGridHint": "关掉之后是一张无框的表（并排两张 = 左右两栏）；开着时每一格都有边框，格子之间的线也画出来",
+          "tableHead": "表头",
+          "tableHeadAlign": "表头对齐",
+          "tableHeadAlignHint": "表头整行一套（要逐列不同就直接改定义）",
+          "tableHeadBold": "表头加粗",
+          "tableHeadBoldHint": "表头本来就比正文重一档；关掉之后它只有字号上的差别",
+          "tableHeadCell": "表头第 {{n}} 列",
+          "tableHeadHint": "关掉之后第一行也是普通数据行（表头那几档跟着消失）",
+          "tableHeadShade": "表头底色",
+          "tableHeadShadeHint": "表头那一行铺一层浅底；关掉之后它就是一行普通的字",
+          "tableHeadTier": "表头字号",
+          "tableRowAdd": "加一行",
+          "tableRowCount": "行",
+          "tableRowRemove": "删掉这一行",
+          "tableRows": "逐行对齐",
+          "tableRowsHint": "一行一套（\"随列\"= 跟着这一列走；点名的那几行盖过列）",
+          "tableSize": "行与列",
+          "tier": "样式",
+          "title": "配置",
+          "fontFollow": "跟正文",
+          "ruleStyle": "线条",
+          "ruleStyleHint": "红头文件那条红线、报告单的分隔线都靠这三格；不设就是主题那条灰线",
+          "ruleWidth": "粗细",
+          "ruleDouble": "双线",
+          "columnsDivider": "栏间竖线",
+          "listKindHint": "序号是**算出来的**：插一条、删一条，后面的号自己重排（它不写进条目里）",
+          "fillLabel": "线前的话",
+          "fillLabelHint": "写「甲方：」这种；空着就是一条光秃秃的线",
+          "fillShape": "线",
+          "fillShapeHint": "长度按**版心**的百分比算；空着就撑满剩下那一段。行距是「一行占几倍行高」（2 = 线之间空一行）",
+          "fillFull": "撑满",
+          "fillWidth": "长度",
+          "fillLines": "行数",
+          "fillGap": "行距"
+        },
+        "paper": {
+          "title": "纸张",
+          "orientation": "版式",
+          "portrait": "竖版",
+          "landscape": "横版",
+          "margin": "页边距",
+          "marginUnit": "px",
+          "pageNumbers": "页码",
+          "pageNumbersHint": "每一页的底边印一个页码",
+          "hint": "纸张与版式是整份文档的：改了之后每一页都跟着变。",
+          "openHint": "改纸张、版式与页边距"
+        },
+        "removeBlock": "删掉这一块",
+        "save": "保存",
+        "saveIssues": "有 {{n}} 处需要改，已切到出问题的那一处",
+        "saved": "已保存，文档已更新",
+        "saving": "正在保存并更新文档…",
+        "sessionName": "手工文档",
+        "sheet": {
+          "title": "页面设置",
+          "back": "返回这一块",
+          "marginHint": "四边同数。页眉页脚住在正文区里面（正文让位），页边距只管纸边那一圈留白",
+          "pageNo": "页码",
+          "pageNoHint": "只在 Word 与 PNG 分页导出里有；网页快照与 PDF 拿不到「这是第几页」",
+          "tokensWin": "下面的页眉页脚里写了 {页码}，那一个说了算——这几项暂时不生效",
+          "format": "写法",
+          "fmt": {
+            "n": "3",
+            "nOfM": "3 / 12",
+            "pageN": "第 3 页"
+          },
+          "pos": "位置",
+          "start": "起始页",
+          "startHint": "封面不计数时从 2 起",
+          "skipFirst": "首页不显示",
+          "header": "页眉",
+          "footer": "页脚",
+          "hfHint": "认四个占位符：{页码} {总页数} {报表名} {日期}（写了 {页码} 就由它说了算）。一行放不下会自动折行，正文让位",
+          "bandsFull": "页眉加页脚已经占满版心，正文没有位置——每一页会拉成一张长纸。把带子写短些，或者把页边距调小",
+          "cell": {
+            "left": "左",
+            "center": "中",
+            "right": "右"
+          },
+          "background": "页面背景图",
+          "bgHint": "铺在整张纸上、正文压在上面。图片存在定义里，越大越占地方（版本历史会逐份复制）",
+          "bgPick": "选择图片",
+          "bgReplace": "换一张",
+          "bgRemove": "移除",
+          "bgFit": "摆法",
+          "fit": {
+            "tile": "平铺",
+            "cover": "铺满",
+            "center": "居中"
+          },
+          "bgOpacity": "不透明度",
+          "bgOpacityHint": "满格会把正文压得读不出来"
+        },
+        "stats": "{{n}} 块 · 约 {{m}} 字",
+        "tableCol1": "列一",
+        "tableCol2": "列二",
+        "textAlign": {
+          "left": "左",
+          "center": "中",
+          "right": "右"
+        },
+        "textDefault": "正文",
+        "textTier": {
+          "body": "正文",
+          "subhead": "小标题",
+          "title": "大标题",
+          "note": "说明"
+        },
+        "unchanged": "没有改动",
+        "zoomImage": "看原图",
+        "font": {
+          "title": "字体",
+          "hint": "只列 Windows 自带的几个；要别的字体在搜索框里打名字（例如 仿宋_GB2312）。没设的那一支跟着正文走",
+          "body": "正文",
+          "heading": "标题",
+          "note": "小字",
+          "follow": "跟主题",
+          "use": "用「{name}」"
+        },
+        "listNumbering": {
+          "bullet": "• 项目符号",
+          "decimal": "1. 编号",
+          "cn-article": "第一条",
+          "cn-paren": "（一）",
+          "cn-dot": "一、"
+        }
+      },
+      "snapshot": {
+        "edit": "编辑",
+        "save": "另存"
+      }
+    },
+    "deck": {
+      "title": "演示预览",
+      "exportPng": "导出图片",
+      "exportPptx": "导出 PPTX",
+      "exportPptxHint": "每个元件都是独立对象（文字可改、列表与形状都是真的，图片是位图）；幻灯片就是这份演示的画幅（16:9 / 16:10 / 4:3 / 竖屏），因此不问版式",
+      "design": {
+        "headingLevel": {
+          "1": "H1",
+          "2": "H2",
+          "3": "H3",
+          "4": "H4"
+        },
+        "imageFit": {
+          "contain": "完整",
+          "cover": "裁剪",
+          "fill": "拉伸"
+        },
+        "listKind": {
+          "bullet": "项目符号",
+          "number": "编号"
+        },
+        "manage": {
+          "title": "设置",
+          "pages": "页面",
+          "paper": "画幅",
+          "pagesHint": "页序在工具条那排页签上按住左右拖动调整，那就是放映顺序。"
+        },
+        "page": {
+          "title": "页标题",
+          "openHint": "打开这一页",
+          "current": "当前",
+          "rename": "重命名",
+          "add": "新建页面",
+          "newTitle": "第 {{n}} 页",
+          "count": "共 {{n}} 页",
+          "removeConfirm": "删掉「{{name}}」这一页？这一页上的组件会一起没了。",
+          "lastOne": "至少要留一页",
+          "dragHint": "按住左右拖动可调整页序"
+        },
+        "palette": {
+          "components": "组件",
+          "heading": "标题",
+          "text": "正文",
+          "list": "列表",
+          "image": "图片",
+          "shape": "形状",
+          "imageFull": "这份演示的图片数已经到顶（版本历史会逐份复制定义，图片跟着走）",
+          "search": "搜索组件",
+          "searchEmpty": "没有匹配的组件",
+          "title": "组件"
+        },
+        "panel": {
+          "content": "内容",
+          "headingLevel": "层级",
+          "rich": "段落与强调",
+          "richHint": "开：换行分成段落、段间留空，**两个星号**之间的字加粗。关：整串字原样印出来。",
+          "tier": "样式",
+          "align": "水平对齐",
+          "valign": "垂直对齐",
+          "boxed": "背景与边框",
+          "listKind": "符号",
+          "listItems": "条目",
+          "listItemsHint": "最多 100 条、每条 200 字",
+          "listRemove": "删掉这一条",
+          "listAdd": "加一条",
+          "listFull": "一份演示最多 100 条",
+          "image": "图片",
+          "imageRepick": "换一张",
+          "imageMissing": "这一格还没有图",
+          "imageFit": "铺法",
+          "imageFitHint": {
+            "contain": "整张放进这一格，短的那边留白",
+            "cover": "铺满这一格，多出来的边裁掉",
+            "fill": "拉满这一格，比例会变形"
+          },
+          "imageAlt": "替代文字",
+          "imageAltHint": "一句话说明这张图",
+          "shapeKind": "形状",
+          "shapeFill": "填充色",
+          "shapeStroke": "描边色",
+          "shapeRadius": "圆角",
+          "shapeLineWidth": "线宽",
+          "reset": "恢复（跟着主题走）",
+          "title": "配置",
+          "none": "点舞台上的一块，在这里改它",
+          "remove": "删除组件",
+          "removeConfirm": "确定删掉这一块？"
+        },
+        "paper": {
+          "title": "画幅",
+          "orientation": "版式",
+          "wide": "横屏",
+          "tall": "竖屏",
+          "margin": "页边距",
+          "marginUnit": "px",
+          "pageNumbers": "页码",
+          "pageNumbersHint": "产物底栏那一格（分享页翻页时看得到）。幻灯片上要显示页码，请自己摆一块文本块。",
+          "hint": "画幅与版式是整份演示的：改了之后每一页都跟着变。",
+          "openHint": "改画幅、版式与页边距"
+        },
+        "shapeKind": {
+          "rect": "矩形",
+          "ellipse": "椭圆",
+          "line": "分隔线"
+        },
+        "textAlign": {
+          "left": "左",
+          "center": "中",
+          "right": "右"
+        },
+        "textTier": {
+          "body": "正文",
+          "subhead": "小标题",
+          "title": "大标题",
+          "note": "说明"
+        },
+        "textValign": {
+          "top": "顶",
+          "middle": "中",
+          "bottom": "底"
+        },
+        "blankInstructions": "手工新建空演示",
+        "blankName": "新建演示",
+        "createFailed": "新建演示失败",
+        "createMenu": "新建演示",
+        "created": "已建好，可以开始设计了",
+        "creating": "正在新建演示…",
+        "dirty": "有未保存的改动",
+        "headingDefault": "标题",
+        "listItem1": "条目一",
+        "listItem2": "条目二",
+        "loadFailed": "读不到这份演示的定义",
+        "menu": "设计演示",
+        "noJson": "找不到这份演示的定义文件，无法打开设计器",
+        "noPage": "这份演示没有页面",
+        "noRoom": "这一页放不下这一块了，先挪走或删掉别的块",
+        "pageTitle": "正文",
+        "save": "保存",
+        "saveIssues": "有 {{n}} 处需要改，已切到出问题的那一处",
+        "saved": "已保存，演示已更新",
+        "saving": "正在保存并更新演示…",
+        "sessionName": "手工演示",
+        "textDefault": "正文",
+        "unchanged": "没有改动"
+      }
+    },
+    "interrupted": {
+      "upstreamBody": "按上面那句去「模型」页改一下（地址 / Key / 模型名），再试一次。已经做好的部分都还在。"
+    }
+  },
+  "picker": {
+    "search.placeholder": "搜索文件",
+    "empty.text": "没有可选的文件",
+    "selectAll": "全选",
+    "invert": "反选",
+    "clear": "清除",
+    "cancel": "取消",
+    "confirm": "确定",
+    "confirm.count": "确定（{{count}}）",
+    "expandAll": "展开全部",
+    "collapseAll": "折叠全部",
+    "search.noResult": "未找到「{{keyword}}」匹配的文件"
+  },
+  "preview": {
+    "readFileFailed": "读取 {{name}} 失败",
+    "failed": "预览失败",
+    "zipUnsupported": "压缩包暂不支持预览",
+    "otherUnsupported": "该格式暂不支持预览",
+    "legacyUnsupported": "旧版格式（.xls/.doc/.ppt）不支持预览，可下载后转新版再上传",
+    "download": "下载文件",
+    "export": "导出",
+    "realOpenExcel": "用 Excel 打开",
+    "realOpenWps": "用 WPS 打开",
+    "officeNotInstalled": "未检测到 {{app}}，请先安装",
+    "alreadyOpened": "文件已打开，防止冲突",
+    "opening": "正在打开文件…",
+    "aiOpenFirst": "请先用 Excel/WPS 打开文件",
+    "aiOpened": "AI 伴随窗已打开",
+    "aiOpen": "打开 AI 伴随窗",
+    "realOpenFailed": "用本机应用打开失败: {{name}}",
+    "saved": "已保存",
+    "saveFailed": "保存失败: {{message}}",
+    "readFailed": "读取文件失败",
+    "markdownReadFailed": "读取 Markdown 失败",
+    "fitPage": "自适应页面",
+    "fitWidth": "自适应宽度",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "pageNumber": "页码",
+    "goto": "跳转",
+    "resetZoom": "复位缩放",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "exitEdit": "退出设计",
+    "image.operations": "滚轮缩放 / 拖动平移 / 双击复位",
+    "kind.excel": "Excel",
+    "kind.csv": "CSV",
+    "kind.tsv": "TSV",
+    "kind.json": "JSON",
+    "kind.markdown": "Markdown",
+    "kind.text": "文本",
+    "kind.html": "网页",
+    "kind.report": "报表",
+    "kind.image": "图片",
+    "kind.pdf": "PDF",
+    "kind.zip": "压缩包",
+    "kind.word": "Word",
+    "kind.ppt": "PPT",
+    "kind.other": "其他",
+    "version": {
+      "title": "版本历史",
+      "modalTitle": "文件版本历史",
+      "history": "历史版本",
+      "empty": "暂无版本",
+      "previewHint": "点击左侧版本查看内容",
+      "restore": "回滚",
+      "restoreConfirm": "确定回滚到该版本？当前文件内容将被此版本覆盖。",
+      "restoreOk": "已回滚到该版本",
+      "restoreLocked": "回滚失败：文件正在 Excel/WPS 中被打开，请先关闭后重试",
+      "source.ai": "AI 修改",
+      "source.manual": "手动保存",
+      "source.restore": "回滚前留存",
+      "loadFailed": "加载版本历史失败",
+      "restoreConfirmDetail": "回滚后当前文件内容将被该版本覆盖（覆盖前会先留一版，可以再滚回来）。确定回滚？",
+      "notFoundOrCleared": "版本不存在或已清理",
+      "fileMissing": "版本文件缺失",
+      "fileDeleted": "文件已被删除",
+      "truncated": "内容过长，仅显示前 {{n}} 个字符",
+      "provRefresh": "后被数据刷新替换",
+      "provRevise": "后被 AI 修订替换",
+      "provTheme": "后被主题切换替换",
+      "provRegenerate": "后被重新生成替换",
+      "provLayout": "后被布局调整替换",
+      "provDesign": "后被设计器改动替换"
+    },
+    "share": {
+      "title": "分享",
+      "hint": "打开此链接的人无需登录即可查看或下载该文件（链接即钥匙，请勿外传）",
+      "copy": "复制链接",
+      "copied": "链接已复制",
+      "copyFailed": "复制失败",
+      "uploading": "正在上传并生成链接…",
+      "unshare": "取消分享",
+      "unshared": "已取消分享",
+      "durationLabel": "链接有效期",
+      "permanent": "永久有效",
+      "day1": "1 天",
+      "day7": "7 天",
+      "day30": "30 天",
+      "generate": "生成链接",
+      "validDays": "{{days}} 天内有效",
+      "xlsxOnly": "仅 .xlsx、.html、iCook 文档（.ick）与产物快照（.irt）支持分享",
+      "allowDownload": "允许下载",
+      "downloadAllowed": "已允许下载",
+      "viewOnly": "仅在线预览"
+    },
+    "kind.ick": "iCook 文档"
+  },
+  "home": {
+    "hero.badge": "AI 智能文档处理",
+    "hero.title": "上传文件，AI 帮你处理，结果实时预览",
+    "hero.desc": "把 Excel、Word、PPT、PDF、图片交给 AI，一句话完成整理、清洗、合并、分析与转换；本机 Excel / WPS 打开文件即可对话直接修改，结果实时预览、一键下载。",
+    "hero.enterProjects": "进入我的项目",
+    "hero.startNow": "立即开始",
+    "stepsTitle": "三步搞定",
+    "trackTitle": "两种付费方式",
+    "trackSubtitle": "注册后二选一，界面只呈现所选方式的入口与套餐。随时可切换，另一种方式的资产仍然保留。",
+    "perksTitle": "新用户福利",
+    "perksSubtitle": "注册即送，邀请好友双方都有奖励",
+    "steps.upload.title": "上传文件",
+    "steps.upload.desc": "把要处理的文件放进来，一个或多个都行，想怎么处理用一句话说清楚。",
+    "steps.ai.title": "AI 自动处理",
+    "steps.ai.desc": "AI 理解你的需求，自动完成提取、整理、合并、转换，全程无需动手。",
+    "steps.preview.title": "预览并下载",
+    "steps.preview.desc": "每个结果都在浏览器里直接预览，满意后一键下载全部。",
+    "caps.allTypes": "各类文件都支持",
+    "caps.auto": "AI 自动完成，无需编程",
+    "caps.realtime": "结果实时预览 · 一键下载",
+    "features": {
+      "title": "核心能力",
+      "ai": {
+        "title": "AI 表格处理",
+        "desc": "一句话生成 Excel：数据清洗、公式、图表、透视表、样式一次到位"
+      },
+      "docs": {
+        "title": "Word / PPT 生成",
+        "desc": "从数据或描述直接产出 Word 文档与 PPT 演示，开箱即用"
+      },
+      "vision": {
+        "title": "图片识别",
+        "desc": "扫描件、截图、PDF 都能读懂，自动转成可编辑表格"
+      },
+      "convert": {
+        "title": "格式一键转换",
+        "desc": "xlsx / csv / tsv / xlsm 任意互转，转换结果实时可见"
+      },
+      "companion": {
+        "title": "Excel / WPS 伴生 AI",
+        "desc": "打开本机文件即可对话修改，VBA 宏就地写入、保存即生效"
+      },
+      "backup": {
+        "title": "云备份与分享",
+        "desc": "R2 自动备份防丢失，一键生成分享链接免登录预览"
+      }
+    },
+    "footer": "AI 智能处理 · 结果即所得",
+    "download.title": "下载桌面客户端",
+    "download.subtitle": "Windows 桌面版 · 支持自动更新",
+    "download.platform": "Windows",
+    "download.version": "v{{version}}",
+    "download.size": "{{size}}",
+    "download.button": "下载安装包",
+    "download.requirement": "系统要求",
+    "download.req.windows": "Windows 10 及以上 · 64 位",
+    "download.req.linux": "Linux 64 位",
+    "download.req.macos": "macOS 11 及以上",
+    "packages": {
+      "title": "积分套餐",
+      "subtitle": "按需选购，更多问题欢迎联系客服",
+      "unit": "积分",
+      "gift": "赠送",
+      "base": "基础",
+      "discount": "{{value}} 折",
+      "contact": "联系客服"
+    },
+    "hero": {
+      "openWebAuthed": "在网页浏览器打开（自动登录）",
+      "badge": "AI 处理文件 · 227 支免费工具",
+      "title": "一句话让 AI 处理，或者自己动手，两条路都在一个客户端里",
+      "desc": "把 Excel、Word、PPT、PDF、图片交给 AI，一句话完成整理、清洗、合并、分析与转换。不需要动脑的活（合并、拆分、转格式、压缩）用随包的免费工具箱，纯本地、不上传、不消耗积分。"
+    },
+    "download": {
+      "openDesktopHint": "已安装客户端？点此直接唤起（未安装请先下载）",
+      "notInstalled": "未检测到客户端，请先下载安装",
+      "title": "桌面客户端"
+    },
+    "ways": {
+      "title": "两条路，按事情挑",
+      "subtitle": "要理解和改写的，交给 AI。只是搬字节的，用工具箱。",
+      "ai": {
+        "title": "交给 AI",
+        "desc": "一句话说清要什么，它读文件、算数据、产出新的表格与文档。",
+        "cta": "看 AI 能做什么"
+      },
+      "tools": {
+        "title": "自己动手",
+        "desc": "227 支本地工具：合并、拆分、转换、压缩、提取。不联网、不吃 token。",
+        "cta": "打开免费工具箱"
+      }
+    }
+  },
+  "auth": {
+    "tagline": "让 AI 帮你搞定文件处理 —— 上传、处理、结果实时预览",
+    "brand.point1": "上传文件，AI 自动处理",
+    "brand.point2": "支持 Excel / Word / PDF 多种格式",
+    "brand.point3": "多语言界面，结果实时预览",
+    "login.button": "登录",
+    "login.emailLabel": "邮箱",
+    "login.emailPlaceholder": "请输入邮箱",
+    "login.passwordLabel": "密码",
+    "login.passwordPlaceholder": "请输入密码",
+    "login.emailRequired": "请输入邮箱",
+    "login.passwordRequired": "请输入密码",
+    "login.failed": "登录失败: {{error}}",
+    "login.forgotPassword": "忘记密码？",
+    "login.noAccount": "没有账号？立即注册",
+    "register.button": "注册并登录",
+    "register.emailLabel": "邮箱",
+    "register.emailPlaceholder": "请输入邮箱",
+    "register.emailRequired": "请输入邮箱",
+    "register.emailInvalid": "邮箱格式不正确",
+    "register.captchaTitle": "安全验证",
+    "register.captchaPlaceholder": "拖动滑块完成拼图",
+    "register.captchaLoad": "加载验证码",
+    "register.captchaVerified": "验证通过",
+    "register.sendCode": "发送验证码",
+    "register.sendCodeAgain": "{{seconds}}s 后重新发送",
+    "register.codeLabel": "验证码",
+    "register.codePlaceholder": "请输入 6 位验证码",
+    "register.codeRequired": "请输入验证码",
+    "register.codeSent": "验证码已发送",
+    "register.codeSentDev": "验证码已发送（开发模式：请查看服务端日志）",
+    "register.passwordLabel": "密码",
+    "register.passwordPlaceholder": "至少 6 位密码",
+    "register.passwordMin": "密码至少 6 位",
+    "register.confirmLabel": "确认密码",
+    "register.confirmPlaceholder": "再次输入密码",
+    "register.confirmRequired": "请再次输入密码",
+    "register.passwordMismatch": "两次输入的密码不一致",
+    "register.success": "注册成功，已自动登录",
+    "register.failed": "注册失败: {{error}}",
+    "register.hasAccount": "已有账号？去登录",
+    "forgot.emailLabel": "邮箱",
+    "forgot.emailPlaceholder": "请输入注册邮箱",
+    "forgot.emailRequired": "请输入邮箱",
+    "forgot.emailInvalid": "邮箱格式不正确",
+    "forgot.codeLabel": "验证码",
+    "forgot.codePlaceholder": "请输入 6 位验证码",
+    "forgot.codeRequired": "请输入验证码",
+    "forgot.needCaptcha": "请先完成滑块验证",
+    "forgot.sendCode": "发送验证码",
+    "forgot.sendCodeAgain": "{{seconds}}s 后重新发送",
+    "forgot.newPasswordLabel": "新密码",
+    "forgot.newPasswordPlaceholder": "至少 6 位新密码",
+    "forgot.confirmLabel": "确认新密码",
+    "forgot.confirmPlaceholder": "再次输入新密码",
+    "forgot.confirmRequired": "请再次输入新密码",
+    "forgot.passwordMin": "密码至少 6 位",
+    "forgot.passwordMismatch": "两次输入的密码不一致",
+    "forgot.button": "重置密码",
+    "forgot.success": "密码已重置，请用新密码登录",
+    "forgot.failed": "重置失败: {{error}}",
+    "forgot.backLogin": "返回登录",
+    "backHome": "返回首页",
+    "login": {
+      "needCaptcha": "请先完成滑块验证",
+      "success": "登录成功",
+      "username": "邮箱",
+      "usernameRequired": "请输入邮箱",
+      "password": "密码",
+      "passwordRequired": "请输入密码",
+      "captcha": "安全验证",
+      "retryCaptcha": "加载验证码",
+      "submit": "登录",
+      "toRegister": "没有账号？注册"
+    },
+    "register": {
+      "emailRequired": "请先填写邮箱",
+      "needCaptcha": "请先完成滑块验证",
+      "codeSentDev": "开发环境验证码已返回",
+      "codeSent": "验证码已发送到邮箱",
+      "success": "注册成功",
+      "email": "邮箱",
+      "emailInvalid": "请输入有效邮箱",
+      "password": "密码",
+      "passwordWeak": "密码至少 6 位",
+      "captcha": "安全验证",
+      "retryCaptcha": "加载验证码",
+      "code": "邮箱验证码",
+      "codeRequired": "请输入验证码",
+      "resendIn": "后重发",
+      "sendCode": "获取验证码",
+      "submit": "注册",
+      "toLogin": "已有账号？登录",
+      "captchaVerified": "验证通过",
+      "captchaPlaceholder": "向右滑动完成验证",
+      "promoLabel": "推广码（选填）",
+      "promoPlaceholder": "填写邀请你的好友的推广码",
+      "promoBonus": "填码注册额外得 {{points}} 积分"
+    },
+    "sso": {
+      "redirecting": "正在登录，请稍候…",
+      "done": "已登录，正在跳转…",
+      "expired": "登录票据无效或已过期",
+      "expiredHint": "请从桌面客户端重新发起「在网页浏览器打开」，或直接登录。",
+      "backHome": "返回首页"
+    }
+  },
+  "promo": {
+    "title": "邀请有礼",
+    "subtitle": "把推广码发给好友，好友注册时填写、完成首单，双方都能获得积分",
+    "recharge": {
+      "title": "购买积分套餐，畅用全部 AI 功能",
+      "desc": "选购积分套餐，支付成功实时到账，可直接抵扣全部 AI 功能消费。",
+      "cta": "去选购",
+      "licenseCta": "去续费",
+      "licenseDesc": "购买时长套餐即可延长授权，期间 AI 调用走你自己配置的 API Key。",
+      "licenseTitle": "续费授权，继续用全部 AI 能力"
+    },
+    "myCode": "我的推广码",
+    "copyCode": "复制推广码",
+    "copied": "推广码已复制",
+    "shareTip": "把下方推荐语和推广码复制发给好友，TA 注册时填写即可",
+    "copyText": "复制推荐语+推广码",
+    "textCopied": "已复制，快发给好友吧",
+    "tabText": "推荐语",
+    "tabLink": "推广链接",
+    "copyLink": "复制推广链接",
+    "linkCopied": "推广链接已复制，好友点开即可注册",
+    "copyShort": "复制",
+    "rulesTitle": "奖励规则",
+    "ruleInvitee": "好友注册时填写你的推广码，好友立即获得 {{inviteePoints}} 积分",
+    "ruleInviter": "好友完成首次付费 AI 任务后，你获得 {{inviterPoints}} 积分",
+    "ruleInviteeDays": "好友注册时填写你的推广码，好友立即获得 {{inviteeDays}} 天授权",
+    "ruleInviterDays": "好友完成首次付费 AI 任务后，你获得 {{inviterDays}} 天授权",
+    "cta": "去邀请好友",
+    "guestHint": "登录后即可查看你的专属推广码",
+    "rewardPoints": "{{points}} 积分",
+    "rewardDays": "{{days}} 天授权",
+    "perkFriend": "好友得 {{items}}",
+    "perkYou": "你得 {{items}}",
+    "perkHint": "好友注册填写即得；你的奖励在好友完成首次付费后发放",
+    "ruleWhy": "为防刷奖励，邀请人奖励在好友首次成功扣费的 AI 任务后发放",
+    "shareTitle": "分享给好友",
+    "statFriend": "好友得积分",
+    "statYou": "你得积分",
+    "statFriendWhen": "注册填写你的推广码即到账",
+    "statYouWhen": "TA 完成首次付费 AI 任务后到账",
+    "recommend": "我用 工位搭子 的 AI 自动处理 Excel/表格，省时省力。注册填写我的推广码 {{code}}，我们都能获得积分",
+    "invitees": "我的邀请记录",
+    "empty": "还没有好友通过你的推广码注册",
+    "status.signed_up": "等待好友完成首单",
+    "status.rewarded": "已发放",
+    "status.revoked": "已撤销",
+    "status.void": "已失效",
+    "col.invitee": "受邀好友",
+    "col.status": "状态",
+    "col.reward": "奖励积分",
+    "col.time": "时间",
+    "daysUnit": "天",
+    "disabledTitle": "推广活动暂未开启",
+    "disabledHint": "先熟悉功能，活动开启后再来邀请好友，同样可获得积分",
+    "license": {
+      "subtitle": "把推广码发给好友，好友注册时填写、完成首单，双方都能获得授权时长",
+      "recommend": "我用 工位搭子 的 AI 自动处理 Excel/表格，省时省力。注册填写我的推广码 {{code}}，我们都能获得授权时长",
+      "disabledHint": "先熟悉功能，活动开启后再来邀请好友，同样可获得授权时长",
+      "col": {
+        "reward": "奖励时长"
+      }
+    },
+    "licenseStatFriend": "好友得时长",
+    "licenseStatYou": "你得时长"
+  },
+  "signup": {
+    "title": "注册赠送",
+    "cta": "立即注册",
+    "bonus": {
+      "points": "注册即得 {{points}} 积分",
+      "days": "注册即得 {{days}} 天授权",
+      "modeHint": "按账号所选计费方式发放"
+    }
+  },
+  "projects": {
+    "title": "我的项目",
+    "subtitle": "每个项目存放你的文件，交给 AI 一站式处理并产出结果",
+    "load.failed": "加载项目失败",
+    "storage.usedTotal": "存储 已用 {{used}}/{{total}}",
+    "storage.used": "存储 已用 {{used}}",
+    "storage.filesOf": " · {{used}}/{{total}} 文件",
+    "storage.files": " · {{used}} 文件",
+    "new.button": "新建项目",
+    "empty.description": "还没有项目",
+    "empty.create": "创建你的第一个项目",
+    "card.noDescription": "暂无描述",
+    "card.rename": "重命名",
+    "card.delete": "删除项目",
+    "card.filesCount": "{{count}} 个文件",
+    "card.updated": "{{time}}更新",
+    "card.open": "进入",
+    "create.title": "新建项目",
+    "create.ok": "创建并进入",
+    "create.namePlaceholder": "如：销售数据汇总",
+    "create.descLabel": "项目描述（可选）",
+    "create.descPlaceholder": "这个项目要处理什么？",
+    "create.success": "项目已创建",
+    "create.failed": "创建失败: {{error}}",
+    "rename.title": "重命名项目",
+    "rename.ok": "保存",
+    "rename.success": "已重命名",
+    "rename.failed": "重命名失败: {{error}}",
+    "delete.confirmTitle": "删除项目「{{name}}」",
+    "delete.confirmContent": "删除后项目及所有文件将被移除，此操作不可恢复。确定删除？",
+    "delete.confirmOk": "删除",
+    "delete.success": "项目已删除",
+    "nameLabel": "项目名称",
+    "nameRequired": "请输入项目名称",
+    "search": "搜索项目",
+    "empty.search": "没有找到匹配「{{keyword}}」的项目",
+    "pagerTotal": "第 {{page}} / {{max}} 页 · 共 {{count}} 个项目",
+    "order.reset": "恢复默认排序",
+    "order.resetConfirm": "将按最近更新时间重新排列项目，并清除你手动拖拽的顺序。确定恢复？",
+    "order.resetOk": "恢复",
+    "order.saveFailed": "排序保存失败，已恢复原顺序",
+    "batch.enter": "批量",
+    "batch.exit": "完成",
+    "batch.selectAll": "全选",
+    "batch.selected": "已选 {{count}} 项",
+    "batch.backupStart": "正在备份到云端…",
+    "batch.backupProgress": "正在备份 {{name}}：{{msg}}",
+    "batch.backupDone": "已备份 {{ok}} 个项目（上传 {{uploaded}} 个文件）",
+    "batch.backupDoneIdle": "已备份 {{ok}} 个项目",
+    "batch.backupFailed": "{{count}} 个项目备份失败：{{names}}{{more}}",
+    "batch.deleteTitle": "删除 {{count}} 个项目？",
+    "batch.deleteContent.cloud": "所选 {{count}} 个项目将从列表移除，本地文件保留在磁盘；其中有的项目有云端备份，备份不受影响，可在「云端备份」中单独删除。",
+    "batch.deleteContent.local": "所选 {{count}} 个项目将从列表移除，本地文件保留在磁盘。",
+    "batch.deleteDone": "已删除 {{count}} 个项目",
+    "batch": {
+      "deleteTitle": "删除 {{count}} 个项目？",
+      "deleteContent": {
+        "cloud": "所选 {{count}} 个项目将从列表移除，本地文件保留在磁盘；其中有的项目有云端备份，备份不受影响，可在「云端备份」中单独删除。",
+        "local": "所选 {{count}} 个项目将从列表移除，本地文件保留在磁盘。"
+      },
+      "enter": "批量处理"
+    },
+    "moreCount": " 等 {{count}} 个",
+    "cap": {
+      "clean": "整理清洗",
+      "merge": "多表合并",
+      "calc": "公式与透视",
+      "vba": "VBA 宏",
+      "chart": "图表与报表",
+      "convert": "格式转换",
+      "chat": "边看边对话修改"
+    },
+    "hero": {
+      "title": "把 Excel、Word、PPT、PDF、图片交给 AI",
+      "desc1": "一句话完成整理、清洗、合并、分析与转换，结果实时预览、一键下载。",
+      "desc2": "也能在 Excel / WPS 里打开文件，边看边对话直接改。"
+    }
+  },
+  "points": {
+    "balance": "积分余额",
+    "unit": "积分",
+    "load": {
+      "balance": "加载积分信息失败",
+      "tx": "加载积分流水失败"
+    },
+    "tx": {
+      "title": "积分流水",
+      "typeAll": "全部类型",
+      "total": "共 {{count}} 条",
+      "typeActivate": "卡密激活",
+      "typeConsume": "功能消耗",
+      "typeGrant": "赠送 / 回收",
+      "typeRefund": "退款",
+      "typeRecycle": "卡密回收",
+      "typeDeduct": "后台扣减",
+      "typeAdmin": "后台赠送",
+      "col": {
+        "source": "来源",
+        "change": "变动",
+        "note": "说明",
+        "balance": "余额",
+        "time": "时间"
+      },
+      "subtitle": "每一笔积分的收支明细"
+    },
+    "subtitle": "查询积分收支明细与绑定卡密记录"
+  },
+  "redeem": {
+    "title": "兑换卡密",
+    "subtitle": "输入卡密即可兑换积分或授权天数，兑换后立即生效",
+    "desc": "每张卡密只能兑换一次、兑换后不可撤回。连字符可省略，粘贴整段卡密即可。",
+    "input": {
+      "placeholder": "XXXX-XXXX-XXXX-XXXX",
+      "required": "请输入卡密"
+    },
+    "button": "兑换",
+    "success": {
+      "points": "兑换成功，到账 {{count}} 积分",
+      "days": "兑换成功，到账 {{count}} 天授权"
+    },
+    "value": {
+      "points": "{{count}} 积分",
+      "days": "{{count}} 天"
+    },
+    "records": {
+      "title": "兑换记录",
+      "total": "共 {{count}} 条",
+      "empty": "还没有兑换记录"
+    },
+    "col": {
+      "code": "卡密",
+      "value": "到账",
+      "package": "来源套餐",
+      "activatedAt": "兑换时间"
+    },
+    "load": {
+      "failed": "加载兑换记录失败"
+    }
+  },
+  "orders": {
+    "title": "我的订单",
+    "load": "加载订单失败",
+    "total": "共 {{count}} 笔",
+    "empty": "暂无订单",
+    "col": {
+      "order": "订单号",
+      "package": "套餐",
+      "points": "积分",
+      "channel": "渠道",
+      "card": "卡密",
+      "note": "备注",
+      "amount": "实付",
+      "status": "状态",
+      "createdAt": "下单时间",
+      "paidAt": "支付时间",
+      "licenseExpiresAt": "当前授权至",
+      "action": "操作"
+    },
+    "status": {
+      "pending": "待支付",
+      "paid": "已支付",
+      "failed": "失败/已取消",
+      "expired": "已过期",
+      "refunded": "已退款",
+      "revoked": "授权已撤销"
+    },
+    "kind": {
+      "points": "积分包",
+      "license": "授权"
+    },
+    "filter": {
+      "kind": "类型"
+    },
+    "licenseDays": "授权 {{days}} 天",
+    "source": {
+      "manual": "客服代付",
+      "online": "在线支付"
+    },
+    "pay": "立即支付",
+    "payFail": "支付发起失败，请稍后重试",
+    "applyRefund": "申请退款",
+    "refundPending": "退款申请中",
+    "refunded": "已退款 {{amount}}",
+    "refundModalTitle": "申请退款",
+    "refundModalHint": "仅退未消费部分（已用部分扣除）。提交后客服将自动收到提醒并处理，处理结果会通过站内通知告知您。",
+    "refundOrderInfo": "{{package}} / {{points}} 积分，实付 {{amount}}",
+    "refundOrderInfoLicense": "订单：{{package}}（授权 {{days}} 天）　实付：{{amount}}",
+    "refundable": "当前可退 {{amount}}（约扣回 {{points}} 积分）",
+    "refundableLicense": "当前可全额退款 {{amount}}（授权将被撤销）",
+    "refundableNone": "当前已无可退金额（该订单积分已消费）",
+    "refundReason": {
+      "used": "该套餐已使用过 AI，不满足全额退款条件",
+      "cooldown_expired": "已超出退款冷却期，不满足全额退款条件",
+      "refunded": "本单已退款，无需重复申请",
+      "revoked": "该订单对应的授权已被撤销",
+      "grant_missing": "未找到该订单对应的授权记录，请联系客服"
+    },
+    "refundLoading": "正在计算可退金额…",
+    "refundReasonPlaceholder": "请选择退款原因（可多选）",
+    "refundReasonRequired": "请至少选择一个退款原因",
+    "refundConfirm": "确认申请",
+    "refundCancel": "取消",
+    "refundSubmitted": "已提交退款申请，客服处理中",
+    "refundSubmitFail": "提交退款申请失败",
+    "refundUnavailable": "该订单已退款或正在处理中",
+    "subtitle": "有待支付订单：完成付款后积分自动到账；若已付款未到账，系统会自动与支付平台对账。",
+    "subtitleLicense": "有待支付订单：完成付款后授权时长自动叠加；若已付款未到账，系统会自动与支付平台对账。"
+  },
+  "recharge": {
+    "title": "积分套餐",
+    "subtitle": "选购积分套餐，支付成功实时到账，可直接抵扣全部 AI 功能消费",
+    "unit": "积分",
+    "gift": "赠送",
+    "base": "基础",
+    "unitImage": "积分/张",
+    "unitToken": "积分/百万token",
+    "load": "加载套餐信息失败",
+    "hero": {
+      "rateFmt": "{{unit}}1 兑换 {{points}} {{pointsUnit}}",
+      "licenseLabel": "授权剩余",
+      "licenseRenewCta": "去续费",
+      "licenseNoneCta": "购买时长套餐",
+      "licenseExpiresAt": "有效期至 {{date}}"
+    },
+    "license": {
+      "daysUnit": "天",
+      "inviteTitle": "邀请好友，双方都能得授权时长",
+      "inviteDesc": "把专属推广码分享给好友：TA 注册填写即得授权时长，完成首次付费任务后，你和 TA 都按规则到账。"
+    },
+    "seg": {
+      "licenseTitle": "授权套餐",
+      "licenseSubtitle": "购买软件使用时长，AI 调用走你自己的 API Key，不消耗积分；到期只停 AI 与云端功能，本地编辑照常",
+      "pointsTitle": "积分套餐",
+      "pointsSubtitle": "选购积分套餐，支付成功实时到账，可直接抵扣全部 AI 功能消费"
+    },
+    "account": {
+      "title": "我的账户",
+      "subtitle": "积分收支与绑定卡密",
+      "titleLicense": "我的授权",
+      "subtitleLicense": "授权状态与续费记录",
+      "switchMode": "切换使用方式",
+      "licenseTitle": "授权",
+      "statusActive": "有效至 {{date}} · 剩 {{days}} 天",
+      "statusExpired": "已到期",
+      "statusNone": "未开通",
+      "renew": "续费",
+      "ordersTitle": "续费记录",
+      "ordersEmpty": "还没有授权订单；开通后 AI 调用走你自己的 Key，不消耗积分",
+      "ordersLoadFail": "加载续费记录失败",
+      "colDays": "授权时长",
+      "colTime": "购买时间",
+      "licenseDays": "授权 {{days}} 天"
+    },
+    "rate": {
+      "hint": "当前积分汇率：{{rate}} 积分 = ¥1，激活成功后积分实时到账，可用于全部 AI 功能",
+      "hintForeign": "当前积分汇率：{{rate}} 积分 = {{unit}}1，支付成功后积分实时到账，可用于全部 AI 功能"
+    },
+    "pkg": {
+      "title": "选择套餐",
+      "empty": "暂无可购买套餐，请联系管理员",
+      "emptyLicenseHint": "时长套餐即将上线，或联系客服开通。",
+      "emptyPointsHint": "积分套餐即将上线，或联系客服购买。",
+      "stopped": "该模式已停止售卖",
+      "stoppedHint": "可切换到另一种付费方式继续购买；账号里已有的余额 / 时长不受影响。",
+      "stoppedHintAll": "两种付费方式当前都已关闭，暂时无法购买。",
+      "discount": "{{value}} 折",
+      "regular": "原价销售"
+    },
+    "online": {
+      "pay": "立即支付",
+      "success": "支付成功，积分已自动到账",
+      "failed": "支付失败，请重试",
+      "disabled": "未开通在线支付",
+      "contactBuy": "客服代付"
+    },
+    "consume": {
+      "title": "积分消耗说明",
+      "empty": "暂无功能定价，消耗说明暂不可用",
+      "row": "使用 {{model}}，约 {{inPoints}} {{unit}}（输入）/ {{outPoints}} {{unit}}（输出）",
+      "col": {
+        "feature": "功能",
+        "model": "模型",
+        "input": "输入消耗",
+        "output": "输出消耗"
+      }
+    },
+    "checkout": {
+      "title": "在线支付",
+      "amount": "应付金额",
+      "tax": "税费",
+      "loading": "收银台加载中…",
+      "pickChannel": "选择支付方式（各通道按自己的币种结算）",
+      "noChannel": "该套餐暂未开通在线支付，请联系客服",
+      "wechatOrAlipay": "微信 / 支付宝",
+      "scanTip": "请用{{method}}扫码支付",
+      "qrValid": "支付完成后本页自动刷新 · 二维码 5 分钟内有效（剩余 {{time}}）",
+      "qrExpired": "二维码已过期",
+      "qrRefresh": "重新获取二维码",
+      "qrImgFail": "二维码图片加载失败，请改用下方按钮打开",
+      "qrOpen": "打开二维码",
+      "qrAlt": "支付二维码",
+      "switch": "更换支付方式"
+    },
+    "invite": {
+      "title": "邀请好友，双方都能得积分",
+      "desc": "把专属推广码分享给好友：TA 注册填写即得积分，完成首次付费任务后，你和 TA 都按规则到账。",
+      "cta": "查看我的推广码",
+      "licenseTitle": "邀请好友，双方都能得授权时长",
+      "licenseDesc": "把专属推广码分享给好友：TA 注册填写即得授权天数，完成首次付费任务后，你和 TA 都按规则到账。",
+      "licenseCta": "查看我的推广码"
+    },
+    "compare": {
+      "title": "两种计费方式，对照着看",
+      "sub": "高亮的一列是你当前在用的模式，本页只卖这一列的套餐；另一种还能换的话，另一列上就有「切换」，点一下就行，余额与授权都会保留。",
+      "subStopped": "高亮的一列是你当前在用的模式，这一列已停止售卖；另一种若仍在开放，可就地切过去购买，余额与授权都会保留。",
+      "modePoints": "积分模式",
+      "modeLicense": "授权模式",
+      "current": "当前",
+      "colPay": "付费方式",
+      "payPoints": "按用量付费，买积分",
+      "payLicense": "按时长付费，买天数",
+      "colStart": "上手门槛",
+      "startPoints": "开箱即用，无需任何配置",
+      "startLicense": "需先到模型平台申请 API Key 并配置",
+      "colCost": "模型费用",
+      "costPoints": "平台代付，按真实用量扣积分",
+      "costLicense": "走你自己的 API Key，不扣积分",
+      "colRunout": "额度用尽",
+      "runoutPoints": "暂停 AI，续费后继续",
+      "runoutLicense": "只停 AI 与云端，本地编辑照常",
+      "switch": "切换"
+    }
+  },
+  "project": {
+    "settings": {
+      "title": "系统设置",
+      "button": "设置",
+      "openTitle": "打开本地存储设置",
+      "currentPath": "当前数据目录",
+      "defaultPath": "默认数据目录",
+      "pathLabel": "数据保存路径",
+      "pathPlaceholder": "输入新的数据保存路径，如 D:\\工位搭子Data",
+      "browse": "浏览…",
+      "browseTitle": "选择数据保存目录",
+      "restoreDefault": "恢复默认",
+      "saveAndRestart": "保存并重启",
+      "pathRequired": "请输入保存路径",
+      "pathSame": "新路径与当前路径相同",
+      "restartHint": "保存后应用将把当前数据目录的全部文件迁移到新路径（原目录清空不留），随后自动重启；若未自动重启请重新打开应用。请先停止正在运行的任务。",
+      "migrating": "已保存，应用即将重启…",
+      "tabPath": "数据保存路径",
+      "vbaTitle": "VBA 宏安全级别",
+      "vbaStrict": "严格（默认）",
+      "vbaRelaxed": "宽松",
+      "vbaStrictDesc": "AI 生成的宏若含 WScript.Shell / FileSystemObject / URLDownloadToFile / RegDelete 等危险 API，一律拒绝生成。宏在用户用 Excel 打开时以完整权限执行，严格模式最安全。",
+      "vbaRelaxedDesc": "放行这些危险 API 但生成时提示风险；宏在用户用 Excel 打开时以完整权限执行、不受 Python 沙箱保护，仅适合可信任的业务场景。",
+      "migrateTitle": "数据迁移",
+      "migrateHint": "换电脑迁移：在本机点「导出数据」生成备份 zip 文件 → 到新电脑登录后点「导入恢复」选择该文件，重启应用生效。项目/文件/版本历史全部带走；同机多账号数据相互隔离。",
+      "exportTitle": "选择导出保存目录",
+      "export": "导出数据",
+      "exportOk": "已导出到 {path}",
+      "importTitle": "选择备份文件（.zip）",
+      "import": "导入恢复",
+      "importConfirmTitle": "导入将覆盖当前数据",
+      "importConfirmDetail": "导入会用备份替换本机全部项目数据，且备份中的项目将归属当前登录账号（跨账号导入也可见）。当前数据会自动备份到 backup-before-restore，需重启应用后生效。确定导入？",
+      "importOk": "已准备导入，重启应用后生效",
+      "importFailed": "导入失败，请检查备份文件是否为 工位搭子 导出的 zip",
+      "mode": {
+        "tab": "使用方式",
+        "desc": "两种使用方式二选一，界面只显示所选方式的内容，随时可以切换回来。",
+        "points": "积分模式",
+        "pointsDesc": "预付费购买积分，AI 由平台代付模型费用，按真实用量扣积分。",
+        "license": "授权模式",
+        "licenseDesc": "购买一段可用时长，AI 走你自己的 API Key，不消耗积分；到期只停 AI 与云端功能，本地编辑不受影响。",
+        "licenseStatus": "当前授权有效至 {{date}}（还剩 {{days}} 天）",
+        "licenseNone": "当前没有生效中的授权。",
+        "switched": "已切换到「{{mode}}」",
+        "confirmTitle": "切换到「{{mode}}」？",
+        "confirmOk": "切换",
+        "confirmKeepPoints": "切换后界面只显示时长套餐与授权入口。你账户里的积分余额仍然保留、继续有效，随时可以切回来。",
+        "confirmKeepLicense": "切换后界面只显示积分套餐与购买入口。你的授权（有效至 {{date}}）仍然保留、继续计时，随时可以切回来。",
+        "apikeyHintPoints": "授权模式下 AI 走你自己的 Key、不消耗积分。当前是积分模式，AI 由平台代付并按积分计费。",
+        "switchToLicense": "切换到授权模式",
+        "shortPoints": "积分",
+        "shortLicense": "授权",
+        "menuLabel": "计费方式",
+        "onboardingTitle": "选择你的使用方式",
+        "onboardingDesc": "两种方式二选一，界面只显示所选方式的内容。右上角的模式胶囊上有个「切换」，随时可以换，另一边的余额与授权都会保留。",
+        "onboardingDescOne": "当前只有这一种使用方式可选，确认后即可开始使用。",
+        "onboardingConfirm": "开始使用",
+        "onboardingLater": "稍后再说",
+        "stopped": "已停用"
+      },
+      "tabApiKey": "我的 API Key",
+      "apikeyNotConfigured": "尚未配置 API Key。配置后 AI 调用走你自己的额度，不消耗积分",
+      "apikeyUnverified": "已配置，但尚未通过连接测试",
+      "apikeyIncomplete": "配置不完整：缺少 {{fields}}。留空的项在该档里就是没有值，补上后再保存即可",
+      "apikeyVerifiedAt": "连接正常 · 上次验证 {{time}}",
+      "apikeyVerifyFailed": "上次连接测试失败：{{error}}",
+      "apikeyProvider": "供应商",
+      "apikeyProviderPlease": "请选择",
+      "apikeyProviderRequired": "请先选择供应商",
+      "apikeyBaseUrl": "接口地址",
+      "apikeyBaseUrlClear": "留空并保存即清除该档接口地址",
+      "apikeyBaseUrlExample": "例如 {{url}}",
+      "apikeyBaseUrlPlaceholder": "填该平台接口地址，如 https://…/v1",
+      "apikeyKey": "API Key",
+      "apikeyKeyPlaceholder": "粘贴你的 API Key（仅加密存储于服务端）",
+      "apikeyKeyClear": "留空并保存即删除此档 Key",
+      "apikeyKeyNoNeed": "该平台不需要 Key，留空即可",
+      "apikeyKeyHint": "密钥经 AES-256-GCM 加密存储；已保存的原文默认隐藏，点右侧眼睛可查看。",
+      "apikeyAgentModelExample": "例如 deepseek-chat / gpt-4o",
+      "apikeyVisionModelExample": "例如 doubao-vision / qwen-vl-max",
+      "apikeyImageModelExample": "例如 doubao-seedream / gpt-image-1",
+      "apikeyModelClear": "留空并保存即清除该档模型名",
+      "apikeyTest": "测试连接",
+      "apikeySave": "保存",
+      "apikeySaved": "已保存，AI 调用将优先使用你的 Key",
+      "apikeyTestOk": "连接正常 · 模型 {{model}} 可用（{{ms}}ms）",
+      "apikeyTestOkImageNote": "（这一档只验证了地址、Key 与模型名，没有真的出图）",
+      "apikeyTestFail": "连接失败：{{error}}",
+      "apikeyTestUnsent": "测试请求没能发出去，请稍后重试"
+    },
+    "loadFailed": "加载项目失败",
+    "rootDirectory": "根目录",
+    "loading": "加载中…",
+    "rename": "改名",
+    "renameTitle": "重命名项目",
+    "renameFailed": "重命名失败: {{msg}}",
+    "renamed": "项目已重命名",
+    "namePlaceholder": "项目名称",
+    "nameRequired": "请输入项目名称",
+    "delete": "删除",
+    "deleteTitle": "删除项目",
+    "deleteContent": "删除后项目及所有文件将被移除，此操作不可恢复。确定删除？",
+    "deleted": "项目已删除",
+    "deleteFailed": "删除失败: {{msg}}",
+    "deleteFoldersSuccess": "已删除 {{groups}} 个文件夹、{{files}} 个文件",
+    "deleteFilesSuccess": "已删除 {{files}} 个文件",
+    "deleteFolderSuccess": "已删除文件夹（{{files}} 个文件）",
+    "deleteSelectedTitle": "删除已选（{{count}} 项）",
+    "deleteSelectedHint": "删除已选文件/文件夹",
+    "cancel": "取消",
+    "searchPlaceholder": "搜索文件",
+    "selectedCount": "已选 {{count}} 项",
+    "select": {
+      "invert": "反选",
+      "all": "全选"
+    },
+    "deleteSelectedContent": {
+      "withFolders": "删除 {{groups}} 个文件夹（含其中全部子文件夹及文件）和 {{files}} 个文件？此操作不可恢复。",
+      "filesOnly": "删除 {{files}} 个文件？此操作不可恢复。"
+    },
+    "upload": {
+      "success": "已上传 {{count}} 个文件到「{{target}}」",
+      "failed": "上传失败: {{msg}}",
+      "label": "上传",
+      "action": "上传",
+      "toRoot": "上传文件",
+      "partial": "已上传 {{ok}} 个到「{{target}}」，{{fail}} 个没传上去。",
+      "dropEmpty": "这里没有可以添加的文件",
+      "dropTarget": "添加到「{{target}}」"
+    },
+    "group": {
+      "create": "新建",
+      "createGroupTitle": "新建分组",
+      "createChild": "新建",
+      "createChildTitle": "在「{{name}}」下新建子目录",
+      "createFailed": "创建失败: {{msg}}",
+      "created": "分组已创建",
+      "namePlaceholder": "分组名称",
+      "nameRequired": "请输入分组名称",
+      "renameTitle": "重命名分组",
+      "renamed": "分组已重命名",
+      "deleteTitle": "删除文件夹「{{name}}」",
+      "deleteContent": "删除后，该文件夹及其全部子文件夹中的文件将被删除，不可恢复。确定删除？",
+      "deleteLabel": "删除",
+      "untitled": "未命名分组"
+    },
+    "move": {
+      "success": "已移动",
+      "failed": "移动失败: {{msg}}",
+      "label": "移动",
+      "action": "移动",
+      "folderTitle": "移动文件夹「{{name}}」",
+      "filesTitle": "移动 {{count}} 个文件",
+      "successFiles": "已将 {{count}} 个文件移入「{{target}}」",
+      "successFolder": "已将文件夹移入「{{target}}」"
+    },
+    "download": {
+      "label": "下载",
+      "batch": "下载",
+      "failed": "下载失败: {{msg}}",
+      "batchFailed": "打包下载失败: {{msg}}",
+      "selected": "下载文件",
+      "selectedHint": "把勾选的文件打包成一个 zip 下载",
+      "allTitle": "下载文件"
+    },
+    "share": "分享",
+    "preview": {
+      "label": "预览",
+      "viewJson": "查看 JSON",
+      "viewDataset": "查看 DATASET"
+    },
+    "addToAiChat": "加入对话",
+    "inAiChat": "已在对话",
+    "addedToAiChat": "已加入对话",
+    "file": {
+      "deleteTitle": "删除文件",
+      "deleteContent": "删除后文件将从项目移除，确定？",
+      "deleted": "文件已删除",
+      "renameTitle": "重命名文件",
+      "namePlaceholder": "文件名",
+      "nameRequired": "请输入文件名",
+      "renamed": "文件已重命名"
+    },
+    "tree": {
+      "emptyFolder": "空文件夹，可将文件或子文件夹拖入此处"
+    },
+    "backup": {
+      "latest": "已备份到云端",
+      "stale": "正在同步到云端"
+    },
+    "empty": {
+      "previewHint": "从左侧选择文件预览",
+      "addTitle": "添加文件到 AI 面板文件列表的几种方法",
+      "addWhereTree": "左侧目录树",
+      "addWherePanel": "右侧 AI 面板",
+      "addChat": "加入对话",
+      "addChatDesc": "行尾 ⋯ 菜单，或勾选文件后的批量栏",
+      "addDrag": "拖过去",
+      "addDragDesc": "拖到文件列表上，文件夹连子级一起加",
+      "addPick": "添加文件",
+      "addPickDesc": "从项目里挑文件加进来",
+      "addPaste": "粘贴数据",
+      "addPasteDesc": "表格数据直接贴进去",
+      "addProjTitle": "电脑里的文件拖拽加入左侧目录树",
+      "addProjName": "拖到目录树上",
+      "addProjDesc": "从资源管理器拖过来；落在某个文件夹上就进那个文件夹",
+      "hiddenPanels": "已隐藏预览区与 AI 面板"
+    },
+    "toggle": {
+      "tree": "目录树",
+      "preview": "预览区",
+      "expand": "展开",
+      "collapse": "折叠",
+      "expandAllTitle": "展开全部分组",
+      "collapseAllTitle": "折叠全部分组"
+    },
+    "convertToXlsm": "转为 xlsm",
+    "convertToDocx": "转为 docx",
+    "convertToPptx": "转为 pptx",
+    "convertOk": "已转为 {name}，可在预览中打开",
+    "convertFailed": "转换 {name} 失败：{msg}",
+    "convertToCsv": "转为 csv",
+    "convertToTsv": "转为 tsv",
+    "convertToDoc": "转为 doc",
+    "convertToXls": "转为 xls",
+    "convertToPpt": "转为 ppt",
+    "convertToXlsx": "转为 xlsx",
+    "convertNeedsOffice": "处理需本机装 Word/WPS"
+  },
+  "features": {
+    "agent": "智能处理",
+    "vision": "视觉识别",
+    "media.convert": "视觉识别",
+    "image": "图片生成"
+  },
+  "ui": {
+    "tableEmpty": "暂无数据",
+    "pageSize": "条/页",
+    "pageSizeLabel": "页码",
+    "jumpTo": "跳至",
+    "jumpConfirm": "确定",
+    "page": "页",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "prev3": "向前 3 页",
+    "next3": "向后 3 页",
+    "prev5": "向前 5 页",
+    "next5": "向后 5 页",
+    "modalOk": "确定",
+    "modalCancel": "取消",
+    "unlimited": "不限",
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "还原",
+    "close": "关闭",
+    "quitTitle": "退出 工位搭子",
+    "quitContent": "确定要关闭吗？",
+    "quit": "退出",
+    "closeAnnouncement": "关闭公告",
+    "saveFile": "保存文件",
+    "saveArchive": "保存压缩包",
+    "archiveName": "打包下载",
+    "loading": "加载中"
+  },
+  "update": {
+    "checkUpdate": "检查更新",
+    "latest": "已是最新版本",
+    "available": "发现新版本 v{{version}}",
+    "title": "发现新版本",
+    "releaseNotes": "更新日志",
+    "download": "下载并安装",
+    "downloading": "正在下载 {{percent}}%",
+    "verifying": "正在校验安装包…",
+    "installing": "正在安装，应用即将重启…",
+    "failed": "更新失败: {{error}}",
+    "skip": "跳过此版本",
+    "cancel": "稍后再说"
+  },
+  "companion": {
+    "button": "AI",
+    "openFirst": "请先用 Excel/WPS 打开文件",
+    "openFailed": "打开 AI 助手失败",
+    "openTitle": "AI 助手",
+    "placeholder": "描述要做的修改",
+    "send": "发送",
+    "loginFirst": "请先在主窗口登录",
+    "noContext": "请先在预览页用 Excel/WPS 打开文件",
+    "genFailed": "AI 生成失败，请检查登录/积分",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "close": "关闭",
+    "thinking": "智能处理中…",
+    "newSession": "新建会话",
+    "planFailed": "规划生成失败，可直接执行",
+    "fileGone": "文件已被移动或删除，请回到预览页重新打开",
+    "execOk": "已在当前工作簿执行完成",
+    "execInterrupted": "上次执行已中断，请重新发送",
+    "vbaInjected": "已写入 VBA 模块 `{{module}}`（就地生效）",
+    "convertFirst": "当前文件不是 .xlsm，请先对文件执行「转为 xlsm」，再用 AI 写宏",
+    "noChange": "\n\n⚠️ 执行完成但文件内容未变化——请让 AI 检查脚本是否真的做了修改",
+    "execFailed": "执行失败，请重试",
+    "vbaInjectFailed": "VBA 注入失败",
+    "donePrefix": "已完成",
+    "quotaFull": "本地存储配额已满，本次处理未开始。请清理本地项目文件或提升配额后再发送需求。",
+    "quotaExecHint": "（脚本已保留）本次未执行。请清理本地项目文件或提升配额后重试——重试不会消耗积分。",
+    "quotaRegHitHint": "已生成文件因本地配额满未全部计入（超限文件已删除）。请清理本地项目文件或提升配额后，让 AI 重新处理。",
+    "dangerLoop": "⚠️ 检测到脚本可能无限循环",
+    "execSyntaxError": "⚠️ AI 生成的代码不完整（语法错误，可能被截断）。请重新生成，或修改需求描述让 AI 简化处理。",
+    "dangerRowsCount": "循环上界用了 ws.Rows.Count（会循环到工作表最底行，约 104 万次）。请让 AI 用真实数据行数（ws.UsedRange）重写。",
+    "dangerColumnsCount": "循环上界用了 ws.Columns.Count（会循环到工作表最右列，约 1.6 万列）。请让 AI 用真实数据列数重写。",
+    "dangerBigNumber": "循环上界是硬编码的大数字 {{n}}，多半不是真实数据量。表里确有这么多行就用实际行数（ur = ws.UsedRange; last = ur.Row + ur.Rows.Count - 1）；若是凭空凑的数，改成用户要求的数量。"
+  },
+  "shares": {
+    "title": "我的分享",
+    "hint": "我分享的文件，打开链接的人无需登录即可下载；链接即钥匙，请勿外传",
+    "file": "文件名",
+    "size": "大小",
+    "time": "分享时间",
+    "link": "分享链接",
+    "copyLink": "复制链接",
+    "copied": "链接已复制",
+    "copyFailed": "复制失败",
+    "action": "操作",
+    "delete": "取消分享",
+    "deleteConfirm": "取消该分享？链接将立即失效",
+    "deleteSelected": "取消选中的分享（{{count}}）",
+    "deleted": "已取消分享",
+    "deletedCount": "已取消 {{count}} 个分享",
+    "loadFailed": "加载分享列表失败",
+    "empty": "还没有分享的文件，可在文件预览时点「分享」生成链接",
+    "cancel": "取消",
+    "expiry": "有效期",
+    "permanent": "永久",
+    "validDays": "{{days}} 天内有效",
+    "download": "下载权限",
+    "downloadAllowed": "允许下载",
+    "viewOnly": "仅预览",
+    "openProject": "打开项目",
+    "noProject": "这个分享没记下项目位置（旧分享，或项目已改名）"
+  },
+  "sync": {
+    "tab": "云端备份",
+    "hint": "云端备份：把项目文件安全备份到云端，换电脑或重装后可以从云端恢复。",
+    "now": "上传到云端",
+    "restore": "从云端恢复",
+    "usageLabel": "已用空间",
+    "unlimited": "不限",
+    "files": "个文件",
+    "done": "同步完成，上传 {{uploaded}} 个文件",
+    "doneStructures": "同步完成：{{structures}} 个项目排序/分组已同步",
+    "doneIdle": "同步完成（无变更）",
+    "restored": "已从云端恢复 {{projects}} 个项目、{{files}} 个文件",
+    "restoreConfirmTitle": "从云端恢复",
+    "restoreConfirmDetail": "将用云端备份恢复本机项目，已有的文件会保留。确定恢复？",
+    "restoreProjectConfirmDetail": "将从云端备份恢复此项目，本地已有的文件会保留。确定恢复？",
+    "clearCloud": "清空云端数据",
+    "cloudClearConfirmTitle": "清空云端数据",
+    "cloudClearConfirmDetail": "将删除你在云端保存的所有文件和记录，此操作不可恢复。确定清空？",
+    "cloudCleared": "已清空云端数据（{{files}} 个文件）",
+    "backupProject": "上传到云端",
+    "restoreProject": "从云端恢复",
+    "deleteProjectCloud": "删除云端",
+    "deleteProjectCloudConfirm": "将删除「{{name}}」的云端备份（{{files}} 个文件），此操作不可恢复。确定删除？",
+    "projectCloudDeleted": "已删除「{{name}}」的云端备份",
+    "deleteLocal": "删除本地",
+    "cloudLabel": "云端",
+    "backedUp": "已备份",
+    "unbacked": "未备份",
+    "backedUpAt": "已备份到云端 · {{time}}",
+    "cloudUpload": "上传到云端",
+    "cloudDownload": "从云端下载",
+    "cloudDelete": "删除云端副本",
+    "cloudDeleteConfirm": "将删除「{{name}}」的云端副本，本地文件不受影响。确定删除？",
+    "cloudFileDeleted": "已删除「{{name}}」的云端副本",
+    "fileUploaded": "「{{name}}」已上传到云端",
+    "cloudDownloadDone": "已从云端下载「{{name}}」",
+    "cloudBackupTitle": "云端备份",
+    "cloudBackupTooltip": "云端备份",
+    "cloudBackupOrphans": "云端备份（{{count}} 个本地已删）",
+    "deleteCloudSel": "删除云端备份",
+    "deleteSelectedCloudConfirm": "将删除所选 {{count}} 个云端备份，此操作不可恢复。确定删除？",
+    "noCloudBackupFiles": "本项目还没有云端备份。",
+    "selectedCloudCount": "已选 {{count}} 项",
+    "file": "文件名",
+    "fileStatus": "状态",
+    "fileTime": "更新时间",
+    "size": "大小",
+    "actions": "操作",
+    "projectName": "项目",
+    "fileCount": "文件数",
+    "lastSync": "最近同步",
+    "cloudProjectsDeleted": "已删除 {{count}} 个项目的云端备份",
+    "cloudBackups": "云端备份",
+    "noCloudProjects": "还没有云端备份。可在项目 ⋮ 菜单里「备份到云端」。",
+    "localPresent": "在本机",
+    "localDeleted": "本机已删",
+    "restoreFile": "恢复此文件",
+    "uploadSelected": "上传云端",
+    "uploadSelectedHint": "上传所选文件到云端",
+    "uploadedCount": "已上传 {{count}} 个文件到云端",
+    "restoredFiles": "已从云端恢复 {{count}} 个文件",
+    "deleteGroupCloudConfirm": "将删除「{{name}}」下 {{count}} 个文件的云端备份，此操作不可恢复。确定删除？",
+    "cloudFilesDeleted": "已删除 {{count}} 个云端文件",
+    "progress": {
+      "uploaded": "已上传 {{name}}",
+      "rebuilt": "已重建项目 {{name}}",
+      "downloaded": "已下载 {{name}}"
+    }
+  },
+  "share": {
+    "linkExpired": "分享链接已过期",
+    "linkNotFound": "分享链接不存在",
+    "loadFailed": "加载失败",
+    "fileLoadFailed": "文件加载失败",
+    "downloadOriginal": "下载原始文件",
+    "loading": "加载中…"
+  },
+  "sharePreview": {
+    "sharedAt": "分享于"
+  },
+  "landing": {
+    "slogan": "桌面端智能表格与文档工作台",
+    "desc": "AI 表格处理 · 文档批量生成 · 图片表格识别 · 格式转换 · 云备份分享",
+    "login": "立即登录",
+    "register": "免费注册",
+    "webMore": "前往官网了解更多"
+  },
+  "overview": {
+    "title": "我的积分",
+    "loading": "加载中…",
+    "refresh": "刷新",
+    "seeAll": "查看全部",
+    "goRecharge": "套餐",
+    "goRenew": "续费",
+    "goProjects": "我的项目",
+    "keyNoticeTitle": "这项 AI 功能要用你自己的 API Key",
+    "keyNoticeDesc": "时长套餐只买「能用多久」，模型调用走你自己在模型平台申请的 Key，不吃平台积分。去「模型」填好即可开始使用。",
+    "kpi": {
+      "balance": "积分余额",
+      "licenseExpires": "授权到期日",
+      "consume30": "近30天消耗",
+      "inflow30": "近30天入账",
+      "cloud": "云端备份",
+      "local": "本地占用",
+      "projects": "我的项目",
+      "fileCount": "{{count}} 个文件"
+    },
+    "chart": {
+      "trend": "近30天积分变动",
+      "dist": "近30天消耗去向"
+    },
+    "series": {
+      "inflow": "购买激活",
+      "consume": "消耗"
+    },
+    "empty": {
+      "noConsume": "近30天暂无消耗"
+    },
+    "orders": {
+      "title": "最近支付",
+      "empty": "暂无支付记录",
+      "hint": "近30天 {{paid30}} 笔 · 累计 {{paidTotal}} 笔 · 退款 {{refundTotal}} 笔",
+      "col": {
+        "time": "时间",
+        "pkg": "套餐",
+        "money": "金额",
+        "status": "状态"
+      }
+    },
+    "tx": {
+      "title": "积分动态",
+      "empty": "暂无积分流水"
+    },
+    "storage": {
+      "title": "存储与备份",
+      "cloud": "云端备份",
+      "local": "本地存储"
+    },
+    "recentProjects": {
+      "title": "最近项目",
+      "empty": "还没有项目"
+    },
+    "license": {
+      "period": "共 {{total}} 天 · 已用 {{used}} 天"
+    }
+  },
+  "err": {
+    "QUOTA": {
+      "SINGLE_FILE_TOO_LARGE": "单个文件过大，无法上传",
+      "TOO_MANY_FILES": "文件数量超出限制",
+      "STORAGE_FULL": "存储空间已满",
+      "CHECK_UNAVAILABLE": "无法联网核对存储配额，已暂停写入以保护数据。请联网后重试（联网登录一次即可缓存配额，之后可离线继续）",
+      "RUN_STORAGE_FULL": "本次处理产生的文件超出存储配额",
+      "RUN_ABORTED": "存储空间已满：本次运行已达存储上限已停止，已产出文件保留，可清理后重跑"
+    },
+    "RUN": {
+      "TOO_MANY_CONCURRENT": "同时进行的任务过多，请稍后再试",
+      "NOT_FOUND": "任务不存在",
+      "MIXED_FILES": "处理文件不能同时包含普通文件和图片/PDF（模板除外）。可先将图片/PDF 转换为 Excel 文件，再进行二次处理。",
+      "NO_INSTRUCTIONS": "请输入处理需求",
+      "ONE_TEMPLATE_MAX": "模板文件最多选择一个",
+      "TEMPLATE_NO_MEDIA": "图片/PDF 不支持设为模板（模板须为普通格式文件，如 Excel/Word）",
+      "PDF_NO_PAGES": "PDF 无内容页",
+      "VISION_FAILED": "视觉识别失败: {{error}}",
+      "INPUT_FILE_MISSING": "部分输入文件已不存在，无法继续处理，请重新执行",
+      "NO_PENDING_CONFIRM": "该任务没有待确认的节点或已处理",
+      "SCRIPT_BLOCKED": "脚本包含文件删除操作，已禁止执行（{{operation}}）",
+      "AGENT_MAX_ITERATIONS": "处理步骤过多已自动停止，请精简需求后重试",
+      "AGENT_TIMEOUT": "处理超时已自动停止，请精简需求后重试"
+    },
+    "PROJECT": {
+      "DUP_FILE": "该位置已存在同名文件",
+      "DUP_NAME": "已存在同名项目",
+      "NOT_FOUND": "项目不存在"
+    },
+    "FILE": {
+      "NOT_FOUND": "文件不存在"
+    },
+    "UPLOAD": {
+      "LEGACY_FORMAT": "暂不支持旧版二进制格式（.xls/.doc/.ppt），请转换为新格式后上传",
+      "TYPE_NOT_ALLOWED": "不支持的文件类型"
+    },
+    "SESSION": {
+      "NAME_REQUIRED": "会话名称不能为空",
+      "NOT_FOUND": "会话不存在"
+    },
+    "BYOK": {
+      "NO_KEY": "还没配置 API Key，请先到「模型」里配置后才能调用 AI 功能",
+      "KEY_INVALID": "API Key 无效或已失效，请更新后重试",
+      "QUOTA_EXHAUSTED": "你的 API Key 额度已用完，请补充额度或更换 Key",
+      "UNREACHABLE": "连接不上你配置的接口地址，请检查网络与地址",
+      "NO_VISION_MODEL": "你的 Key 还没配「视觉识别模型」，请到「模型」页里补上",
+      "MODEL_MISSING": "模型不存在或名称有误，请检查模型名",
+      "CONFIG_INVALID": "自带 Key 配置不完整或供应商不受支持，请检查接口地址后重试"
+    },
+    "LICENSE": {
+      "EXPIRED": "授权已到期，请续费后继续使用 AI 与云端功能",
+      "REQUIRED": "该功能需要有效的授权",
+      "NOT_FOUND": "未找到授权记录，请联系客服",
+      "DAYS_INVALID": "授权天数必须为非零整数（正数延长、负数扣减）",
+      "REFRESH_PENDING": "授权状态刷新中，请稍后重试"
+    },
+    "tool": {
+      "FAILED": "处理失败",
+      "CANCELLED": "已取消",
+      "UNAVAILABLE": "处理没能开始，重开一下客户端再试"
+    }
+  },
+  "dodo": {
+    "initFailed": "Dodo 收银台初始化失败，请重试",
+    "scriptFailed": "Dodo 收银台脚本加载失败，请检查网络后重试",
+    "notReady": "Dodo 收银台未就绪，请重试"
+  },
+  "models": {
+    "title": "模型",
+    "subtitle": "AI 任务走你自己在模型平台申请的 API Key。智能处理、视觉识别、图片生成三档可以分别配置——比如对话用便宜的文本模型、看图用能看图的视觉模型；也可以三档都填同一个模型。",
+    "agentTitle": "智能处理模型",
+    "agentDesc": "AI 助手、表格问答、内容生成都走这一档；授权模式下它是主路径。",
+    "agentHint": "填模型平台文档里的模型 ID（如 deepseek-chat、gpt-4o）；填错会在跑 AI 任务时报错，回来改这里即可。",
+    "visionTitle": "视觉识别模型",
+    "visionDesc": "读图、看图填表等视觉任务走这一档。可以选一个与智能处理档完全不同的平台。",
+    "visionHint": "留空不影响对话；但授权模式下遇到图片/PDF 会提示缺少视觉识别档，需要先在这里配好。要删掉视觉识别档，把地址、Key、模型名都清空再保存即可。",
+    "modelLabel": "模型名",
+    "pointsTitle": "当前是积分模式",
+    "pointsDesc": "积分模式下 AI 由平台代付并按积分计费，不需要填写自己的 API Key。切换到授权模式后即可配置。",
+    "pointsSwitch": "切换到授权模式",
+    "guideTitle": "如何注册并获取 API Key",
+    "guideDesc": "先在上面的下拉里选好平台，点同名平台的「接入方法」看申请步骤；Key 拿到后填进上面的输入框即可。",
+    "imageTitle": "图片生成模型",
+    "imageDesc": "让模型生成或修改图片（出图、改图、抠图）时走这一档。多数对话模型不会画图——不需要就留空，或与视觉识别档填同一个。",
+    "imageHint": "留空不影响其他功能；有需要时会提示缺少这一档。要删掉这一档，把地址、Key、模型名都清空再保存即可。",
+    "copyAgentTier": "照抄智能处理档",
+    "eg": {
+      "agent": "例如 deepseek-chat / gpt-4o",
+      "vision": "例如 doubao-vision / qwen-vl-max",
+      "image": "例如 doubao-seedream / gpt-image-1"
+    }
+  },
+  "dsh": {
+    "approval": {
+      "allow": "允许",
+      "allowNote": "本次任务内有效",
+      "cancel": "先不做",
+      "confirm": "确认",
+      "noReason": "助手申请执行一个需要你授权的动作。",
+      "reject": "不允许",
+      "rejectNote": "这一步不做",
+      "scope": "授权的范围：有效到本次任务结束——你重新发提示词、任务结束或取消时自动失效，关闭应用也不留。",
+      "title": "需要你的授权"
+    },
+    "confirm": {
+      "addBtn": "加一项",
+      "addPlaceholder": "还想要别的？在这里加一项",
+      "addedTag": "我加的",
+      "aiDecides": "交给 AI 自主决策",
+      "cancel": "取消",
+      "choiceBlockTitle": "你的选择",
+      "echoCancelled": "（取消，没有确认）",
+      "echoConfirmed": "（已确认，开始执行）",
+      "echoNote": "补充：{{text}}",
+      "echoPickOne": "· {{item}}",
+      "hintMulti": "可多选（不够就自己加一项）",
+      "hintSingle": "选一个",
+      "notePlaceholder": "也可以直接说要求（可留空）",
+      "removeAdded": "删掉",
+      "submitPick": "按选择继续",
+      "title": "需要你确认"
+    },
+    "interrupted": {
+      "body": "服务中途出了点问题，这一轮就停在这里了。已经做好的部分都还在，可以再来一次。",
+      "retry": "再来一次",
+      "title": "这次没跑完"
+    },
+    "status": {
+      "idle": "空闲",
+      "running": "运行中"
+    },
+    "step": "第 {{n}} 步",
+    "truncated": {
+      "body": "助手的回答写得过长，到了上限就被截断了，所以停在这里。已经做好的部分都还在，让它接着做就行。",
+      "continue": "接着做",
+      "title": "这次没做完",
+      "prompt": "接着做（上次的回答好像写到一半就被截断了，从断掉的地方继续，已经做好的别重做）"
+    }
+  },
+  "tools": {
+    "title": "工具箱",
+    "subtitle": "纯本地处理，文件不上传、不消耗积分。",
+    "run": "开始",
+    "running": "处理中…",
+    "output": "产出（%d 项）",
+    "copy": "复制路径",
+    "copied": "已复制",
+    "copyFailed": "复制失败，请手动选中",
+    "tool": {
+      "pdf-info": {
+        "name": "PDF 概况",
+        "desc": "页数、尺寸、有没有文本层（没有文本层多半是扫描件）"
+      },
+      "pdf-merge": {
+        "name": "合并 PDF",
+        "desc": "多份合成一份，顺序按你选的顺序"
+      },
+      "pdf-split": {
+        "name": "拆分 PDF",
+        "desc": "按页数、份数、页范围或体积拆"
+      },
+      "pdf-to-images": {
+        "name": "PDF 转图片",
+        "desc": "每页一张图，可调格式与清晰度"
+      },
+      "pdf-to-pptx": {
+        "name": "PDF 转 PPT",
+        "desc": "一页一张幻灯片、**版式原样**（幻灯片尺寸跟着页面走）；⚠️ 内容是**图**、字不能改"
+      },
+      "url-to-pdf": {
+        "name": "网页转 PDF",
+        "desc": "⚠️ **要联网**：拿系统自带的 Edge 无头打印。纸面用浏览器默认（A4 竖）"
+      },
+      "pdf-compress": {
+        "name": "压缩 PDF",
+        "desc": "去掉冗余、压缩未压缩的流（不动图片）"
+      },
+      "pdf-encrypt": {
+        "name": "加密 PDF",
+        "desc": "AES-256；可只给打开口令，或连权限位一起定"
+      },
+      "pdf-decrypt": {
+        "name": "解密 PDF",
+        "desc": "输对打开口令后另存一份不带加密的"
+      },
+      "image-convert": {
+        "name": "格式互转",
+        "desc": "png / jpg / webp / bmp / tiff 互转；带透明的转 jpg 自动垫白"
+      },
+      "image-resize": {
+        "name": "改尺寸",
+        "desc": "按宽度、高度或百分比改"
+      },
+      "image-compress": {
+        "name": "压缩图片",
+        "desc": "JPEG 降质量、PNG 走优化，可顺带限长边"
+      },
+      "image-grayscale": {
+        "name": "转黑白",
+        "desc": "去色变灰度"
+      },
+      "image-concat": {
+        "name": "拼长图",
+        "desc": "多张纵向或横向拼成一张"
+      },
+      "image-grid": {
+        "name": "拼图 / 九宫格",
+        "desc": "多张摆成网格；列数不给就自动"
+      },
+      "image-slice": {
+        "name": "长图切片",
+        "desc": "按每片像素或切几片切开"
+      },
+      "image-grid-split": {
+        "name": "九宫格切分",
+        "desc": "按 行 × 列 均分切开"
+      },
+      "image-crop": {
+        "name": "裁切",
+        "desc": "按比例或指定尺寸裁，可选锚点"
+      },
+      "image-trim": {
+        "name": "去纯色边",
+        "desc": "裁掉四周与角落同色的那圈"
+      },
+      "merge-workbook": {
+        "name": "多工作簿合并",
+        "desc": "多份合成一份；列可并集或只留共有的"
+      },
+      "split-sheet": {
+        "name": "按列 / 按行拆",
+        "desc": "按某列的每个值各出一份，或每 N 行一份"
+      },
+      "merge-lookup": {
+        "name": "按关键列匹配",
+        "desc": "两表按关键列匹配合并（VLOOKUP 那一类）"
+      },
+      "docx-merge": {
+        "name": "合并 Word",
+        "desc": "多份顺着往下拼成一份"
+      },
+      "docx-split-by-page": {
+        "name": "按纸拆分",
+        "desc": "每页一份；分页按 LibreOffice，与 Word 偶尔差一页"
+      },
+      "pptx-merge": {
+        "name": "合并 PPT",
+        "desc": "多份合成一份，页序按文件顺序"
+      },
+      "pptx-split": {
+        "name": "拆分 PPT",
+        "desc": "每 N 页 / 各份页数 / 抽指定页，三种选一种"
+      },
+      "images-to-pdf": {
+        "name": "图片转 PDF",
+        "desc": "多张图片合成一份 PDF，顺序按你选的顺序"
+      },
+      "word-to-pdf": {
+        "name": "Word 转 PDF",
+        "desc": "把 .docx / .doc 导出成 PDF"
+      },
+      "word-to-images": {
+        "name": "Word 转图片",
+        "desc": "每页一张图，可调格式与清晰度"
+      },
+      "excel-to-pdf": {
+        "name": "Excel 转 PDF",
+        "desc": "把 .xlsx / .xls 导出成 PDF，一张工作表一页"
+      },
+      "excel-to-images": {
+        "name": "Excel 转图片",
+        "desc": "每张工作表一页，可调格式与清晰度"
+      },
+      "ppt-to-pdf": {
+        "name": "PPT 转 PDF",
+        "desc": "把 .pptx / .ppt 导出成 PDF，一页幻灯片一页"
+      },
+      "ppt-to-images": {
+        "name": "PPT 转图片",
+        "desc": "每页幻灯片一张图，可调格式与清晰度"
+      },
+      "pdf-transform": {
+        "name": "页面整理",
+        "desc": "删页、重排、旋转一次做完"
+      },
+      "pdf-pages-per-sheet": {
+        "name": "N 页合一张",
+        "desc": "省纸打印：2/4/6/9/16 页拼到一张纸上"
+      },
+      "pdf-halve-pages": {
+        "name": "对半裁纸",
+        "desc": "每页切成两张（左右或上下）"
+      },
+      "pdf-assemble": {
+        "name": "装订拼页",
+        "desc": "多份交错、倒序或按书册序重排成一份"
+      },
+      "pdf-crop": {
+        "name": "裁剪页面",
+        "desc": "裁掉四周；改的是显示区域，内容不删"
+      },
+      "pdf-resize-page": {
+        "name": "改纸面尺寸",
+        "desc": "内容等比缩放着放进 A4 / A3 / A5…"
+      },
+      "pdf-bookmark": {
+        "name": "写书签",
+        "desc": "一行一条「标题:页码」"
+      },
+      "pdf-watermark": {
+        "name": "加水印",
+        "desc": "中文文字或图片水印，可调透明度与角度"
+      },
+      "pdf-page-numbers": {
+        "name": "加页码",
+        "desc": "位置、格式（1 / 1/N / - 1 -）与起始页都能定"
+      },
+      "pdf-overlay": {
+        "name": "盖章叠印",
+        "desc": "用另一份 PDF 盖在每页上：信纸、印章"
+      },
+      "pdf-set-info": {
+        "name": "改文档信息",
+        "desc": "标题、作者、主题、关键词"
+      },
+      "pdf-flatten": {
+        "name": "扁平化",
+        "desc": "把表单与批注画进页面，之后谁也改不了"
+      },
+      "pdf-to-txt": {
+        "name": "PDF 转文本",
+        "desc": "抽文本层落成 .txt；扫描件抽不出会明说"
+      },
+      "pdf-rasterize": {
+        "name": "栅格化",
+        "desc": "每页变图片再装回 PDF，去矢量与字体依赖"
+      },
+      "pdf-web-optimize": {
+        "name": "网页优化",
+        "desc": "线性化 + 压缩，浏览器里翻页更快"
+      },
+      "pdf-repair": {
+        "name": "修复 PDF",
+        "desc": "按容错模式重读再另存，坏得不重的能救回来"
+      },
+      "pdf-remove-metadata": {
+        "name": "抹掉文档信息",
+        "desc": "作者、软件名、XMP 一起清掉"
+      },
+      "pdf-extract-images": {
+        "name": "抽内嵌图片",
+        "desc": "把 PDF 里的图片按原格式抠出来"
+      },
+      "pdf-search": {
+        "name": "搜文本",
+        "desc": "逐页找，给出命中次数与上下文"
+      },
+      "pdf-compare": {
+        "name": "两份 PDF 对比",
+        "desc": "逐页比文本层，产出差异表"
+      },
+      "pdf-set-viewer-prefs": {
+        "name": "阅读器偏好",
+        "desc": "打开时的排版方式与显示面板"
+      },
+      "xlsx-to-csv": {
+        "name": "Excel 转 CSV",
+        "desc": "逐行写出；带 BOM，Excel 打开不乱码"
+      },
+      "xlsx-to-tsv": {
+        "name": "Excel 转 TSV",
+        "desc": "制表符分隔，粘进别的表里更稳"
+      },
+      "xlsx-to-json": {
+        "name": "Excel 转 JSON",
+        "desc": "两种写法：对象数组，或「首列为键」的对象"
+      },
+      "xlsx-to-jsonl": {
+        "name": "Excel 转 JSONL",
+        "desc": "一行一条 JSON，喂给程序最省事"
+      },
+      "xlsx-to-html": {
+        "name": "Excel 转 HTML",
+        "desc": "生成一个能直接打开看的表格网页"
+      },
+      "xlsx-to-text": {
+        "name": "Excel 转文本",
+        "desc": "制表符分隔的纯文本"
+      },
+      "xlsx-to-markdown": {
+        "name": "Excel 转 Markdown",
+        "desc": "管道表格，直接贴进文档或博客"
+      },
+      "xlsx-column-to-text": {
+        "name": "列导出文本",
+        "desc": "把某一列导成一行一条的清单"
+      },
+      "csv-to-xlsx": {
+        "name": "CSV 转 Excel",
+        "desc": "文本读成表，首行当表头"
+      },
+      "tsv-to-xlsx": {
+        "name": "TSV 转 Excel",
+        "desc": "制表符分隔的文本读成表"
+      },
+      "json-to-xlsx": {
+        "name": "JSON 转 Excel",
+        "desc": "数组或对象都能解成表"
+      },
+      "text-to-xlsx": {
+        "name": "文本转 Excel",
+        "desc": "按分隔符切列（默认制表符）"
+      },
+      "textlist-to-xlsx": {
+        "name": "文本行转 Excel",
+        "desc": "一行一条，整成单列表"
+      },
+      "xlsx-to-sql": {
+        "name": "Excel 转 SQL",
+        "desc": "建表语句 + 逐行 INSERT，类型按列推"
+      },
+      "xlsx-to-sql-adv": {
+        "name": "Excel 转 SQL（高级）",
+        "desc": "自定表名、字段类型与每条 INSERT 的行数"
+      },
+      "xlsx-to-xml": {
+        "name": "Excel 转 XML",
+        "desc": "根节点与行节点名都能改"
+      },
+      "xlsx-to-yaml": {
+        "name": "Excel 转 YAML",
+        "desc": "给配置文件用的列表格式"
+      },
+      "xlsx-to-php": {
+        "name": "Excel 转 PHP 数组",
+        "desc": "直接 `return [...]`，可 include"
+      },
+      "xlsx-to-js": {
+        "name": "Excel 转 JavaScript",
+        "desc": "一个 `const rows = [...]`"
+      },
+      "xlsx-to-python": {
+        "name": "Excel 转 Python",
+        "desc": "Python 字面量列表，直接导进代码"
+      },
+      "xlsx-to-vcf": {
+        "name": "Excel 转 VCF 通讯录",
+        "desc": "表头写「姓名/电话/邮箱」即可导入手机"
+      },
+      "xlsx-to-ics": {
+        "name": "Excel 转 ICS 日历",
+        "desc": "表头写「标题/开始/结束」即可导入日历"
+      },
+      "xlsx-to-geojson": {
+        "name": "Excel 转 GeoJSON",
+        "desc": "表头写「经度/纬度」即成一堆点"
+      },
+      "xlsx-info": {
+        "name": "工作簿概况",
+        "desc": "表名、行列数、公式与图片数量（不产文件）"
+      },
+      "xlsx-sheet-names": {
+        "name": "读工作表名",
+        "desc": "一行一个写进文本"
+      },
+      "xlsx-extract-sheet": {
+        "name": "抽取工作表",
+        "desc": "把指定的一张表单独存成一份工作簿"
+      },
+      "xlsx-add-sheets": {
+        "name": "批量加工作表",
+        "desc": "按名字加，或按数量加「表1…表N」"
+      },
+      "xlsx-manage-sheets": {
+        "name": "工作表管理",
+        "desc": "清空表、删除、改名、重排"
+      },
+      "xlsx-extract-images": {
+        "name": "抽工作表图片",
+        "desc": "把工作簿里嵌的图片抠出来"
+      },
+      "xlsx-formula-to-value": {
+        "name": "公式转值",
+        "desc": "用上次保存时缓存的值替换公式；我们不算公式"
+      },
+      "xlsx-extract-phones": {
+        "name": "提取手机号",
+        "desc": "整表扫一遍，一行一条，可去重"
+      },
+      "xlsx-extract-emails": {
+        "name": "提取邮箱",
+        "desc": "整表扫一遍，一行一条，可去重"
+      },
+      "xlsx-extract-idcards": {
+        "name": "提取身份证号",
+        "desc": "按 18 位规则认，一行一条"
+      },
+      "xlsx-extract-urls": {
+        "name": "提取链接",
+        "desc": "把单元格文本里的网址捞出来"
+      },
+      "xlsx-extract-ipv4": {
+        "name": "提取 IP 地址",
+        "desc": "整表扫一遍，一行一条"
+      },
+      "xlsx-extract-hyperlinks": {
+        "name": "提取超链接",
+        "desc": "读单元格超链接（不是文本里的网址）"
+      },
+      "xlsx-filter-rows": {
+        "name": "条件筛选",
+        "desc": "包含 / 等于 / 大于 / 正则 / 非空"
+      },
+      "xlsx-type-convert": {
+        "name": "数值文本互转",
+        "desc": "保住前导零，别变成科学计数法"
+      },
+      "xlsx-drop-empty": {
+        "name": "删空行空列",
+        "desc": "整行（列）都空才算"
+      },
+      "xlsx-dedupe": {
+        "name": "去重",
+        "desc": "整行去重，或按指定几列判重"
+      },
+      "xlsx-blank-duplicate-cells": {
+        "name": "重复值只留首次",
+        "desc": "指定列里重复的格子清空，行不动"
+      },
+      "xlsx-sort-column": {
+        "name": "按列排序",
+        "desc": "数值按数值排，空值沉底"
+      },
+      "xlsx-mask": {
+        "name": "敏感信息脱敏",
+        "desc": "手机 / 身份证 / 邮箱 / 姓名"
+      },
+      "xlsx-split-column": {
+        "name": "一列拆多列",
+        "desc": "按分隔符拆开"
+      },
+      "xlsx-merge-columns": {
+        "name": "多列合并",
+        "desc": "拼成一列，原列可留可删"
+      },
+      "xlsx-wrap-column": {
+        "name": "一列折多列",
+        "desc": "每 N 个一行折成多列（排名单用）"
+      },
+      "xlsx-transpose": {
+        "name": "行列转置",
+        "desc": "第一行变第一列"
+      },
+      "xlsx-find-replace": {
+        "name": "查找替换",
+        "desc": "可只动某一列，也支持正则"
+      },
+      "xlsx-clean-text": {
+        "name": "文本清洗",
+        "desc": "去首尾空白、去不可见字符、全角转半角"
+      },
+      "xlsx-datetime-to-text": {
+        "name": "日期转文本",
+        "desc": "按格式串写成文本"
+      },
+      "xlsx-reorder-columns": {
+        "name": "调列序",
+        "desc": "按想要的顺序列出列名，没列到的跟在后面"
+      },
+      "xlsx-sum": {
+        "name": "求和",
+        "desc": "表尾追一行合计；认得「1,234.5 元」这种写法"
+      },
+      "xlsx-group-by": {
+        "name": "分组汇总",
+        "desc": "按列分组，求和 / 计数 / 平均 / 最大 / 最小"
+      },
+      "xlsx-describe": {
+        "name": "数据统计",
+        "desc": "每列的非空、唯一值、最小最大平均"
+      },
+      "xlsx-diff": {
+        "name": "两份表对比",
+        "desc": "逐格比，列出差异（可指定关键列对齐）"
+      },
+      "xlsx-multi-dedupe": {
+        "name": "多文件去重",
+        "desc": "只留没重复过的行，或只留重复出现过的"
+      },
+      "xlsx-compare-files": {
+        "name": "多文件列对比",
+        "desc": "一张表列出「列名 × 每份文件有没有」"
+      },
+      "xlsx-sample": {
+        "name": "随机抽样",
+        "desc": "按行数或百分比抽"
+      },
+      "xlsx-shuffle": {
+        "name": "随机排序",
+        "desc": "打乱行序（抽奖、分组前那一步）"
+      },
+      "xlsx-mock-data": {
+        "name": "造测试数据",
+        "desc": "按表头造姓名/手机/邮箱/身份证/日期/城市/公司"
+      },
+      "xlsx-create-files": {
+        "name": "批量创建工作簿",
+        "desc": "按源文件复制 N 份，名字带序号"
+      },
+      "merge-sheets": {
+        "name": "多表合并",
+        "desc": "同一份工作簿里的多张表合成一张，列可并集或只留共有的"
+      },
+      "image-ocr": {
+        "name": "图片识字（OCR）",
+        "desc": "走随包的识别引擎（中英，不依赖系统语言包）；结果落成 .txt"
+      },
+      "pdf-ocr": {
+        "name": "扫描件识字（OCR）",
+        "desc": "逐页识别，页与页分开标；有文本层的 PDF 请用「PDF 转文本」"
+      },
+      "qr-code": {
+        "name": "二维码",
+        "desc": "一段文字或网址变成 PNG，可调纠错级别"
+      },
+      "qr-decode": {
+        "name": "二维码识别",
+        "desc": "图里的二维码 → 文本，一张里多个就一行一个"
+      },
+      "gen-password": {
+        "name": "随机密码",
+        "desc": "一行一条；勾了几类字符就保证每类至少出现一次"
+      },
+      "gen-mock-data": {
+        "name": "造测试数据",
+        "desc": "写列名就生成一份表格：姓名 / 电话 / 邮箱 / 城市 / 金额都认得出来"
+      },
+      "docx-split-by-heading": {
+        "name": "按章节拆分",
+        "desc": "每个「标题 1」（或你指定的级别）起一份新文档"
+      },
+      "docx-mailmerge": {
+        "name": "邮件合并",
+        "desc": "模板里写 {{字段}}，一行数据产出一份文档"
+      },
+      "docx-find-replace": {
+        "name": "查找替换",
+        "desc": "正文与表格一起换；支持正则，格式不丢"
+      },
+      "docx-set-format": {
+        "name": "批量改格式",
+        "desc": "字体 / 字号 / 行距 / 首行缩进 / 对齐，只改你给的那几项"
+      },
+      "docx-fix-punctuation": {
+        "name": "中英标点互换",
+        "desc": "只在中文旁边换；英文句子里的逗号不动"
+      },
+      "docx-clean-text": {
+        "name": "清理正文",
+        "desc": "删空段 / 连续空格合一 / 删软回车"
+      },
+      "docx-strip-hyperlinks": {
+        "name": "去超链接",
+        "desc": "把链接变成普通文字，外发时不留可点外链"
+      },
+      "docx-swap-images": {
+        "name": "批量换图",
+        "desc": "把文档里所有图片换成给定的一张（换 logo）"
+      },
+      "docx-add-image": {
+        "name": "插入图片",
+        "desc": "签名 / 印章 / 二维码，贴文末或文首"
+      },
+      "docx-extract-images": {
+        "name": "提取图片",
+        "desc": "把文档里的图片都抠出来"
+      },
+      "docx-to-text": {
+        "name": "Word 转文本",
+        "desc": "正文 + 表格摊平成纯文本"
+      },
+      "docx-to-markdown": {
+        "name": "Word 转 Markdown",
+        "desc": "标题级别、列表、加粗斜体、表格都带上"
+      },
+      "markdown-to-docx": {
+        "name": "Markdown 转 Word",
+        "desc": "**朴素版**：标题 / 段落 / 列表 / 表格 / 代码块都认，不做复杂嵌套——「转 Markdown」那几支的反向"
+      },
+      "docx-to-html": {
+        "name": "Word 转 HTML",
+        "desc": "一个能直接打开的单文件网页"
+      },
+      "docx-extract-tables": {
+        "name": "提取表格",
+        "desc": "文档里的每张表各占一个工作表"
+      },
+      "docx-info": {
+        "name": "文档概况",
+        "desc": "段落数、字数、表格与图片数量、页面设置"
+      },
+      "docx-page-setup": {
+        "name": "页面设置",
+        "desc": "纸型 / 方向 / 四周页边距"
+      },
+      "docx-header-footer": {
+        "name": "页眉页脚",
+        "desc": "页眉、页脚文字，以及自动页码"
+      },
+      "docx-watermark": {
+        "name": "加水印",
+        "desc": "Word 原生水印（打印与导出 PDF 都带着）"
+      },
+      "docx-set-props": {
+        "name": "改文档属性",
+        "desc": "标题、作者、主题、关键词"
+      },
+      "docx-compare": {
+        "name": "两份 Word 对比",
+        "desc": "逐段比文字，产出差异表"
+      },
+      "pptx-from-outline": {
+        "name": "大纲转 PPT",
+        "desc": "Word / Excel / Markdown 的大纲排成一份 PPT"
+      },
+      "pptx-find-replace": {
+        "name": "批量替换文字",
+        "desc": "形状、表格、备注一起换；改公司名/日期那种活"
+      },
+      "pptx-set-font": {
+        "name": "批量换字体",
+        "desc": "整个演示的正文与表格一次换掉"
+      },
+      "pptx-manage-slides": {
+        "name": "整治幻灯片",
+        "desc": "删备注 / 删隐藏页 / 删指定页"
+      },
+      "pptx-extract-images": {
+        "name": "提取图片",
+        "desc": "把演示里用到的图片都抠出来"
+      },
+      "pptx-to-text": {
+        "name": "PPT 转文本",
+        "desc": "每页一段：标题、正文、备注"
+      },
+      "pptx-to-markdown": {
+        "name": "PPT 转 Markdown",
+        "desc": "一页一个二级标题，正文当要点"
+      },
+      "pptx-extract-notes": {
+        "name": "提取备注",
+        "desc": "把演讲者备注抽成讲稿文本"
+      },
+      "pptx-watermark": {
+        "name": "每页加水印",
+        "desc": "斜 45° 的灰字，盖在正中"
+      },
+      "pptx-page-numbers": {
+        "name": "加页码",
+        "desc": "每页右下角一个页码"
+      },
+      "pptx-resize": {
+        "name": "改页面尺寸",
+        "desc": "16:9 / 4:3 或自定义；所有形状等比跟着缩"
+      },
+      "pptx-compress-images": {
+        "name": "PPT 瘦身",
+        "desc": "把包里的图片重新压一遍——PPT 上百 MB 多半是它"
+      },
+      "pptx-to-longimage": {
+        "name": "PPT 转长图",
+        "desc": "每页渲染成图再纵向拼成一张"
+      },
+      "image-watermark": {
+        "name": "加水印（文字）",
+        "desc": "平铺或单放一处；可调透明度、角度、字号"
+      },
+      "image-watermark-logo": {
+        "name": "加水印（图片）",
+        "desc": "把 logo 贴到图上（先选图，再选 logo）"
+      },
+      "image-rotate": {
+        "name": "旋转 / 翻转",
+        "desc": "任意角度，非 90 倍数会补透明边"
+      },
+      "image-adjust": {
+        "name": "调色",
+        "desc": "亮度 / 对比度 / 饱和度 / 锐化 / 模糊（-100…100）"
+      },
+      "image-frame": {
+        "name": "边框 / 圆角 / 圆形头像",
+        "desc": "加边框、圆角，或直接裁成圆形头像"
+      },
+      "image-number": {
+        "name": "叠编号 / 文件名",
+        "desc": "整理素材用：角上一小行字"
+      },
+      "image-id-photo": {
+        "name": "证件照",
+        "desc": "一寸/二寸等规格 + 换白蓝红底"
+      },
+      "image-compress-to-size": {
+        "name": "压到指定体积",
+        "desc": "报名系统卡 200KB 那种；压不到会明说"
+      },
+      "image-to-ico": {
+        "name": "转 ICO",
+        "desc": "一个文件里塞多个尺寸，做网站图标"
+      },
+      "image-gif": {
+        "name": "GIF 动图",
+        "desc": "合成动图 / 拆成单帧 / 动图瘦身"
+      },
+      "image-encode": {
+        "name": "图片转 base64",
+        "desc": "贴进代码或 HTML；可带 data: 前缀"
+      },
+      "image-decode": {
+        "name": "base64 转图片",
+        "desc": "把那段文本还原成图片文件"
+      },
+      "image-find-duplicates": {
+        "name": "找重复图",
+        "desc": "按画面内容认（改过尺寸/压过也能认出来）"
+      },
+      "image-exif": {
+        "name": "拍摄信息（EXIF）",
+        "desc": "读 / 擦除（发图前该做的一步）/ 改拍摄时间"
+      },
+      "image-mosaic": {
+        "name": "局部打码",
+        "desc": "指定区域马赛克或模糊（是糊掉，不是删掉）"
+      },
+      "image-info": {
+        "name": "图片信息",
+        "desc": "尺寸、格式、色彩模式、DPI、有没有透明"
+      },
+      "pdf-read-bookmarks": {
+        "name": "读书签",
+        "desc": "把大纲拍成一张清单（层级 / 标题 / 页码）"
+      },
+      "pdf-split-by-bookmark": {
+        "name": "按书签拆分",
+        "desc": "第 N 级书签各成一份"
+      },
+      "pdf-drop-blank-pages": {
+        "name": "去空白页",
+        "desc": "既没字也没图的页删掉（扫描件里的空页最常见）"
+      },
+      "pdf-merge-keep-bookmarks": {
+        "name": "合并并保留书签",
+        "desc": "普通合并会丢大纲，这一支给每份建一个顶层书签"
+      },
+      "pdf-mask-area": {
+        "name": "遮盖一块区域",
+        "desc": "打黑条/白条；**是盖住不是删掉**，底下文字还能复制"
+      },
+      "pdf-fill-form": {
+        "name": "填表单",
+        "desc": "一行一条「字段名=值」，把 PDF 表单填好"
+      },
+      "pdf-header-footer": {
+        "name": "加页眉页脚",
+        "desc": "每页顶部/底部一行字（中文可以）"
+      },
+      "pdf-bates": {
+        "name": "贝茨编号",
+        "desc": "每页右下角「前缀+递增号」，卷宗用"
+      },
+      "pdf-annotate": {
+        "name": "加批注",
+        "desc": "在某一页贴一条可展开的便签"
+      },
+      "pdf-extract-tables": {
+        "name": "提取表格",
+        "desc": "每张表一个工作表；没画线的表要版面规整才认得出"
+      },
+      "pdf-extract-attachments": {
+        "name": "提取内嵌附件",
+        "desc": "发票、原始表格常被塞在 PDF 里"
+      },
+      "pdf-extract-links": {
+        "name": "提取超链接",
+        "desc": "每页上的链接导成一张表"
+      },
+      "pdf-deskew": {
+        "name": "去歪斜",
+        "desc": "扫描件歪了？估个角度把**内容**转回来（文字还是文字）"
+      },
+      "pdf-enhance": {
+        "name": "扫描件增强",
+        "desc": "转灰提对比或直接二值化——字更清楚、体积更小"
+      },
+      "pdf-compress-to-size": {
+        "name": "压到指定体积",
+        "desc": "从清晰度和质量往下试，装进目标就收工（会丢文本层）"
+      },
+      "pdf-to-markdown": {
+        "name": "PDF 转 Markdown",
+        "desc": "一页一节，只搬文字内容（版式不还原）"
+      },
+      "pdf-to-docx": {
+        "name": "PDF 转 Word",
+        "desc": "**文本型 PDF** 搬文字层成可编辑 Word（字号照抄）；扫描件请走「扫描件转 Word」"
+      },
+      "xlsx-chart": {
+        "name": "插入图表",
+        "desc": "柱/条/折线/饼/散点/面积，第一行当表头、第一列当分类"
+      },
+      "xlsx-pivot": {
+        "name": "数据透视",
+        "desc": "把明细汇总成一张交叉表（写进新工作表）"
+      },
+      "xlsx-conditional-format": {
+        "name": "条件格式",
+        "desc": "高亮重复值 / 色阶 / 数据条 / 前 10"
+      },
+      "xlsx-layout": {
+        "name": "版式",
+        "desc": "冻结窗格 / 列宽自适应 / 合并单元格"
+      },
+      "xlsx-number-format": {
+        "name": "数字格式",
+        "desc": "百分比 / 货币 / 千分位 / 日期 / 文本（只改显示）"
+      },
+      "xlsx-print-setup": {
+        "name": "打印设置",
+        "desc": "横向 / 缩放到一页宽 / 页边距 / 首行重复"
+      },
+      "xlsx-header-footer": {
+        "name": "页眉页脚",
+        "desc": "Excel 自己的页眉页脚（可用 &P 这类页码代码）"
+      },
+      "xlsx-comments": {
+        "name": "单元格批注",
+        "desc": "读出所有批注，或给某个格子写一条"
+      },
+      "xlsx-add-hyperlinks": {
+        "name": "给一列加链接",
+        "desc": "模板里写 {值}，逐格套上超链接"
+      },
+      "xlsx-insert-image": {
+        "name": "插图片",
+        "desc": "logo / 二维码 / 图章贴进表里（先选表，再选图）"
+      },
+      "xlsx-validation": {
+        "name": "数据验证",
+        "desc": "给一列挂下拉列表，填表时只能从里面挑"
+      },
+      "xlsx-protect": {
+        "name": "工作表保护",
+        "desc": "锁住整张表，可留几个格子给别人填"
+      },
+      "text-encoding": {
+        "name": "文本编码转换",
+        "desc": "GBK ↔ UTF-8 这类；不给源编码就自动猜（国内乱码第一步）"
+      },
+      "xlsx-id-card": {
+        "name": "身份证解析",
+        "desc": "拆出出生日期 / 性别 / 年龄 / 校验位对不对"
+      },
+      "xlsx-check-code": {
+        "name": "校验位核验",
+        "desc": "统一社会信用代码（GB 32100）/ 银行卡（Luhn）"
+      },
+      "xlsx-filter-by-color": {
+        "name": "按底色筛选",
+        "desc": "留下某一列底色是指定颜色的行"
+      },
+      "pack-zip": {
+        "name": "打包成 zip",
+        "desc": "多份文件打成一个压缩包"
+      },
+      "unpack-archive": {
+        "name": "解压压缩包",
+        "desc": "把 **zip / tar / tar.gz** 解到源文件旁边的同名文件夹；带 `..` 的条目会被挡掉（防路径穿越）"
+      },
+      "file-hash": {
+        "name": "算哈希",
+        "desc": "MD5 / SHA1 / SHA256 + 体积，核验文件有没有被改过"
+      },
+      "file-split": {
+        "name": "大文件切分",
+        "desc": "按每份多少 MB 或切成几份（合并用下一支）"
+      },
+      "file-join": {
+        "name": "切片合并",
+        "desc": "把 .part001/.part002… 按序号拼回去"
+      },
+      "text-tools": {
+        "name": "纯文本工具",
+        "desc": "排序 / 去重 / 统计 / 大小写 / 去空行 / 查找替换（编码自动认）"
+      },
+      "file-compare": {
+        "name": "两份文件对比",
+        "desc": "文本按行比、二进制按字节比（先选左，再选右）"
+      },
+      "batch-rename": {
+        "name": "批量重命名",
+        "desc": "加前缀 / 加后缀 / 按序号 / 查找替换（就地改文件名，不动内容）"
+      },
+      "file-metadata": {
+        "name": "文件元数据",
+        "desc": "改文档属性（标题 / 作者 / 公司 / 版权…五十多个字段，按文件类型自动列出）：填哪项改哪项、留空的不动"
+      },
+      "pdf-extract-pages": {
+        "name": "抽取指定页面",
+        "desc": "挑几页抽成一份新 PDF，或抽成图片（页序照你写的顺序）"
+      },
+      "pdf-delete-pages": {
+        "name": "删除指定页面",
+        "desc": "删掉点名的那几页，其余原样留着"
+      },
+      "scan-to-word": {
+        "name": "扫描件转 Word",
+        "desc": "把**扫描件 / 照片**认成字、还原成可编辑的 Word（能改能排版）——只给没有文字层的文件用，文本型 PDF 请走「PDF 转 Word」"
+      },
+      "scan-to-excel": {
+        "name": "扫描件转 Excel",
+        "desc": "把**扫描件 / 照片**里的**表格**认成行列、写成 xlsx（一张表一个工作表）——只吃表格；正文请走「扫描件转 Word」"
+      },
+      "pdf-form-export": {
+        "name": "导出表单数据",
+        "desc": "把这个 PDF 表单的字段与已填的值导成一张表（xlsx）"
+      },
+      "pdf-form-import": {
+        "name": "表单批量填充",
+        "desc": "先选模板 PDF、再选数据表（首行是字段名），一行数据出一份填好的 PDF"
+      },
+      "docx-comments": {
+        "name": "Word 批注",
+        "desc": "列出谁在哪儿批了什么；也能一次清光（正文一个字不动）"
+      },
+      "docx-protect": {
+        "name": "限制编辑",
+        "desc": "设成只读 / 只许批注 / 只许修订（不设口令，防误改用的）"
+      },
+      "docx-unprotect": {
+        "name": "解除保护",
+        "desc": "撤掉 Word 的「限制编辑」与「建议只读」——口令忘了也能撤"
+      },
+      "pptx-comments": {
+        "name": "PPT 批注",
+        "desc": "列出哪一页、谁、批了什么；也能一次清光（幻灯片不动）"
+      },
+      "pptx-protect": {
+        "name": "标记为最终",
+        "desc": "打开时顶一条「标记为最终」、默认不让直接改（点「仍然编辑」仍可改）"
+      },
+      "pptx-unprotect": {
+        "name": "解除标记",
+        "desc": "撤掉「标记为最终」的标记"
+      },
+      "xlsx-unprotect": {
+        "name": "解除工作表保护",
+        "desc": "撤掉工作表保护与工作簿结构保护——口令忘了也能撤"
+      }
+    },
+    "split": {
+      "every": "每 N 页一份",
+      "parts": "按份数",
+      "ranges": "按页范围",
+      "size": "按体积拆小"
+    },
+    "info": {
+      "pages": "页数",
+      "size": "尺寸",
+      "text": "文本",
+      "hasText": "有",
+      "noText": "没有（多半是扫描件）",
+      "encrypted": "加密",
+      "sizes": "页面尺寸",
+      "has_text": "文本层",
+      "paragraphs": "段落数",
+      "tables": "表格数",
+      "chars": "字数",
+      "images": "图片数",
+      "page": "页面",
+      "title": "标题",
+      "author": "作者",
+      "format": "格式",
+      "mode": "色彩模式",
+      "alpha": "透明通道",
+      "dpi": "分辨率",
+      "frames": "帧数",
+      "bytes_kb": "体积（KB）",
+      "count": "条数",
+      "hits": "命中",
+      "query": "关键词",
+      "snippet": "片段",
+      "total": "命中总数",
+      "bookmarks": "书签",
+      "cell": "单元格",
+      "comments": "批注",
+      "items": "项目",
+      "sheet": "工作表",
+      "sheets": "工作表",
+      "sheet_count": "工作表数",
+      "cols": "列数",
+      "rows": "行数",
+      "formulas": "公式数",
+      "merged": "合并单元格",
+      "name": "名称",
+      "target": "目标",
+      "renamed": "已改名",
+      "skipped": "跳过的",
+      "yes": "有",
+      "no": "没有",
+      "unset": "未标注"
+    },
+    "group": {
+      "all": "全部",
+      "pdf": "PDF",
+      "image": "图片",
+      "sheet": "Excel",
+      "word": "Word",
+      "ppt": "PPT",
+      "gen": "生成",
+      "common": "常用"
+    },
+    "optkey": {
+      "mode": "方式",
+      "value": "值",
+      "fmt": "格式",
+      "dpi": "清晰度",
+      "quality": "质量",
+      "max_side": "最长边（0=不限）",
+      "axis": "切法",
+      "gap": "间距",
+      "cols": "列数（0=自动）",
+      "rows": "行数",
+      "user_password": "打开口令",
+      "password": "口令",
+      "by": "方式",
+      "column": "列名",
+      "every": "每 N 行",
+      "on": "关键列（逗号分隔多个）",
+      "sheets": "放在一个文件的多张表里",
+      "data": "数据（首行字段名）",
+      "delete": "删哪些页",
+      "reorder": "新的页序",
+      "rotate_pages": "旋转哪些页",
+      "rotate_angle": "旋转角度",
+      "per": "每张几页",
+      "border": "画分隔线",
+      "box": "裁剪框 x1,y1,x2,y2",
+      "entries": "书签内容",
+      "text": "文字",
+      "opacity": "透明度（%）",
+      "angle": "角度",
+      "size": "字号",
+      "pos": "位置",
+      "style": "格式",
+      "start": "起始页码",
+      "under": "垫在下面（信纸）",
+      "title": "标题",
+      "author": "作者",
+      "subject": "主题",
+      "keywords": "关键词",
+      "pages": "页码范围（如 1-3,5）",
+      "min_side": "最小边长（像素）",
+      "layout": "排版方式",
+      "sheet_name": "工作表名",
+      "root_tag": "根节点名",
+      "row_tag": "行节点名",
+      "table": "表名",
+      "types": "字段类型（逗号分隔）",
+      "batch": "每条 INSERT 几行",
+      "names": "表名（逗号分隔）",
+      "count": "数量",
+      "prefix": "名字前缀",
+      "action": "动作",
+      "dedupe": "去重",
+      "op": "条件",
+      "to": "转成编码",
+      "what": "删什么",
+      "keep": "保留",
+      "desc": "降序",
+      "into": "拆成几列（0=自动）",
+      "sep": "连接符",
+      "name": "压缩包名字（可空）",
+      "keep_source": "保留原列",
+      "find": "找什么",
+      "replace": "换成",
+      "regex": "按正则",
+      "order": "想要的列序",
+      "keys": "分组列",
+      "agg": "汇总方式",
+      "key": "关键列（对齐用）",
+      "percent": "百分比",
+      "trim": "去首尾空白",
+      "collapse": "连续空白合一",
+      "invisible": "去不可见字符",
+      "fullwidth": "全角转半角",
+      "columns": "列名（逗号分隔）",
+      "delimiter": "分隔符",
+      "how": "方式",
+      "ignore_case": "忽略大小写",
+      "margin": "四周裁多少（pt）",
+      "orientation": "方向",
+      "paper": "纸型",
+      "sheet": "工作表",
+      "values": "汇总列",
+      "lang": "识别语言（留空跟随系统）",
+      "ec": "纠错级别",
+      "length": "每条长度",
+      "upper": "大写字母",
+      "lower": "小写字母",
+      "digits": "编号位数",
+      "symbols": "符号",
+      "whole_word": "整词匹配",
+      "font": "字体",
+      "line_spacing": "行距（0=不改）",
+      "first_indent": "首行缩进（字，0=不改）",
+      "align": "对齐（空=不改）",
+      "direction": "方向",
+      "drop_empty": "删空段",
+      "collapse_spaces": "连续空格合一",
+      "strip_soft_breaks": "删软回车",
+      "keep_empty_lines": "保留空行",
+      "width_cm": "宽度（厘米）",
+      "at": "插到哪",
+      "header": "页眉文字",
+      "footer": "页脚文字",
+      "page_numbers": "加页码",
+      "color": "颜色（六位十六进制）",
+      "levels": "标题级别（逗号分隔）",
+      "ratio": "尺寸（16:9 / 4:3 / 宽,高）",
+      "with_notes": "含备注",
+      "position": "位置",
+      "spec": "规格",
+      "target_kb": "目标体积（KB）",
+      "flip": "翻转",
+      "brightness": "亮度",
+      "contrast": "提对比度",
+      "saturation": "饱和度",
+      "sharpness": "锐化",
+      "blur": "模糊（半径）",
+      "radius": "圆角半径（像素）",
+      "shape": "形状",
+      "strength": "强度",
+      "datetime": "时间（2026-10-03 15:04:05）",
+      "data_uri": "带 data: 前缀",
+      "image_format": "图片格式",
+      "sizes": "尺寸（逗号分隔）",
+      "threshold": "允许差异（0=一模一样）",
+      "use_name": "用文件名",
+      "fps": "帧率",
+      "level": "书签层级",
+      "min_dpi": "最低清晰度",
+      "fill": "填充色",
+      "x": "横坐标（pt）",
+      "y": "纵坐标（pt）",
+      "max_angle": "最大角度（度）",
+      "page": "第几页",
+      "kind": "类型",
+      "index": "行（分组列）",
+      "freeze": "冻结到哪格",
+      "autofit": "列宽自适应",
+      "merge": "合并区域（如 A1:D1）",
+      "fit_one_page": "缩放到一页宽",
+      "repeat_header": "首行重复打印",
+      "cell": "单元格",
+      "template": "链接模板（{值}）",
+      "options": "可选值（逗号分隔）",
+      "unlock_cells": "留给别人填的区域",
+      "frm": "原编码（空=自动猜）",
+      "size_mb": "每份多大（MB，0=不限）",
+      "parts": "切成几份（0=按大小）",
+      "comment": "备注",
+      "category": "类别",
+      "fields": "字段=值（一行一条，可留空）",
+      "target": "抽成什么",
+      "max_pages": "最多处理几页",
+      "url": "网址",
+      "wait_ms": "最多等多久（毫秒）",
+      "name_col": "用哪列命名",
+      "width": "宽度",
+      "bg": "背景色"
+    },
+    "optv": {
+      "mode": {
+        "every": "每 N 页/张一份",
+        "parts": "按各份页数（如 1,1,2）",
+        "ranges": "按页范围",
+        "max_mb": "按体积拆小",
+        "every_px": "按像素切",
+        "aspect": "按比例",
+        "size": "按尺寸",
+        "pages": "按页抽取",
+        "prefix": "加前缀",
+        "suffix": "加后缀",
+        "sequence": "按序号",
+        "replace": "查找替换",
+        "auto": "自动",
+        "text": "按文本",
+        "binary": "按字节",
+        "plain": "纯文本",
+        "single": "单面",
+        "stripe": "条码",
+        "tile": "平铺",
+        "box": "方块",
+        "bw": "黑白",
+        "gray": "灰度",
+        "blur": "模糊",
+        "mosaic": "马赛克",
+        "name": "姓名",
+        "phone": "手机号",
+        "email": "邮箱",
+        "idcard": "身份证号",
+        "units": "单位",
+        "thousands": "千分位",
+        "array": "数组",
+        "object": "对象",
+        "FullScreen": "全屏打开",
+        "UseNone": "不显示面板",
+        "UseOutlines": "显示书签",
+        "UseThumbs": "显示缩略图",
+        "readOnly": "只读",
+        "comments": "只许批注",
+        "trackedChanges": "只许修订"
+      },
+      "by": {
+        "percent": "按百分比",
+        "width": "按宽度",
+        "height": "按高度",
+        "column": "按列拆",
+        "rows": "按行拆"
+      },
+      "axis": {
+        "vertical": "纵向",
+        "horizontal": "横向"
+      },
+      "fmt": {
+        "png": "PNG",
+        "jpg": "JPG",
+        "webp": "WebP",
+        "bmp": "BMP",
+        "tiff": "TIFF",
+        "text": "文本",
+        "integer": "整数",
+        "date": "日期",
+        "datetime": "日期时间",
+        "percent": "百分比",
+        "currency-cny": "人民币",
+        "currency-usd": "美元",
+        "thousands": "千分位"
+      },
+      "target": {
+        "pdf": "PDF 文件",
+        "images": "图片（每页一张）"
+      },
+      "action": {
+        "read": "读取",
+        "write": "写入",
+        "make": "生成",
+        "rename": "改名",
+        "count": "计数",
+        "sort": "排序",
+        "replace": "查找替换",
+        "set-date": "改日期",
+        "strip": "去掉格式",
+        "compress": "压缩",
+        "dedupe": "去重",
+        "delete": "删除",
+        "reorder": "重排",
+        "clean_empty": "清掉空行",
+        "drop-empty": "删空页",
+        "drop_hidden": "删隐藏行列",
+        "drop_notes": "删批注",
+        "trim-lines": "去首尾空白",
+        "upper": "转大写",
+        "lower": "转小写",
+        "frames": "拆成帧",
+        "remove": "清掉"
+      },
+      "agg": {
+        "sum": "合计",
+        "mean": "平均",
+        "count": "计数",
+        "max": "最大",
+        "min": "最小",
+        "nunique": "去重计数"
+      },
+      "align": {
+        "": "默认",
+        "left": "左",
+        "center": "居中",
+        "right": "右",
+        "justify": "两端对齐"
+      },
+      "pos": {
+        "top-left": "左上",
+        "top-center": "上中",
+        "top-right": "右上",
+        "bottom-left": "左下",
+        "bottom-center": "下中",
+        "bottom-right": "右下"
+      },
+      "position": {
+        "top-left": "左上",
+        "top-right": "右上",
+        "bottom-left": "左下",
+        "bottom-right": "右下",
+        "center": "居中"
+      },
+      "bg": {
+        "white": "白",
+        "red": "红",
+        "blue": "蓝",
+        "gray": "灰"
+      },
+      "fill": {
+        "white": "白底",
+        "black": "黑底"
+      },
+      "shape": {
+        "rect": "方形",
+        "circle": "圆形"
+      },
+      "flip": {
+        "none": "不翻转",
+        "horizontal": "左右翻转",
+        "vertical": "上下翻转",
+        "both": "都翻转"
+      },
+      "keep": {
+        "first": "留第一个",
+        "last": "留最后一个",
+        "duplicates": "只留重复的",
+        "unique": "只留不重复的"
+      },
+      "op": {
+        "equals": "等于",
+        "not_equals": "不等于",
+        "contains": "包含",
+        "gt": "大于",
+        "lt": "小于",
+        "not_empty": "不为空",
+        "regex": "按正则"
+      },
+      "at": {
+        "start": "开头",
+        "end": "末尾"
+      },
+      "what": {
+        "rows": "按行",
+        "columns": "按列"
+      },
+      "how": {
+        "booklet": "书册序",
+        "interleave": "交错",
+        "reverse": "倒序",
+        "inner": "内侧",
+        "outer": "外侧"
+      },
+      "per": {
+        "2": "每张 2 页",
+        "4": "每张 4 页",
+        "6": "每张 6 页",
+        "9": "每张 9 页",
+        "16": "每张 16 页"
+      },
+      "orientation": {
+        "portrait": "纵向",
+        "landscape": "横向"
+      },
+      "paper": {
+        "a4": "A4",
+        "a3": "A3",
+        "a5": "A5",
+        "letter": "Letter",
+        "legal": "Legal"
+      },
+      "rotate_angle": {
+        "90": "90°",
+        "180": "180°",
+        "270": "270°"
+      },
+      "frm": {
+        "": "自动识别",
+        "utf-8": "UTF-8",
+        "utf-16": "UTF-16",
+        "gbk": "GBK",
+        "gb18030": "GB18030",
+        "big5": "Big5"
+      },
+      "to": {
+        "utf-8": "UTF-8",
+        "utf-16": "UTF-16",
+        "gbk": "GBK",
+        "gb18030": "GB18030",
+        "big5": "Big5",
+        "utf-8-sig": "UTF-8（带 BOM）",
+        "text": "文本",
+        "number": "数字"
+      },
+      "direction": {
+        "to-cn": "转成简体",
+        "to-en": "转成英文"
+      },
+      "image_format": {
+        "png": "PNG",
+        "jpg": "JPG",
+        "webp": "WebP",
+        "bmp": "BMP",
+        "gif": "GIF"
+      },
+      "ec": {
+        "l": "低（7%）",
+        "m": "中（15%）",
+        "q": "较高（25%）",
+        "h": "最高（30%）"
+      },
+      "kind": {
+        "column": "柱形图",
+        "bar": "条形图",
+        "line": "折线图",
+        "pie": "饼图",
+        "area": "面积图",
+        "scatter": "散点图",
+        "duplicates": "重复值",
+        "color-scale": "色阶",
+        "data-bar": "数据条",
+        "top10": "前 10 项",
+        "bankcard": "银行卡号",
+        "uscc": "统一社会信用代码"
+      },
+      "layout": {
+        "SinglePage": "单页",
+        "OneColumn": "单栏",
+        "TwoColumnLeft": "双栏（左）",
+        "TwoColumnRight": "双栏（右）",
+        "TwoPageLeft": "双页（左）",
+        "TwoPageRight": "双页（右）"
+      },
+      "style": {
+        "n": "1",
+        "n/N": "1 / 5",
+        "- n -": "- 1 -"
+      },
+      "spec": {
+        "1inch": "一寸",
+        "2inch": "二寸",
+        "small1": "小一寸",
+        "small2": "小二寸",
+        "passport": "护照",
+        "visa": "签证"
+      }
+    },
+    "sub": {
+      "base": "基本",
+      "page": "页面",
+      "edit": "编辑",
+      "optimize": "优化修复",
+      "view": "查看检查",
+      "conv": "格式转换",
+      "code": "编程导出",
+      "sheet": "工作表",
+      "extract": "数据提取",
+      "clean": "清洗",
+      "calc": "计算统计",
+      "compare": "对比匹配",
+      "random": "随机",
+      "out": "转出",
+      "special": "专项",
+      "privacy": "隐私与去重",
+      "all": "全部"
+    },
+    "batchDone": "完成：成功 %d 份，失败 %d 份",
+    "optval": {
+      "mode": {
+        "every": "每 N 页的 N",
+        "parts": "各份页数（如 1,1,2）",
+        "ranges": "页范围（如 1-3,5）",
+        "max_mb": "每份最大 MB",
+        "pages": "抽哪几页（如 1,3-5）",
+        "every_px": "每片多少像素",
+        "aspect": "比例（如 1:1）",
+        "size": "尺寸 宽x高（如 300,200）"
+      },
+      "by": {
+        "percent": "百分比",
+        "width": "宽度（像素）",
+        "height": "高度（像素）"
+      }
+    },
+    "categories": "分类",
+    "count": "共 %d 支",
+    "back": "返回工具箱",
+    "notFound": "没有这支工具（链接可能过时了）",
+    "section.file": "文件",
+    "section.options": "选项",
+    "section.result": "结果",
+    "anyFile": "什么文件都行",
+    "accepts": "支持：",
+    "noResultYet": "跑完的产出会显示在这里",
+    "renameSkipped": "这几份没改（%d 份）",
+    "dropNoMatch": "拖进来的文件这支工具处理不了（支持：%s）",
+    "dropSingle": "这支工具一次处理一份，先用「%s」；要一次跑多份就打开「选多份，各跑一遍」",
+    "dropText": "点击或拖拽文件到此处",
+    "listInput": "待处理（%d）",
+    "listOutput": "已生成（%d）",
+    "previewPick": "左边列表里点一份文件，这里就出效果",
+    "previewFailed": "这份文件读不出来",
+    "previewLegacy": "老格式（.doc / .xls / .ppt）看不了——先用「转 PDF」那一类工具过一遍",
+    "previewUnsupported": "这类文件还不能预览",
+    "section": {
+      "files": "文件列表",
+      "options": "选项",
+      "result": "结果"
+    },
+    "mode.merge": "多份按顺序合成一份",
+    "runMany": "开始（%d 份）",
+    "mode.each": "多份会按顺序各处理一遍",
+    "mode.pair": "两份配成一对，顺序有意义",
+    "mode.scan": "多份一起看，出一份结果",
+    "fileinfo": {
+      "title": "文件信息",
+      "name": "名称",
+      "size": "大小",
+      "modified": "修改时间",
+      "path": "路径",
+      "dimensions": "尺寸",
+      "format": "格式",
+      "pages": "页数"
+    },
+    "saveAs": "另存为",
+    "open": "打开",
+    "saveAsDone": "已另存一份",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "remove": "删除",
+    "removeConfirm": "从列表里去掉这份？",
+    "removeHint": "只是不再处理它，磁盘上的文件不动",
+    "clearAll": "清空",
+    "clearConfirm": "清空「待处理」和「已生成」两份列表？",
+    "clearHint": "只是把它们从列表里去掉，磁盘上的文件不动",
+    "openFile": "打开文件",
+    "openFolder": "打开文件目录",
+    "meta.title": "可改的元数据",
+    "meta.pickFirst": "先在上面放一份文件，这里会列出它能改的字段",
+    "meta.none": "这份文件没有可改的元数据（它能读，但没给可写字段）",
+    "reading": "正在读入 %d 份…",
+    "countFiles": "共 %d 个",
+    "meta": {
+      "skipped": "有 %d 份没配对应类型的元数据，未改动",
+      "emptyMeansKeep": "留空即不改（灰字＝当前值）",
+      "emptyValue": "（空）",
+      "title": "可改的元数据"
+    },
+    "saveAllPick": "选一个文件夹放这些产出",
+    "saveAllDone": "已存 %d 份",
+    "saveAllDoneRenamed": "已存 %d 份，其中 %d 份重名已自动让开",
+    "err": {
+      "needPassword": "要给一个打开口令",
+      "needColumn": "按列拆要给列名",
+      "needTransform": "三样至少要给一样：删页 / 重排 / 旋转",
+      "pickTwoOverlay": "要选两份：先选**正文**那份，再选盖上去的那份",
+      "needHeadingLevel": "标题级别要给 1–9（例如 1，或 1,2）",
+      "needFormat": "至少要给一样要改的（字体 / 字号 / 行距 / 首行缩进 / 对齐）",
+      "pickTwoSheetImage": "要选两份：先选**工作表**，再选**图片**",
+      "pickTwoImageLogo": "要选两张：先选**被盖的图**，再选**logo**",
+      "pickTwoDocImage": "要选两份：先选**文档**，再选**图片**",
+      "pickTwoLeftRight": "要选两份：先选左（前）那份，再选右（后）那份",
+      "pickTwoTables": "要选两份表：先选左表（主表），再选右表（查的那份）",
+      "needTwoRows": "要两行以上：第一行是字段名，后面每行一条数据",
+      "pickTwoFiles": "要选两份文件：先选左（前）那份，再选右（后）那份"
+    },
+    "def": {
+      "watermark": "内部资料",
+      "renamePrefix": "新_",
+      "bookmarks": "第一章:1\n第二章:3",
+      "choices": "甲,乙,丙",
+      "mockColumns": "姓名,电话,邮箱,城市,金额"
+    },
+    "previewPickOutput": "产出都在左边「已生成」里——点一份就能在这儿看",
+    "readoutSuffix": "概况",
+    "refine": "细化",
+    "searchAll": "跨全部分类搜索 · 共 %d 支",
+    "search": "搜索工具",
+    "noMatch": "没有匹配的工具"
+  },
+  "webTools": {
+    "title": "免费工具箱",
+    "seo": {
+      "desc": "合并、拆分、转换 PDF / Excel / Word / PPT / 图片——全部在你自己的电脑上完成，文件不上传、不消耗积分。"
+    },
+    "perk": {
+      "local": "全程在你电脑上",
+      "noUpload": "文件不上传",
+      "free": "免费，不消耗积分"
+    },
+    "how": {
+      "title": "怎么用",
+      "download": "下载并打开 工位搭子 客户端（Windows）",
+      "pick": "在工具箱里选这个工具，把文件选进来",
+      "run": "点一下开始，产出落在你文件旁边"
+    },
+    "limit": {
+      "title": "要知道的边界",
+      "trim": "只裁「四周与角落同色」的那种边。认主体、按内容智能裁切需要模型，这里不做。",
+      "valuesOnly": "合并按值来（读的是缓存值）；公式与单元格样式不跟着走——要保真请在 Excel 里自己另存。",
+      "docxStyles": "源文件里那些模板中没有的样式会丢（合并是按正文搬）；图片与修订标记会保留。",
+      "pptxMedia": "图片会跟着走，音视频不搬；页面尺寸与母版配色按第一份。",
+      "officeFidelity": "复杂版式（文本框套文本框、特殊字体、SmartArt）可能走样——LibreOffice 的转换保真有限。"
+    },
+    "cta": {
+      "download": "下载客户端",
+      "open": "在桌面端打开"
+    },
+    "related": "相关工具",
+    "tool": {
+      "pdf-merge": {
+        "lead": "把多份 PDF 合成一份，顺序自己定"
+      },
+      "pdf-split": {
+        "lead": "按页数、份数、页范围或体积把一份 PDF 拆开"
+      },
+      "pdf-to-images": {
+        "lead": "PDF 每一页导成一张图片"
+      },
+      "pdf-compress": {
+        "lead": "去掉冗余、压小体积，正文一字不动"
+      },
+      "pdf-encrypt": {
+        "lead": "给 PDF 加打开口令，防止随手转发"
+      },
+      "images-to-pdf": {
+        "lead": "多张图片合成一份 PDF，纸张与边距可选"
+      },
+      "image-convert": {
+        "lead": "jpg / png / webp 等格式互转，透明处自动垫白"
+      },
+      "image-resize": {
+        "lead": "按百分比或边长批量改尺寸"
+      },
+      "image-compress": {
+        "lead": "批量压小图片体积，可顺带限最长边"
+      },
+      "image-concat": {
+        "lead": "多张图纵向拼成一张长图（或横向拼宽图）"
+      },
+      "image-grid": {
+        "lead": "多张图摆成网格，发朋友圈那种九宫格"
+      },
+      "image-slice": {
+        "lead": "一张长图按像素或份数切开"
+      },
+      "image-crop": {
+        "lead": "按比例或尺寸裁切，居中或靠边都行"
+      },
+      "image-trim": {
+        "lead": "把扫描件、截图四周的纯色边裁掉"
+      },
+      "merge-workbook": {
+        "lead": "多个 Excel 合成一个，列多列少都能对齐"
+      },
+      "merge-lookup": {
+        "lead": "两张表按关键列匹配，等同 VLOOKUP"
+      },
+      "split-sheet": {
+        "lead": "按某一列的取值或每 N 行拆成多份"
+      },
+      "docx-merge": {
+        "lead": "多份 Word 拼成一份，图片与修订标记都在"
+      },
+      "pptx-merge": {
+        "lead": "多份 PPT 合成一份，页序照你给的顺序"
+      },
+      "pptx-split": {
+        "lead": "抽出几页，或把长的拆短"
+      },
+      "word-to-pdf": {
+        "lead": "把 .docx / .doc 导出成 PDF"
+      },
+      "word-to-images": {
+        "lead": "每页一张图，可调格式与清晰度"
+      },
+      "excel-to-pdf": {
+        "lead": "把 .xlsx / .xls 导出成 PDF，一张工作表一页"
+      },
+      "excel-to-images": {
+        "lead": "每张工作表一页，可调格式与清晰度"
+      },
+      "ppt-to-pdf": {
+        "lead": "把 .pptx / .ppt 导出成 PDF，一页幻灯片一页"
+      },
+      "ppt-to-images": {
+        "lead": "每页幻灯片一张图，可调格式与清晰度"
+      }
+    },
+    "opts": {
+      "title": "有什么可以调"
+    },
+    "faq": {
+      "title": "常见问题",
+      "formats": {
+        "q": "支持哪些文件？"
+      },
+      "overwrite": {
+        "q": "会不会覆盖我的原文件？",
+        "a": "不会。产出落在源文件旁边，撞名会自动让开成 _out1。"
+      },
+      "offline": {
+        "q": "需要联网或消耗 AI 额度吗？",
+        "a": "不需要。这一支在你自己的电脑上跑：文件不上传、不调用模型、不消耗积分。"
+      }
+    },
+    "exts": {
+      "none": "不需要输入文件",
+      "any": "任意文件"
+    },
+    "opt": {
+      "onoff": "可开可关",
+      "range": "可填数字",
+      "free": "自己填"
+    },
+    "seeGroup": "看这一类的全部工具",
+    "seeAll": "看全部 227 支工具"
+  },
+  "ooxml": {
+    "unknownExt": "不认识这种后缀：",
+    "openFailed": "这份文件打不开"
+  },
+  "webAi": {
+    "title": "AI 能力",
+    "lead": "把文件交给 AI，一句话说清要做什么——它自己读、自己算、自己产出新文件。",
+    "note": "AI 功能需要模型：积分模式下由平台代付并扣积分，授权模式下走你自己配置的 API Key。不吃 token 的那 227 支在「免费工具箱」里。",
+    "excel": {
+      "title": "AI 处理 Excel",
+      "lead": "一句话说清要什么，AI 直接把表格整理好——清洗、合并、算指标、出图、写公式。",
+      "b1": "多份表合并对齐：按关键列匹配，不用自己写 VLOOKUP",
+      "b2": "清洗与整理：去重、分列、统一格式、补缺失值",
+      "b3": "算指标与出图：分组汇总、透视表、图表一次到位",
+      "b4": "产出就是 xlsx，打开能接着改——不是截图，也不是一段文字",
+      "limit": "表特别大、字段含义又含糊时，它会先跟你确认口径再动手，别指望一次猜对。",
+      "faq1q": "我的表格内容会被上传吗？",
+      "faq1a": "AI 处理需要模型，内容会送给模型。不想让内容离开本机，就用「免费工具箱」里那 84 支 Excel 工具——那些纯本地跑，不调模型、不消耗积分。",
+      "faq2q": "生成的公式是死的还是活的？",
+      "faq2a": "是活的：写进单元格的是真公式，之后改数据会自动重算。"
+    },
+    "office": {
+      "title": "AI 生成 Word / PPT",
+      "lead": "给它数据或一句描述，直接产出可编辑的 Word 文档与 PPT 演示。",
+      "b1": "从表格数据生成报告文档：标题层级、正文、表格都在",
+      "b2": "从大纲生成演示稿：一页一个要点",
+      "b3": "产出是真正的 .docx / .pptx，不是图片——Word、WPS、PowerPoint 都能打开接着改",
+      "b4": "生成后可以转成 PDF 核对版式",
+      "limit": "它是「按内容生成」而不是「照模板套版」；要做成完全固定的版式，建议把自己的模板一起交给它。",
+      "faq1q": "能用我自己的模板吗？",
+      "faq1a": "可以。把模板文件一起交给它，让它按那份的样式来。",
+      "faq2q": "文档里的数据是从哪来的？",
+      "faq2a": "来自你交给它的文件；没给数据时它会按你的描述写，并在需要数字时先问你。"
+    },
+    "report": {
+      "title": "数据报表",
+      "lead": "把一张明细表变成能看的报表——汇总、图表、结论一次出。",
+      "b1": "自动识别表里的字段含义，不用先建数据模型",
+      "b2": "分组汇总与图表一起出，指标口径在页面上标出来",
+      "b3": "产出一份能直接打开的报表文件，也能再导出",
+      "b4": "附一段文字解读，说清这张报表在讲什么",
+      "limit": "报表按你表里的字段算；字段含义含糊时它会先问你，而不是自己猜一个口径。",
+      "faq1q": "要先把数据整理干净吗？",
+      "faq1a": "不用，乱表也能做；但脏数据会原样反映在结果里。",
+      "faq2q": "报表能直接发给别人看吗？",
+      "faq2a": "能。产出的报表就是一份文件，发出去对方打开就能看。"
+    },
+    "scan": {
+      "title": "扫描件与图片识别",
+      "lead": "扫描件、截图、照片里的表格和文字，读成可编辑的内容。",
+      "b1": "扫描件还原成可编辑表格：行与列都还原",
+      "b2": "图片里的文字直接提出来，不用手抄",
+      "b3": "多栏、带表头的表单也能读",
+      "b4": "读出来的内容能直接喂给下一步，接着处理",
+      "limit": "识别质量看原图：太糊、太斜、被印章压住的字都会掉，重要的表建议抽查几行。",
+      "faq1q": "歪着拍的图能认吗？",
+      "faq1a": "能，但摆正、光线均匀的图准得多。",
+      "faq2q": "认出来的是文字还是表格？",
+      "faq2a": "看你要什么：可以只提文字，也可以还原成带行列的表格。"
+    },
+    "companion": {
+      "title": "本机 Excel / WPS 伴生",
+      "lead": "不用先上传——直接对着你电脑上打开的那份文件说话，改完保存即生效。",
+      "b1": "在本机 Excel / WPS 打开的文件上直接改，省掉上传下载",
+      "b2": "保存就生效，原有的公式、格式、宏都留着",
+      "b3": "需要写宏的场景，可以就地写 VBA",
+      "b4": "文件不用先传到云端，适合体积大或不方便外传的表",
+      "limit": "它改的是你正在编辑的那份文件本身，动手前建议留个备份（或依赖项目里的版本历史）。",
+      "faq1q": "和「上传文件让 AI 处理」有什么区别？",
+      "faq1a": "这条不先上传：AI 直接操作你本机的 Office 窗口，改的就是你眼前那份文件。",
+      "faq2q": "支持 WPS 吗？",
+      "faq2a": "支持，Excel 与 WPS 都行。"
+    },
+    "image": {
+      "title": "AI 出图 / 改图",
+      "lead": "描述要什么画面，直接出图；也可以给一张底图，让它按你说的改。",
+      "b1": "出图：一句描述 → 一张图，直接存进你的项目",
+      "b2": "改图：给一张底图 + 说明要改什么，它按描述重画",
+      "b3": "换背景、改画面里的数字文字、按描述重绘——这类「改画面内容」的活用它",
+      "b4": "需要单独配「图片生成模型」那一档：多数对话模型并不会画图",
+      "limit": "它按描述**重绘**，不是像素级修图。裁剪、缩放、转格式、去水印这类精确活用「免费工具箱」或脚本做，交给图像模型反而会把画面改掉。",
+      "faq1q": "为什么出图时报「没配图片生成模型」？",
+      "faq1a": "出图走的是「图片生成模型」那一档，与对话、看图那两档分开配。到「模型」页把这一档补上即可。",
+      "faq2q": "生成出来的图能商用吗？",
+      "faq2a": "取决于你用的是哪个平台的模型，按那个平台自己的条款来。"
+    }
+  },
+  "icanvas": {
+    "untitled": "未命名",
+    "newButton": "新建",
+    "newPrefix": "新建",
+    "newNamed": "新建{{name}}",
+    "panelTitle": "{{label}} 配置",
+    "panelToggle": "配置",
+    "imageLabel": "选择文件（图片 / PDF）",
+    "imagePlaceholder": "从项目里选一张图片",
+    "noImages": "项目里还没有图片或 PDF",
+    "noImagesHint": "先把要识别的扫描件或截图拖进左侧文件树，再回来选它。",
+    "needImage": "请先选一张图片或 PDF",
+    "start": "开始转换",
+    "running": "转换中…",
+    "waiting": "识别服务正在处理，已等待 {{s}} 秒",
+    "drawing": "正在绘制到画布…",
+    "done": "转换完成，已绘制到画布",
+    "doneCols": "转换完成，已识别为 {{n}} 栏",
+    "failed": "识别失败",
+    "timeout": "识别超时，请重试",
+    "notCanvas": "这份文件不是画布文档",
+    "created": "已新建 {{label}}",
+    "hint": "转换会把结果直接画到左侧画布上，并覆盖这份文件（覆盖前会自动留一份版本，可回退）。识别参数在服务端统一配置，这里不用选。",
+    "padLabel": "扩图",
+    "pad": {
+      "left": "左",
+      "right": "右",
+      "top": "上",
+      "bottom": "下"
+    },
+    "padHint": "1.0 = 不扩；调大就往那个方向多扩一点。下一轮转换生效。",
+    "mode": {
+      "preview": "预览",
+      "edit": "编辑",
+      "previewing": "正在预览",
+      "enterEdit": "进入编辑"
+    },
+    "paper": {
+      "title": "纸张与版式",
+      "portrait": "纵向",
+      "landscape": "横向",
+      "pages": "页数",
+      "outside": "有 {{n}} 件超出纸面",
+      "custom": "原图尺寸（{{w}}×{{h}}）",
+      "margin": {
+        "top": "页边距·上",
+        "right": "页边距·右",
+        "bottom": "页边距·下",
+        "left": "页边距·左"
+      },
+      "name": {
+        "16开": "16开",
+        "8开": "8开"
+      },
+      "section": {
+        "idoc": "纸张与版式",
+        "ixls": "纸张与版式",
+        "ippt": "画幅与版式"
+      },
+      "ownOn": "第 {{n}} 页：已单独设置",
+      "ownOff": "第 {{n}} 页：跟随上一页",
+      "follow": "跟随上一页",
+      "mixedPaper": "各页纸张不一致：导出按第 1 页的纸出",
+      "label": "纸张",
+      "marginLabel": "边距",
+      "blockPage": "页面",
+      "blockFrame": "画幅"
+    },
+    "manage": {
+      "block": "页面管理",
+      "add": "新建一页",
+      "pageN": "第 {{n}} 页",
+      "current": "当前",
+      "count": "共 {{n}} 页",
+      "dragHint": "拖动左边的手柄可以改次序",
+      "pagesHint": "拖动手柄可以排序",
+      "remove": "删除这一页",
+      "removeConfirm": "删掉「第 {{n}} 页」？这一页上的内容会一起删掉。",
+      "lastOne": "至少要留一页",
+      "full": "页数已达上限（{{n}} 页）"
+    },
+    "lib": {
+      "examHeader": "试卷卷头（标题 + 姓名学号 + 得分表）",
+      "group": {
+        "content": "内容",
+        "answer": "作答",
+        "layout": "版面",
+        "shape": "形状"
+      },
+      "search": "搜索元素",
+      "searchEmpty": "没有匹配的元素"
+    },
+    "el": {
+      "spacer": "占位",
+      "text": "文字",
+      "formula": "公式",
+      "fill": "填空",
+      "table": "表格",
+      "image": "图片",
+      "choice": "选项组",
+      "rule": "线条",
+      "binding": "装订栏",
+      "shape": "形状",
+      "pagenum": "页码",
+      "watermark": "水印",
+      "grid": "格线",
+      "bubbles": "涂卡区"
+    },
+    "shape": {
+      "line": "直线",
+      "lineArrow": "箭头",
+      "lineDouble": "双向箭头",
+      "elbow": "肘形连接符",
+      "rect": "矩形",
+      "round": "圆角矩形",
+      "ellipse": "椭圆",
+      "triangle": "三角形",
+      "rtTriangle": "直角三角形",
+      "diamond": "菱形",
+      "parallelogram": "平行四边形",
+      "trapezoid": "梯形",
+      "hexagon": "六边形",
+      "star": "星形",
+      "rightArrow": "右箭头",
+      "leftArrow": "左箭头",
+      "upArrow": "上箭头",
+      "downArrow": "下箭头",
+      "leftRightArrow": "左右箭头",
+      "wedgeRectCallout": "矩形标注",
+      "wedgeEllipseCallout": "椭圆标注",
+      "flowChartProcess": "流程·过程",
+      "flowChartDecision": "流程·判定",
+      "flowChartData": "流程·数据",
+      "group": {
+        "line": "线条",
+        "basic": "基本形状",
+        "arrow": "箭头",
+        "callout": "标注",
+        "flow": "流程"
+      }
+    },
+    "props": {
+      "title": "元素属性",
+      "pos": "位置",
+      "size": "尺寸",
+      "width": "宽度",
+      "height": "高度",
+      "none": "点一下画布上的元素，这里显示它的属性",
+      "remove": "删除这个元素",
+      "underline": "横线",
+      "paren": "括号",
+      "blank": "空框",
+      "dashed": "虚线",
+      "row": "横排",
+      "column": "竖排",
+      "sealLine": "密封线（虚线）",
+      "scissors": "剪刀位",
+      "shape": {
+        "paint": "填充与描边",
+        "fill": "填充",
+        "fillNone": "无填充",
+        "stroke": "描边",
+        "strokeDefault": "默认（深灰）",
+        "lineStyle": "线型",
+        "lsSolid": "实线",
+        "lsDash": "虚线",
+        "lsDot": "点线",
+        "lsDouble": "双线",
+        "lsNone": "无",
+        "corner": "圆角",
+        "cornerSquare": "直角",
+        "cornerRound": "圆角",
+        "radius": "圆角半径",
+        "points": "角数",
+        "tail": "尾巴指向",
+        "tailLen": "尾巴大小",
+        "head": "起点箭头",
+        "tailEnd": "终点箭头",
+        "arrowSize": "箭头大小",
+        "text": "框内文字",
+        "textSize": "字号",
+        "textColor": "字色",
+        "textPlaceholder": "框里写一句话（可留空）"
+      },
+      "pagenum": {
+        "nOfM": "第 N 页 / 共 M 页",
+        "n": "N",
+        "dash": "- N -",
+        "format": "写法"
+      },
+      "alignLeft": "左",
+      "alignCenter": "中",
+      "alignRight": "右",
+      "watermark": {
+        "angle": "角度",
+        "opacity": "浓淡",
+        "size": "字号",
+        "text": "水印字"
+      },
+      "layer": "层级",
+      "layerUp": "上移",
+      "layerDown": "下移",
+      "layerTop": "置顶",
+      "layerBottom": "置底",
+      "spanning": "跨栏",
+      "spanningHint": "它落下之后栏从它下面重新起排（通栏的标题在上、两栏的正文在下）；要居中就把「水平对齐」选成「中」",
+      "geom": "位置与尺寸",
+      "weight": "粗细",
+      "style": "样式",
+      "length": "长度",
+      "align": "对齐",
+      "hAlign": "水平对齐",
+      "vAlign": "垂直对齐",
+      "text": {
+        "bold": "加粗",
+        "italic": "倾斜",
+        "underline": "下划线",
+        "strike": "删除线",
+        "color": "颜色",
+        "colorNone": "默认颜色",
+        "bg": "背景色",
+        "bgNone": "无背景",
+        "sup": "上标",
+        "sub": "下标",
+        "emph": "着重号",
+        "emphNone": "无",
+        "emphDot": "点",
+        "emphCircle": "圈",
+        "emphComma": "逗号",
+        "font": "字体",
+        "size": "字号",
+        "paraGap": "段间距",
+        "indent": "首行缩进",
+        "hang": "悬挂缩进"
+      },
+      "alignStretch": "撑满",
+      "alignTop": "顶",
+      "alignBottom": "底",
+      "lineHeight": "行距",
+      "letterSpacing": "字距",
+      "autoSize": "自适应",
+      "fitContent": "适应内容",
+      "fillRest": "撑满剩余",
+      "fitOff": "再按一下取消（回到手工尺寸）",
+      "fitNoSize": "这一型量不出内容尺寸，只能用「撑满剩余」",
+      "fitNoSizePinned": "这一型量不出内容尺寸",
+      "fitNoSizeVertical": "竖排还量不出内容尺寸（量字那一层只认横排）",
+      "sizeHint": "填 50% 按可用区算（版心 / 栏宽 / 格内容区）；填 300 就是钉死 300 像素",
+      "angle": "旋转",
+      "opacity": "不透明度",
+      "writingMode": "书写方向",
+      "writingH": "横排",
+      "writingV": "竖排",
+      "linkNodes": "连接节点",
+      "linkNodesTip": "显示连接节点：拖着它可以连到另一个文字件；关掉就整件不参与连通",
+      "fillInCell": "格子里没有「剩余」：这一格的高由内容决定",
+      "table": {
+        "orient": {
+          "toVertical": "横向转竖向",
+          "toHorizontal": "竖向转横向",
+          "verticalHint": "把所有格子按阅读序铺成一列",
+          "horizontalHint": "把所有格子按阅读序铺成一行",
+          "alreadyVertical": "已经是竖向表格",
+          "alreadyHorizontal": "已经是横向表格",
+          "verticalDone": "已转成竖向表格",
+          "horizontalDone": "已转成横向表格"
+        },
+        "borderOn": "加框线",
+        "borderOff": "去框线",
+        "centerCells": "格内居中",
+        "centerCellsNone": "格内容已经居中",
+        "grid": "行列",
+        "size": "尺寸",
+        "colSize": "列尺寸",
+        "rowSize": "行尺寸",
+        "sizeUnitHint": "框里填像素（如 200）；带 % 则按整表宽 / 高算（如 50%）。清空回到等分。",
+        "cell": "格内容",
+        "whole": "整表",
+        "insertRow": "插入行",
+        "removeRow": "删除行",
+        "insertCol": "插入列",
+        "removeCol": "删除列",
+        "merge": "合并",
+        "split": "拆分",
+        "layout": "排布",
+        "free": "自由",
+        "freeHint": "「自由」档的件按自己的位置摆放，栏数与对齐用不上，已停用。",
+        "perRow": "每行件数",
+        "auto": "自动",
+        "pad": "内边距",
+        "atCell": "第 {{r}} 行 {{c}} 列",
+        "atRange": "{{r}} × {{c}} 格",
+        "multiCells": "已选 {{n}} 格",
+        "mergeHint": "选了好几块不相邻的格子，合并只对一整块有意义，已停用。",
+        "border": "边框",
+        "borderHint": "预设管「哪几条边有线」：选了格子就只改那几格，没选就是整张表。线型/粗细/颜色是整表一套。",
+        "preset": "预设",
+        "presetOuter": "外框",
+        "presetInner": "内线",
+        "presetGrid": "网格",
+        "none": "无",
+        "outerLine": "外框线",
+        "innerLine": "内线",
+        "solid": "实线",
+        "dotted": "点线",
+        "double": "双线",
+        "borderMixed": "这几格的框线各不一样，先挑一颗预设",
+        "sides": "逐边",
+        "sideHint": "点亮要改的边（可多选），再在下一行选线型",
+        "sidePick": "先在上一行点亮要改的边（可多选），再选线型 —— 只改选中的那几格",
+        "sideLine": "边线",
+        "side": {
+          "top": "上",
+          "bottom": "下",
+          "left": "左",
+          "right": "右"
+        },
+        "fill": "底纹",
+        "shade": "底色",
+        "diag": "斜线表头",
+        "headRows": "表头行",
+        "headRepeat": "首行跨页重复",
+        "headRowsHint": "勾上之后，表格跨到下一页时第一行会在那一页顶上再画一遍。"
+      },
+      "spanBoth": "两端撑满"
+    },
+    "tier": {
+      "title": "标题",
+      "subhead": "小标题",
+      "body": "正文",
+      "note": "注释"
+    },
+    "undo": "撤销",
+    "undoHint": "撤销（Ctrl+Z）",
+    "redo": "重做",
+    "redoHint": "重做（Ctrl+Shift+Z）",
+    "tidy": "整理",
+    "tidyHint": "一键整理：文字与表格两端撑满并适应内容、图片一行一个",
+    "cleanup": "清理",
+    "cleanupHint": "删除空文本框（识别留下的空块仍占着排版位置）",
+    "cleanupNone": "没有空文本框",
+    "fontRestore": "字号",
+    "fontRestoreHint": "按扫描件比例还原识别字号；手工改过的字号不动",
+    "fontRestoreNone": "字号已经合适，没有改动",
+    "mergeLines": "合并断行",
+    "mergeLinesHint": "把识别留下的硬换行接回去；题号、选项、空行不合并",
+    "mergeLinesNone": "没有可合并的断行",
+    "mergeAll": "断行",
+    "mergeAllHint": "一键合并全文的识别断行（题号、选项、空行不合并）",
+    "alignSel": {
+      "left": "左对齐",
+      "center": "居中",
+      "right": "右对齐",
+      "hint": "按版心对齐选中的件；文字同时铺满宽度，图片/表格只挪位置"
+    },
+    "imgFit": "图片适应版心",
+    "imgFitHint": "超出版心的图片按比例缩小；小图不动",
+    "imgFitNone": "图片没有超出可用版面，不用缩",
+    "noModel": "这份文件没有可编辑的模型",
+    "noModelHint": "它是旧版转出来的只读画布。重新选图转换一次，就能改字、拖动、加元素了。",
+    "export": {
+      "pdf": "导出 PDF",
+      "pdfDone": "已导出 PDF",
+      "savePdf": "导出 PDF",
+      "html": "导出 HTML",
+      "htmlDone": "已导出 HTML",
+      "docx": "导出 Word",
+      "docxDone": "已导出 Word",
+      "saveDocx": "导出 Word",
+      "png": "导出 PNG",
+      "pngDone": "已导出 PNG（当前页）",
+      "savePng": "导出 PNG",
+      "pngFailed": "导出 PNG 失败",
+      "pngMenu": "导出 PNG",
+      "pngAll": "导出 PNG（全部页）",
+      "pngBusy": "正在生成 PNG…",
+      "pngAllDone": "已导出 {{n}} 张 PNG",
+      "savePngDir": "导出 PNG：选一个文件夹",
+      "xlsx": "导出 Excel",
+      "xlsxDone": "已导出 Excel",
+      "save": {
+        "docx": "导出 Word",
+        "xlsx": "导出 Excel"
+      },
+      "menu": "导出"
+    },
+    "arrange": {
+      "row": "横向排列",
+      "column": "竖向排列",
+      "hint": "横向均分宽度，竖向逐个换行并两端撑满；图片尺寸保持不变"
+    },
+    "blankline": {
+      "remove": "删除空行",
+      "add": "添加空行",
+      "removeHint": "把这段文字里的空行全部去掉",
+      "addHint": "在现有每一行之间加一个空行（最后一行不加）"
+    },
+    "options": {
+      "split": "按选项拆分",
+      "break": "按选项换行",
+      "rowTable": "按选项转横向表格",
+      "columnTable": "按选项转竖向表格",
+      "none": "没有识别到「A. / B. / 1. / ①」这样的连续选项",
+      "splitDone": "已按选项拆成 {{n}} 个框",
+      "breakDone": "已按选项分行",
+      "rowTableDone": "已按选项转成横向表格",
+      "columnTableDone": "已按选项转成竖向表格"
+    },
+    "merge": {
+      "action": "合并这 {{n}} 个框",
+      "done": "已合成 1 个框（内容按阅读顺序接了进来）",
+      "err": {
+        "few": "至少要选两个框",
+        "mixed": "这几个框合不了：只有同类才能合（文字配文字、表格配表格）",
+        "unsupported": "这一种合不了：合起来没有共同的内容模型"
+      },
+      "hint": "按住 Ctrl 点其它框可以多选，多选后能把它们合并成 1 个"
+    },
+    "split": {
+      "action": "把选中的 {{n}} 个字拆成单独的框",
+      "done": "已拆成单独的框",
+      "idle": "拆分成单独的框",
+      "hint": "双击画布上的这段文字进入改字，再选中一段 —— 这里就能把它拆成单独的框"
+    },
+    "block": {
+      "textStyle": "文字样式",
+      "layout": "排版",
+      "table": "表格",
+      "action": "动作"
+    },
+    "formula": {
+      "ph": "公式（LaTeX）",
+      "insert": "插入公式",
+      "hint": "写 LaTeX（如 \frac{a}{b}）。正在改这段字时插在光标处，否则接到末尾",
+      "title": "插入公式",
+      "edit": "编辑公式",
+      "ok": "插入",
+      "update": "确定",
+      "cancel": "取消"
+    },
+    "flow": {
+      "on": "自动纵排",
+      "gap": "段间距",
+      "again": "重排一遍",
+      "hint": "参与纵排的件依次往下排、装不下自动进下一页（页不够自己加）；装订栏/水印/线条/页码留在原地，标了「任意位置」的也不动",
+      "pin": "摆放",
+      "pinNoFlow": "这一页没开自动纵排，所有的件本来就摆在任意位置",
+      "placeAbs": "任意位置",
+      "placeFlow": "随文档流",
+      "card": "纵排",
+      "whole": "（整份）",
+      "block": "版式"
+    },
+    "cols": {
+      "label": "栏数",
+      "n1": "单栏",
+      "n2": "两栏",
+      "n3": "三栏",
+      "gap": "栏间距",
+      "hint": "先竖后横＝填满一栏再下一栏；先横后竖＝一行排过去再下一行。一栏放不下的长文：点「重排一遍」会按栏把它切开、接着排到下一栏/下一页（打字不会自己切，否则边打字边冒出新框）；每件都收进栏内，跨栏大件改成「任意位置」",
+      "flow": "流向",
+      "flowV": "↓ 先竖后横",
+      "flowH": "→ 先横后竖",
+      "block": "分栏"
+    },
+    "hf": {
+      "title": "页眉与页脚",
+      "header": "页眉",
+      "footer": "页脚",
+      "colN": "第 {{n}} 栏",
+      "layout": "排布",
+      "byCol": "按栏",
+      "span": "通栏",
+      "one": "可留空",
+      "quick": "常用",
+      "hint": "可用 {page} 页号 · {pages} 总页数 · {colPage} 栏页号 · {colPages} 总栏页 · {col} 第几栏 · {title} 文件名",
+      "tier": "字号",
+      "offset": "距边",
+      "align": "水平对齐",
+      "alignL": "左对齐",
+      "alignC": "居中",
+      "alignR": "右对齐",
+      "from": "页码从",
+      "fromEnd": "页起",
+      "auto": "页码自动从第一个填了页码的栏开始数：前面没填的既不显示也不占号（封面/卷头不用配），中间空着的那一栏不显示但号照样往下走",
+      "line2": "第二行（可留空）",
+      "blank": "可留空",
+      "bold": "加粗",
+      "italic": "倾斜",
+      "underline": "下划线",
+      "color": "颜色",
+      "quickHint": "插到光标处",
+      "font": "字体",
+      "fontDefault": "默认"
+    },
+    "tab": {
+      "setup": "设置",
+      "page": "页面",
+      "els": "组件",
+      "ocr": "转换"
+    },
+    "ai": {
+      "sessionName": "{{name}} · 画布助手",
+      "empty": "跟我说要改什么 —— 加题、改字号、分栏、换纸都行。改的就是左边这份画布，改动前会自动留一份版本，可回退。",
+      "placeholder": "想要怎么改这份画布？",
+      "clear": "清空聊天记录",
+      "clearConfirm": "清空这份画布的对话记录？",
+      "clearHint": "清完收不回来；画布文件本身不受影响。",
+      "clearOk": "清空",
+      "clearBusy": "正在生成，等这一轮结束再清空",
+      "clearBtn": "清空"
+    },
+    "imageNone": "把文件拖到这里（图片 / PDF，可混选）",
+    "imagePick": "添加文件",
+    "imageOther": "重新选择",
+    "imageSearch": "按名字搜",
+    "imageNoMatch": "没有匹配的图片",
+    "imageNotImage": "拖进来的不是图片，换一张试试",
+    "pdfNoPages": "这份 PDF 里没有可识别的页",
+    "pdfTooMany": "这份 PDF 有 {{n}} 页，一次最多转 {{max}} 页，请先拆分",
+    "waitingPage": "识别服务正在处理：第 {{i}} / {{n}} 页，已等待 {{s}} 秒",
+    "runningPage": "转换中… {{i}}/{{n}}",
+    "bg": {
+      "page": "背景",
+      "hf": "背景",
+      "add": "加背景图",
+      "change": "换一张",
+      "remove": "移除",
+      "fit": "铺法",
+      "cover": "铺满",
+      "contain": "完整",
+      "repeat": "平铺",
+      "opacity": "不透明度"
+    },
+    "imagePickedN": "已选 {{n}} 份（下面的顺序就是页序）",
+    "pick": {
+      "removeTitle": "把这份从列表里移除？"
+    },
+    "new.ick": "文档",
+    "quotaOut": "今日额度已用完（全平台共享），明天 0 点后恢复",
+    "quotaUserOut": "今日个人额度已用完（{{n}} 页/天），明天 0 点后恢复",
+    "quotaUserLabel": "个人剩余",
+    "quotaSharedLabel": "共享剩余",
+    "quotaPages": "{{n}} 页"
+  },
+  "aiSettings": {
+    "title": "AI 设置",
+    "subtitle": "填写任意 OpenAI 兼容接口（如 DeepSeek、OpenAI、自建网关）。AI 助手会直接请求该地址，不经过任何中转服务器。",
+    "baseUrl": "接口地址（Base URL）",
+    "baseUrlHint": "填到 /v1 这一层，例如 https://api.deepseek.com/v1；不要带 /chat/completions。",
+    "baseUrlRequired": "请填写接口地址",
+    "apiKey": "API Key",
+    "apiKeyHint": "只保存在本机；自建网关不需要密钥时可留空。",
+    "model": "对话模型名",
+    "modelHint": "例如 deepseek-chat / gpt-4o / qwen-plus。",
+    "modelRequired": "请填写模型名",
+    "visionModel": "识图模型名（可选）",
+    "visionModelHint": "需要让 AI 读取图片/扫描件时填写能看图的模型，例如 qwen-vl-max；留空则不支持读图。",
+    "save": "保存",
+    "test": "测试连接",
+    "testOk": "连接成功",
+    "clear": "清除配置",
+    "cleared": "已清除 AI 配置",
+    "saved": "已保存",
+    "privacy": "隐私：配置只存在本机；调用直接发往你填写的接口地址，本应用没有中转服务器，也不会上传你的文件。",
+    "needConfig": "请先在「AI 设置」配置远程 AI 接口",
+    "needVision": "请先在「AI 设置」填写识图模型名"
+  }
+}

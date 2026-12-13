@@ -1,0 +1,22 @@
+# Node
+node_modules/
+dist/
+*.local
+.env.*
+!.env.example
+
+# Tauri / Rust
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# 随包运行时（构建期下载/生成，不入库；目录本身保留占位）
+apps/desktop/src-tauri/resources/bin/python-win-x64/*
+!apps/desktop/src-tauri/resources/bin/python-win-x64/.gitkeep
+apps/desktop/src-tauri/resources/office-runtime/*
+!apps/desktop/src-tauri/resources/office-runtime/.gitkeep
+
+# 本地日志与临时文件
+cargo-check.log
+*.log
+*.tsbuildinfo
+.release-config.json

@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Workspace 包路径映射（web 组件 import '@gongweidazi/local-api' → 桌面端本地 client-api；与 vite alias 同步） */
+    "baseUrl": ".",
+    "paths": {
+      "@gongweidazi/local-api": ["./src/client-api.ts"],
+      "@gongweidazi/shared": ["../../packages/shared/src/index.ts"],
+      "@gongweidazi/ui-shared": ["../../packages/ui-shared/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}

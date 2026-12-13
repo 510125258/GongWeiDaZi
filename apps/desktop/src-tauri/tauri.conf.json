@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GongWeiDaZi",
+  "mainBinaryName": "GongWeiDaZi",
+  "version": "0.1.0",
+  "identifier": "com.gongweidazi.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "工位搭子",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "decorations": false,
+        "center": true,
+        "devtools": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/32x32.png",
+      "icons/128x128.png"
+    ],
+    "resources": {
+      "resources/bin/python-win-x64": "bin/python-win-x64",
+      "webview2/WebView2Loader.dll": "WebView2Loader.dll",
+      "resources/office-runtime": "office-runtime",
+      "resources/office-service/office_service": "office-service/office_service"
+    },
+    "category": "Productivity",
+    "shortDescription": "GongWeiDaZi · 工位搭子桌面客户端",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "installerHooks": "nsis/installer-hooks.nsh"
+      }
+    }
+  }
+}

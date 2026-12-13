@@ -1,0 +1,27 @@
+{
+  "name": "gongweidazi",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop dev",
+    "build": "pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop build",
+    "test": "pnpm --filter @gongweidazi/shared test && pnpm --filter @gongweidazi/desktop test",
+    "tauri": "pnpm --filter @gongweidazi/desktop tauri",
+    "build:release": "pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop build:release"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.3",
+    "vitest": "^5.0.5"
+  }
+}

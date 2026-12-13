@@ -1,0 +1,5015 @@
+/* ---------- 全局 reset ---------- */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #f5f6fa;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 滚动条：**用系统那套**（用户口径 2026-10-08：「滚动条宽一点而且要有上下箭头」） ---------- */
+/* 🔴 **一个 `::-webkit-scrollbar` 都不要写**：Chromium 里只要写了它，滚动条就换成自定义那套 ——
+   **上下箭头按钮会被去掉**、宽度也由你钉死（想要箭头还得自己一条条画 `::-webkit-scrollbar-button`，
+   画出来也不是系统那个样子）。这一版要的就是系统那套：**宽 + 带上下箭头**。
+   ⚠️ 前提仍然是那一件事：**别再让它自动隐藏** —— Windows 11 默认「自动隐藏滚动条」时 WebView2 走
+   悬浮滚动条，而**悬浮模式下下面这些 `::-webkit-scrollbar` 同样会被整片忽略**；已在 Rust 侧关掉，
+   见 `src-tauri/src/lib.rs`（`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`，追加不覆盖）。
+   ⚠️ 因此全仓**没有**任何滚动条样式：`.pf-scroll`、目录树、画布、antd 弹层看到的都是同一条系统滚动条
+   （这也就是「统一」的实现方式）。要改外观，先把这条注释读一遍。 */
+
+
+/* ---------- 顶部导航 ---------- */
+.hdr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.hdr-logo-img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: contain;
+  display: inline-block;
+}
+.hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.hdr-link {
+  color: #475569;
+  font-size: 14px;
+  /* 收紧 antd Header 继承的 64px 行高，让下划线贴近文字（flex 子项直接链接时才见缝） */
+  line-height: 1.2;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-bottom-color 0.2s;
+  white-space: nowrap;
+}
+.hdr-link:hover {
+  color: #1677ff;
+}
+.hdr-link.active {
+  color: #1677ff;
+  border-bottom-color: #1677ff;
+}
+.hdr-cta {
+  color: #1677ff;
+  font-size: 14px;
+  padding: 3px 16px;
+  border: 1px solid rgba(22, 119, 255, 0.45);
+  border-radius: 16px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.hdr-cta:hover {
+  background: rgba(22, 119, 255, 0.08);
+  color: #1677ff;
+}
+.hdr-cta.active {
+  background: #1677ff;
+  border-color: #1677ff;
+  color: #fff;
+}
+.hdr-cs {
+  height: 30px;
+  padding-inline: 12px;
+  color: #475569;
+  font-size: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.hdr-cs:hover {
+  color: #1677ff;
+  border-color: rgba(22, 119, 255, 0.45);
+  background: rgba(22, 119, 255, 0.06);
+}
+.hdr-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- 站点公告横幅 ---------- */
+.announcement-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 48px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border-bottom: 1px solid #dbeafe;
+  color: #1e40af;
+  font-size: 13px;
+}
+/* 图标+正文作为一个整体水平居中；关闭钮固定在右侧，正文留出右端空间避免与其重叠 */
+.announcement-banner-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.announcement-banner-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+.announcement-banner-text {
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.announcement-banner-close {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #93a4c0;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s, background 0.2s;
+}
+.announcement-banner-close:hover {
+  color: #475569;
+  background: rgba(37, 99, 235, 0.08);
+}
+
+/* ---------- 授权到期横幅（在公告横幅下方，样式对齐但语义不同：这是用户自己的状态） ---------- */
+.license-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, #fffbe6 0%, #fff7e6 100%);
+  border-bottom: 1px solid #ffe58f;
+  color: #ad6800;
+  font-size: 13px;
+}
+/* 已到期：红底红字，与「即将到期」的提示色区分开 */
+.license-banner.expired {
+  background: linear-gradient(135deg, #fff2f0 0%, #fff1f0 100%);
+  border-bottom-color: #ffccc7;
+  color: #a8071a;
+}
+.license-banner-text {
+  line-height: 1.5;
+  word-break: break-word;
+}
+.license-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.license-banner-renew {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.license-banner-renew:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+.license-banner-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.license-banner-close:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ---------- 顶部存储配额胶囊 ---------- */
+/* 一体式面板外壳（白底圆角 + 阴影） */
+.quota-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 6px 6px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #d6e4ff;
+  box-shadow: 0 4px 12px rgba(15, 30, 70, 0.12);
+}
+/* 区内彩色块：本地橙 / 云端紫，区分两个限额区 */
+.quota-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.quota-section.local {
+  background: #fff7e6;
+  border: 1px solid #ffd591;
+  --q-item-color: #d46b08;
+  --q-item-border: #ffd591;
+}
+.quota-section.cloud {
+  background: #f9f0ff;
+  border: 1px solid #efdbff;
+  --q-item-color: #722ed1;
+  --q-item-border: #efdbff;
+}
+.quota-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+.quota-section.local .quota-section-label { color: #d46b08; }
+.quota-section.cloud .quota-section-label { color: #722ed1; }
+/* 区内各项：每项一行、独立气泡（无「·」分隔） */
+.quota-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.quota-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid;
+  color: #1677ff;
+  border-color: #d6e4ff;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+/* 系统设置-云端同步：用量气泡（与顶部限额同款气泡，横向一行可换行、超限标红） */
+.sync-usage-bubbles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: middle;
+}
+.sync-usage-bubbles .quota-item {
+  white-space: nowrap;
+}
+/* 顶部胶囊卡片内的用量胶囊：云端紫；超限红由下方 .quota-item.over 兜底（后定义优先） */
+.quota-panel .quota-item {
+  color: #722ed1;
+  border-color: #e8d5fb;
+}
+/* 双区配色（本地橙 / 云端紫）：以区级 CSS 变量覆盖上面的面板全局紫，仅影响胶囊面板内的区；不触系统设置 tab 的 .sync-usage-bubbles */
+.quota-panel .quota-section .quota-item {
+  color: var(--q-item-color, #1677ff);
+  border-color: var(--q-item-border, #d6e4ff);
+}
+/* 超限项标红（后定义、同特异性 → 覆盖区配色） */
+.quota-item.over {
+  color: #cf1322;
+  border-color: #ffa39e;
+  background: #fff1f0;
+  font-weight: 600;
+}
+/* 面板区内超限：区级配色特异性更高，需同区级再补一道红才压得住 */
+.quota-panel .quota-section .quota-item.over {
+  color: #cf1322;
+  border-color: #ffa39e;
+}
+/* 顶部导航栏存储胶囊触发：图标 + 「存储」无边框（融入导航，hover 变蓝），超限变红 */
+.quota-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+/* 存储胶囊触发：浅底小胶囊（chip）——常态浅蓝灰底+细边，悬浮转白底蓝框微投影，超限转浅红底红字。
+ * height 固定 24 与右侧积分胶囊等高（内容为 14px 图标 + 4px*2 padding + 1px*2 边框） */
+.quota-cloud-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2f7;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1;
+  height: 24px;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.quota-cloud-trigger:hover {
+  background: #fff;
+  border-color: #91caff;
+  color: #1677ff;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.14);
+}
+/* 存储胶囊图标：圆框大写 D —— 内联 SVG（圆环+空心 D 几何绘制，与字体/DPI 无关，已像素回测居中）。
+ * 盒 14px，圆环 r5.6 不顶盒边，四周留 ~1.3px 内间距 */
+.quota-cloud-trigger .quota-drive-d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: #1677ff;
+  transition: color 0.15s;
+}
+.quota-cloud-trigger .quota-drive-d svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+.quota-cloud-trigger.over {
+  background: #fff1f0;
+  border-color: #ffa39e;
+  color: #cf1322;
+}
+.quota-cloud-trigger.over:hover {
+  background: #fff;
+}
+.quota-cloud-trigger.over .quota-drive-d {
+  color: #cf1322;
+}
+/* hover 一体式面板气泡：紧贴触发下方（无黑底），卡片内胶囊统一宽度 */
+.quota-popover {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  white-space: nowrap;
+}
+/* 卡片外箭头：旋转方块，白色填充 + 卡片描边色上边（^ 形），柔影兜底（白色头部上可见） */
+.quota-popover::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-left: 1px solid #d6e4ff;
+  border-top: 1px solid #d6e4ff;
+  border-radius: 2px;
+  box-shadow: -3px -3px 6px rgba(15, 30, 70, 0.08);
+}
+/* 胶囊等宽：卡片内各项铺满整行（本地/云端区通用，不影响系统设置云同步 tab 的横向气泡） */
+.quota-panel .quota-items {
+  width: 100%;
+}
+.quota-panel .quota-items .quota-item {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- 顶部积分胶囊 ---------- */
+/* 积分外层（相对定位，供变动动画在胶囊外边浮动） */
+.points-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.points-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2f7;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+  line-height: 1;
+  height: 24px;
+  box-sizing: border-box;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+/* 胶囊可点（进「我的授权」/「我的积分」）：`cursor` 与过渡本来就有，此前缺的是 hover 规则 ——
+   于是"看着能点、点了没反应"。补一条，跟存储/模式那几个胶囊的手感一致。 */
+.points-capsule:hover {
+  background: #e6ecf4;
+  border-color: #d6dee8;
+}
+/* 积分图标：金币圆点（外环+实心圆心）—— 内联 SVG 几何绘制，与存储胶囊 D 图标同款
+ * 14px 盒、恒金色（积分=币，金色区别于存储的品牌蓝），去文字后图标 14px 盒与存储图标同高同中 */
+.points-capsule .points-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: #f5a623;
+}
+.points-capsule .points-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+/* 积分值＝**琥珀橙**（用户口径 2026-10-04：「两个颜色要显眼，都不能是主色」）。
+   原来是 `#1677ff`——那正是 brand 主题的 colorPrimary（见 `theme.tsx`），余额跟全站按钮同色，
+   既不显眼、又让「现在在哪个模式」这件事糊掉。橙=金币色，也是上面那枚被删掉的积分图标
+   `#f5a623` 的同色系，语义接得上。 */
+.points-capsule .points-value {
+  color: #fa8c16;
+  font-weight: 600;
+}
+/* ---------- 顶栏胶囊里的模式名 + 「切换」按钮（模式 / 当前值 / 切换入口合成同一个胶囊） ---------- */
+/* 模式名比当前值浅一档：一眼扫过去先读到「3596」和「自有 Key 至 10-13」，模式名是限定语 */
+.points-title {
+  color: #595959;
+  font-weight: 500;
+}
+/* 模式名与值之间的间隔点：挂在模式名尾部，跟着胶囊的 gap 排版 */
+.points-title::after {
+  content: '·';
+  margin-left: 2px;
+  color: #c5cad3;
+}
+/* 胶囊内按钮恒中性灰：它跟当前值（蓝字）挤在同一个胶囊里，同色会把动作和数字混成一片；
+   灰也是两胶囊共用的色——按钮是「动作」，不随模式变色。
+   `.pill-switch.ant-btn` 双类名是为了压过 antd v5 的 `:where()` 包裹与上面的配色。 */
+.pill-switch.ant-btn {
+  height: 18px;
+  padding: 0 6px;
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #595959;
+  border-radius: 999px;
+}
+.pill-switch.ant-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- 顶部授权胶囊（授权模式 · 剩 7 天 + 切换按钮） ---------- */
+/* 胶囊外壳仍是 `<span>`（不可整体点击），唯一的交互是内部那枚 `.pill-switch` */
+.license-capsule {
+  border: 1px solid #e2e8f0;
+}
+/* ⚠️ 两模式的当前值**不同色**（用户口径 2026-10-04：「两种模式的文案颜色要不一样」）：
+   模式名与那枚图标都拿掉之后（「只保留后边的」），**颜色成了"现在在哪个模式"唯一一眼可辨处**。
+   取值同一天又收了一版（「两个颜色要显眼，都不能是主色」）：原来的积分蓝＝主色（已换橙），
+   授权那时的绿在 `#eef2f7` 底上偏浅、不够跳——换成**紫**：冷底、饱和度高，与橙拉开最大色距，
+   也与官网定价页「授权」那条轨道的紫（`PricingHubPage.tsx`）对得上。
+   `.expired` 仍然压过这里（红＝更紧急的状态）。 */
+.license-capsule .points-value {
+  color: #722ed1;
+  font-weight: 500;
+}
+/* ---------- 模式已停用（后台「支付管理」把这条轨道关掉） ---------- */
+/* 中性灰而非红色：这是「该模式不再对外开放」的告知，不是账户异常态（红留给「授权已到期」）。
+   只灰化图标与当前值，不动底色——授权胶囊可能同时处在 .expired，底色该由那条更紧急的规则说了算
+   （故本块排在 .expired 之前，同特异度时后者胜）。 */
+.points-capsule.mode-off .points-icon {
+  color: #bfbfbf;
+}
+.points-capsule.mode-off .points-value {
+  color: #8c8c8c;
+}
+/* 「已停用」小标记：贴在当前值之后，比模式名再浅一档——它是附注，不该跟余额/天数抢视线 */
+.points-capsule .points-tag {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #eceff3;
+  color: #8c8c8c;
+  font-size: 11px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+/* 已到期：红字 + 红框，与「积分余额为 0」区分开（那是中性态，这是需要注意的态） */
+.license-capsule.expired {
+  background: #fff2f0;
+  border-color: #ffccc7;
+}
+.license-capsule.expired .points-icon,
+.license-capsule.expired .points-value {
+  color: #cf1322;
+}
+.license-capsule.expired:hover {
+  border-color: #ffa39e;
+  box-shadow: 0 2px 6px rgba(207, 19, 34, 0.14);
+}
+
+/* ---------- 积分变动广播（紧跟积分胶囊右侧外部：淡入 → 停留 → 淡出） ---------- */
+.points-broadcast {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+  animation: points-broadcast 2.4s ease-out forwards;
+  white-space: nowrap;
+}
+@keyframes points-broadcast {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- 面板显示切换（目录树/预览区/AI 三个独立按钮） ---------- */
+.panel-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.panel-toggle-btn:hover {
+  border-color: #1677ff;
+  color: #1677ff;
+}
+.panel-toggle-btn.active {
+  background: #1677ff;
+  border-color: #1677ff;
+  color: #fff;
+}
+
+/* ---------- 认证页（横屏分屏：左品牌栏 + 右表单栏） ---------- */
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef4ff 0%, #e9f1ff 50%, #f6f8ff 100%);
+  padding: 24px;
+}
+.auth-split {
+  display: flex;
+  width: min(880px, 94vw);
+  max-width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(30, 55, 100, 0.12);
+}
+/* 左品牌栏：无背景色，浅底深字 */
+.auth-brand {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+  color: #1f2937;
+  background: #f8fafc;
+  border-right: 1px solid #eef2f6;
+}
+.auth-brand-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: #4b5563;
+}
+.auth-brand-points li::before {
+  content: '✓';
+  margin-right: 8px;
+  color: #1677ff;
+}
+.auth-panel {
+  width: 440px;
+  flex-shrink: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 32px 40px;
+}
+/* auto margin 垂直居中：内容超高时自动回退顶部对齐，避免 center 造成的顶部裁剪 */
+.auth-panel-inner {
+  margin: auto 0;
+}
+.auth-mobile-title {
+  display: none;
+}
+/* 表单底部页面跳转链接：登录页左右分布（忘记密码 | 注册），注册/找回页单条居中返回登录；跳转按钮字号 14，与表单内控件(compact 12)区分 */
+.auth-switch {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.auth-switch a {
+  color: #1677ff;
+}
+.auth-switch-single {
+  justify-content: center;
+}
+.auth-panel .ant-form-item {
+  margin-bottom: 16px;
+}
+/* 窄屏：隐藏品牌栏，表单占满并允许滚动；右栏补一个顶部小标题 */
+@media (max-width: 960px) {
+  .auth-brand {
+    display: none;
+  }
+  .auth-panel {
+    width: 100%;
+    padding: 24px;
+  }
+  .auth-mobile-title {
+    display: block;
+    text-align: center;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* ---------- 结果页(全屏) ---------- */
+.result-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* 浅灰蓝画布：深蓝顶栏 + 白卡片浮起 */
+  background: #eef1f6;
+}
+.result-page .ant-tabs {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.result-page .ant-tabs-content-holder {
+  flex: 1;
+  min-height: 0;
+}
+.result-page .ant-tabs-content {
+  height: 100%;
+}
+.result-page .ant-tabs-tabpane {
+  height: 100%;
+}
+.result-spin {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.result-tab-pane {
+  height: 100%;
+  overflow: auto;
+}
+
+/* 消耗说明表格（置于白卡内）：表头与内容行同底色、文字加粗居中区分；内容行居中宽松行距 */
+.recharge-consume-table .ant-table-thead > tr > th {
+  background: transparent;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center !important;
+}
+.recharge-consume-table .ant-table-tbody > tr > td {
+  font-size: 14px;
+  padding: 14px 16px;
+  text-align: center;
+}
+/* 名字列（我的分享的「文件」、我的报表的「报表」）左对齐：名字长短不一，
+   居中会让每行起点参差不齐；表头那条 center 带 !important，这里得同级压过去 */
+.recharge-consume-table .ant-table-thead > tr > th.col-left,
+.recharge-consume-table .ant-table-tbody > tr > td.col-left {
+  text-align: left !important;
+}
+/* 订单主表（我的订单）：表头/内容行视觉同「积分流水」的干净版 —— 透明表头 + 加粗深色字、宽松行距，
+   但内容保持左对齐（区别于流水表的居中）；列宽由 tableLayout="fixed" 均分 */
+.orders-table .ant-table-thead > tr > th {
+  background: transparent;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 16px;
+}
+.orders-table .ant-table-tbody > tr > td {
+  font-size: 14px;
+  padding: 14px 16px;
+}
+/* 标准套餐卡片网格：卡片 ≥280px 均分、整行填满；窗口窄放不下时自动折行（超宽时卡宽封顶 480 居中），避免挤压错乱 */
+.pkg-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.pkg-card-grid > .ant-card {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 480px;
+}
+.pkg-card-grid .pkg-breakdown {
+  flex-wrap: wrap;
+}
+.pkg-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+  text-align: center;
+}
+.pkg-card-points {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+.pkg-card-points-num {
+  font-size: 40px;
+  font-weight: 700;
+  color: #1677ff;
+  line-height: 1.1;
+}
+/* 授权卡的时长主视觉走紫色（与官网定价页同款），与说明行的「需自备 API Key」角标同色系 */
+.pkg-card-points--purple .pkg-card-points-num {
+  color: #722ed1;
+}
+.pkg-card-points-unit {
+  font-size: 16px;
+  color: #595959;
+  margin-left: 6px;
+}
+/* 说明行里的胶囊（授权卡：需自备 API Key）——与官网定价页的角标同形制，
+   也和积分卡的「赠送」胶囊同高，两轨的售价因此落在同一垂直位置 */
+.pkg-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f0f5ff;
+  color: #2f54eb;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+/* ---------- 充值页的两种计费方式对照表（两个模式页共用，排在套餐卡上方） ---------- */
+/* 逐行对齐的表而非两张各说各话的卡：买套餐前最该回答的是「这两种差在哪」，列对齐才比得出来。
+   对比刻意做「强烈」：当前模式整列着色 + 正文加粗，另一列连列头带正文一起压灰。
+   只给个「当前」角标是不够的——本页只卖当前这一列的套餐，用户扫一眼就得知道自己在看哪一列。 */
+.mode-compare-grid {
+  display: grid;
+  /* 行标签列只吃内容宽，两个模式列 minmax(0, 1fr) **各占一半**；用 minmax(0,…) 而不是裸 1fr，
+     长文案只会换行，不会把列宽撑破「两张表各占一半」这条约定 */
+  grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  background: #ebebeb;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.mc-cell {
+  background: #fff;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #262626;
+}
+.mc-dim {
+  background: #fafafa;
+  color: #8c8c8c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mc-mode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  /* 列头显式声明 flex-wrap，切换按钮才挤得下并右贴 */
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+/* 非当前那一列：列头与每一行正文一起压灰、底色再退一档。
+   只压正文不压列头的话，两列都顶着醒目的品牌色，「哪一列是当前」就被稀释了 */
+.mc-mode:not(.is-current) {
+  color: #8c8c8c;
+  background: #fafafa;
+}
+.mc-val:not(.is-current) {
+  color: #8c8c8c;
+  background: #fbfbfb;
+}
+/* 当前那一列：底色着色 + 正文加粗，整列读作一个被选中的块（顶部色条已去掉——与卡片描边叠一起像多了一道边框） */
+.mc-mode.mc-points.is-current {
+  color: #0958d9;
+  background: #e8f2ff;
+}
+.mc-mode.mc-license.is-current {
+  color: #237804;
+  background: #ecfade;
+}
+.mc-val.is-current {
+  background: #f5faff;
+  font-weight: 600;
+}
+.mc-val.mc-license.is-current {
+  background: #f7fdf0;
+}
+.mc-badge {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #1677ff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.mc-mode.mc-license .mc-badge {
+  background: #389e0d;
+}
+/* 非当前那一列列头的切换按钮：**动作**而非装饰，所以做成带图标的紧凑按钮而不是纯文字链接
+   （纯文字在压灰的列里会被读成注释）。显式声明 color——列头的压灰规则特异度更高，不写就被染灰 */
+.mc-switch.ant-btn {
+  margin-left: auto;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1677ff;
+}
+@media (max-width: 720px) {
+  /* 窄屏三列挤不下：行标签独占一行，两个模式并排在下面 */
+  .mode-compare-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .mc-corner {
+    display: none;
+  }
+  .mc-dim {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
+/* ---------- 套餐卡上方的 API Key 说明（仅授权模式页有这张卡） ---------- */
+/* 排在套餐之前而不是并进对照卡：对照表讲「两种模式差在哪」，配 Key 是买时长前心里要有数的一件事。
+   配色刻意与对照表的蓝、套餐卡的绿都岔开——它是「你需要动手做点什么」的提示，不是又一块商品信息。 */
+.ant-card.license-key-notice {
+  border-color: #ffd591;
+  background: linear-gradient(120deg, #fffaf2 0%, #fff4e6 100%);
+}
+/* 三栏：图标 | 正文 | 操作。操作独立成列、纵向居中，才不会跟着长段落一起被压到底部 */
+.license-key-notice .license-key-notice-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.license-key-notice-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.license-key-notice-side {
+  flex: 0 0 auto;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  /* 窄屏挤不下就整列掉到正文下方，按钮横排左对齐——竖排右列在手机上会把正文压成一条 */
+  .license-key-notice-side {
+    flex-direction: row;
+    align-self: stretch;
+    justify-content: flex-start;
+  }
+}
+.license-key-notice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #2f54eb;
+  border: 1px solid #2f54eb;
+  color: #fff;
+  font-size: 19px;
+}
+/* 这两个类是**共用**的（指南卡的卡头也挂着），所以改色只包在 `.license-key-notice` 里，
+   别动裸类名——否则「如何注册并获取 API Key」那张卡的头会跟着一起变橙。 */
+.license-key-notice .license-key-notice-icon {
+  background: #fa8c16;
+  border-color: #fa8c16;
+}
+.license-key-notice .license-key-notice-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ad4e00;
+  margin-bottom: 8px;
+}
+.license-key-notice .license-key-notice-desc {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #262626;
+}
+.license-key-state {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.license-key-state.ok {
+  color: #389e0d;
+}
+.license-key-state.warn {
+  color: #d46b08;
+}
+/* ---------- 授权页「如何注册并获取 API Key」指南（平台网格 → 点开弹层看步骤） ---------- */
+.key-guide-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.key-guide-subtitle {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #8c8c8c;
+  margin-top: 2px;
+}
+.key-guide-body {
+  padding: 2px 0 4px;
+}
+.key-guide-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #595959;
+}
+.key-guide-note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #874d00;
+}
+/* 指南卡按地区分摞：一摞 = 小标题 + 一片平台网格。摞间留白明显大于摞内，才看得出是三摞。 */
+.key-guide-group + .key-guide-group {
+  margin-top: 18px;
+}
+.key-guide-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #595959;
+  margin-bottom: 8px;
+}
+/* 30 家摊成网格，一行 4 个。定死列数而不是 auto-fill：平台名长短差得远，auto-fill 会让每行
+   几家随窗口宽度跳变，同一张卡在不同机器上排版都不一样。 */
+.key-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+/* 「本地与自定义」只有 2 家，按 4 列排右边会空掉一半、像少了两张卡；这组单独给 2 列各占一半。
+   绑的是 PROVIDER_GROUPS 里的固定 id，不是碰巧——组名改了这里要跟着改。 */
+.key-guide-group-local .key-guide-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* 窗口窄到 4 列放不下名字时退回 2 列（桌面端窗口可以拖得很小） */
+@media (max-width: 900px) {
+  .key-guide-grid,
+  .key-guide-group-local .key-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* 每家平台一张卡：名字 + 「详情」「去申请」两个动作。卡本身不是交互元素，只负责外观与悬停反馈。 */
+.key-guide-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #eceef3;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.key-guide-chip:hover {
+  border-color: #a8c7fa;
+  background: #f7faff;
+  box-shadow: 0 2px 8px rgba(22, 119, 255, 0.08);
+}
+/* 「接入方法」做成药丸按钮：它是这张卡唯一的动作，淡蓝底 + 蓝字一眼看得出可点，
+   比灰色文字链接更像个按钮。悬停反过来变实心蓝，点下去有反馈。 */
+.key-guide-chip-method {
+  flex: none;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1677ff;
+  /* font: inherit 会把 font-size 一起重置，所以字号必须写在它后面 */
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.key-guide-chip-method:hover {
+  background: #1677ff;
+  color: #fff;
+}
+.key-guide-chip-method:focus-visible {
+  outline: 2px solid #91caff;
+  outline-offset: 2px;
+}
+/* 名字长到放不下就截断（原生 title 里能读全称），min-width:0 是让省略号生效的那一步 */
+.key-guide-chip-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #262626;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 没有 helpUrl 可去的地方（本地/自建）在原位说明「无需 Key」，不留一块空白 */
+.key-guide-chip-nokey {
+  flex: none;
+  font-size: 12px;
+  color: #8c8c8c;
+  white-space: nowrap;
+}
+/* ---------- 收银台：选择支付方式（每个在线通道一行） ---------- */
+/* 每行都是「点一下就用它付款」的动作，不是单选后再确认，所以做成整行可点的卡片行而不是 antd Button
+   ——Button 的内边距会把「图标 + 名称」和右侧金额一起往中间挤，贴不到抽屉两边。
+   图标位固定 32px 且**始终占位**（建单中换成转圈而不是把图标抽掉），行高才不会跳。 */
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid #e5e6eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #262626;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, box-shadow .18s;
+}
+.pay-option:hover:not(:disabled) {
+  border-color: #1677ff;
+  background: #f5faff;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, .08);
+}
+.pay-option:active:not(:disabled) {
+  background: #eaf3ff;
+}
+/* 建单中：整组不可再点（防连点重复建单），但**正在建的那一行保持高亮**——
+   跟着一起压灰的话用户会以为点击没生效，而实际上钱正在路上 */
+.pay-option:disabled {
+  cursor: default;
+  opacity: .5;
+}
+.pay-option.is-busy {
+  opacity: 1;
+  border-color: #1677ff;
+  background: #f5faff;
+}
+.pay-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 19px;
+  /* 没配图标的通道落这个灰底 + 通用信用卡字形；配了图标的走 .is-img 覆盖 */
+  background: #f2f3f5;
+  color: #3d4a5c;
+}
+.pay-option-icon.is-img {
+  background: #fff;
+}
+.pay-option-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.pay-option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pay-option-amount {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+/* ---------- 模型配置页（对话/识别双档并排） ---------- */
+.model-config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+  /* 两档卡片等高：并排时高度差看着像缺了一块。靠拉伸卡片外壳 + 让 body 吃掉剩余高度，
+     不能只拉外壳——那样内容还是缩在顶部、底下留一截空白 */
+  align-items: stretch;
+}
+.model-config-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.model-config-card > .ant-card-body {
+  flex: 1 1 auto;
+  /* 让卡内也能"把按钮顶到底部"（见 .model-config-actions）——三张卡等高，按钮就自然对齐 */
+  display: flex;
+  flex-direction: column;
+}
+/* 三张卡的说明长短不一（2~3 行），不占固定高度就会把下面的**字段整体推得参差不齐**。
+   这里按"最长那条约 3 行"留位：短的那张下方留白、长的那张正好放下，三张卡的字段行才对得上。
+   ⚠️ 用 em 不用 px：字号与行高一起缩放，改字号时不用回来改这个数 */
+.model-config-desc {
+  line-height: 1.5;
+  min-height: 4.5em;
+  margin-bottom: 14px;
+}
+/* 底部动作行（测试连接 / 保存 / 照抄）恒贴卡片底部：说明与提示长短不一也不会让按钮参差 */
+.model-config-actions {
+  margin-top: auto;
+}
+.model-config-field {
+  margin-bottom: 14px;
+}
+/* 卡片顶部提示条恒为单行：测试结果、已存状态、「配置不完整」都只占一行。
+   换行会把卡片顶高、并排的两张卡对不齐；被省略号截掉的部分走 title 悬停看全 */
+.model-config-card .ant-alert-content {
+  min-width: 0;
+}
+.model-config-card .model-config-alert-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-config-label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.pkg-card-price {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  color: #cf1322;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 18px 0 14px;
+}
+.pkg-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+/* 整卡禁用态（套餐未开通在线支付）：顶替按钮位置的一条居中止售条。
+   高度由组件按主题 controlHeight 给（见 PackageCardShell），这里只管外观：
+   虚线浅底圆角，读起来是「这个位置有东西但不可点」，而不是左下角孤零零一行小灰字 */
+.pkg-card-disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fafafa;
+  border: 1px dashed #e5e5e5;
+  color: #a6a6a6;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: center;
+}
+/* 说明行（积分卡：基础 + 赠送；授权卡：需自备 API Key 角标）：固定最小高度，无内容时也占着这一行，
+   两轨的售价因此落在同一垂直位置；基础淡化、赠送绿色胶囊 */
+.pkg-breakdown {
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.pkg-breakdown-base {
+  font-size: 12px;
+  color: #a6a6a6;
+  line-height: 1;
+}
+.pkg-breakdown-plus {
+  font-size: 12px;
+  color: #a6a6a6;
+  line-height: 1;
+}
+.pkg-breakdown-gift {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f6ffed;
+  color: #389e0d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* 工具条右端那一组（搜索 / 云端备份 / 新建项目）——原来是页头那张白卡里的，
+   2026-10-04 页头卡片删掉、动作并进工具条，类名跟着搬过来。 */
+.project-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* ---------- 项目列表页：固定视口内布局 —— 窗口不滚，仅 .project-list 内部出滚动条；页头/工具条/分页钉住，分页恒在底部 ---------- */
+.projects-page {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.projects-page > .project-toolbar,
+.projects-page > .projects-pager {
+  flex-shrink: 0;
+}
+/* 空态/加载/搜索无结果：占据剩余高度（区域过矮时可内部滚动）。
+   居中只留给**加载态**（转圈居中才是对的）；空态见下面那个修饰类。 */
+.projects-state {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+/* 空态（没有项目 / 搜不到）**靠上**放，不垂直居中——用户口径 2026-10-05：「红框部分要靠上些」。
+   居中的话，在 1039px 高的窗口里那块空态会被压到 y≈555（hero 结束才 ~250），中间白一大片。 */
+.projects-state--empty {
+  justify-content: flex-start;
+  padding-top: 72px;
+}
+
+/* ---------- 项目列表（单列行式：元信息单行右聚，多语言长度差异不折行错位，长文本截断标题/压缩标题区） ---------- */
+/* 列表外面这一层：**只为给批量操作条当地标**——条子是 `absolute`，得有个不跟着滚的祖先。
+   「撑满剩余高度」这件事现在由它在页面里担着（原来在 .project-list 上）。 */
+.project-list-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+.project-list {
+  /* 有界滚动容器：撑满剩余高度，内部滚动；也是 dnd-kit 识别到的滚动祖先（可靠路径，替代窗口滚动） */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* 行与行之间用分隔线，不再靠间距 */
+  width: 100%;
+  min-width: 0;
+  /* ↓ **整份列表是一张卡**（用户口径 2026-10-04）：外面这层白卡 + 圆角；
+     高度不用管——上面那套 flex 已经让它吃满剩余空间、内部滚动。
+     滚动条出现时的右侧空隙由 JS 补（见 .project-list 的 JS 同步）。 */
+  background: #fff;
+  border: 1px solid #eef0f5;
+  border-radius: 14px;
+  padding: 6px;
+}
+/* 末行底部留空：行滚到底时不被裁边，也避免与分页区粘连 */
+.project-list > .project-row:last-child {
+  margin-bottom: 4px;
+}
+/* 操作条浮着时给列表底部留出它的高度，别把最后一行压在条子底下 */
+.project-list.with-bar {
+  /* 操作条浮着时给它让位：条子是一张卡（高 54 = 36 + 上下内边距 16 + 描边 2），
+     底边距 36 ⇒ 它的顶在容器底往上 90px 处。留 100 免得压住最后一行。 */
+  padding-bottom: 100px;
+}
+/* 卡片底部那条批量操作条（点工具条的「批量处理」浮出）：
+   **水平居中、浮在底部**，三颗**并排一行**（用户口径）。
+   ⚠️ 三颗的样式是「工具箱预览区右下角那组浮钮」的副本（磨砂玻璃 / 胶囊 / 32 高）——
+      改那边记得一起改；区别只在这儿是横排、那边是竖排。 */
+/* 批量操作条：**一张纯白小卡**，三样控件平铺在里面（用户口径 2026-10-04：
+   「卡片大一点纯白色，要简洁大气」→「按钮统一成文本按钮样式」）。
+   壳只留一层——卡片给白底、描边、圆角与投影；里面三样什么都不带（无描边/无底色/无投影），
+   悬停时才浮出一层浅底。三样**一律文本样式**：连主操作也不做实心填充，
+   白卡里靠留白与字色分辨（红字那一样天然就跳出来）。 */
+.project-batch-bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 36px;
+  z-index: 6;
+  /* **三颗等宽**（用户口径 2026-10-04）：`grid-auto-columns: 1fr` 在"容器宽度由内容决定"
+     （`width: auto` 的绝对定位元素）时会**把所有 fr 轨道拉齐到最宽那颗**——不用写死 px，
+     换语言、改文案都不会再一宽一窄。flex 做不到这件事（`flex:1` 要么撑满要么按内容）。
+     `justify-items: stretch` 是默认值：三颗各自填满自己的格子，里面再各自居中。 */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid rgba(15, 26, 60, 0.06);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(15, 26, 60, 0.12), 0 2px 6px rgba(15, 26, 60, 0.05);
+}
+.project-batch-bar .ant-btn,
+.project-batch-bar .project-batch-check {
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: #26314a;
+  font-size: 14px;
+}
+.project-batch-bar .project-batch-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+/* 「删除本地」红字：**可用与否都保持红字**（只让透明度跟着禁用态走）。
+   ⚠️ 不显式列 :disabled 的话，同特异性下 antd 运行时注入的那条会把它压成灰的——
+   上一版就这么灰过一次（截图抓到的）。 */
+.project-batch-bar .ant-btn-dangerous,
+.project-batch-bar .ant-btn-dangerous:disabled,
+.project-batch-bar .ant-btn-dangerous[disabled] {
+  color: #cf1322;
+}
+/* 悬停/聚焦：浅底 + 主色字。**不可用的也有效果**（用户口径）——所以不加 :not(:disabled)，
+   反而把禁用态显式列出来，并让它回到不透明的亮态。 */
+.project-batch-bar .ant-btn:hover,
+.project-batch-bar .ant-btn:focus,
+.project-batch-bar .ant-btn:disabled:hover,
+.project-batch-bar .ant-btn[disabled]:hover,
+.project-batch-bar .project-batch-check:hover {
+  background: rgba(15, 26, 60, 0.05);
+  color: #1677ff;
+  opacity: 1;
+}
+.project-batch-bar .ant-btn-dangerous:hover,
+.project-batch-bar .ant-btn-dangerous:focus,
+.project-batch-bar .ant-btn-dangerous:disabled:hover,
+.project-batch-bar .ant-btn-dangerous[disabled]:hover {
+  background: rgba(255, 241, 240, 0.9);
+  color: #a8071a;
+  opacity: 1;
+}
+/* ⚠️ **不可用那一颗也要看得出来**（用户口径：「上传云端按钮也要受控」）：压暗一档，
+   形状与位置全留。选择器要比 antd 的 .ant-btn:disabled 多一层——antd v5 的样式是
+   运行时注入、排在项目 CSS 之后，同特异性下它赢。 */
+.project-batch-bar .ant-btn:disabled,
+.project-batch-bar .ant-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 工具条左端：标题 + 个数 */
+.project-toolbar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.88);
+}
+.projects-pager {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  /* 给右端那颗「云端备份」当地标（绝对定位 ⇒ 分页仍然居中，不被推歪） */
+  position: relative;
+}
+/* 云端备份：就排在分页前面（紧挨「第 N / M 页 · 共 X 个项目」那句），不用定位。
+   样式＝**浅蓝胶囊 + 主色字**（用户口径：「要和下方不冲突但要突出」）：
+   分页那些是白底方框，这颗用浅蓝底，一眼是「另一个动作」；又不至于抢成第二个主按钮。
+   ⚠️ 选择器带三层（`.projects-pager` + 类 + `.ant-btn`）：antd v5 的样式运行时注入、排在项目 CSS
+   之后，同特异性下它赢——两层压不住它。 */
+.projects-pager .projects-pager-cloud.ant-btn {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 12px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 999px;
+  background: #e6f4ff;
+  color: #1677ff;
+  font-weight: 500;
+}
+.projects-pager .projects-pager-cloud.ant-btn:hover,
+.projects-pager .projects-pager-cloud.ant-btn:focus {
+  background: #d6e8ff;
+  color: #0958d9;
+}
+.projects-pager .projects-pager-cloud.ant-btn:disabled {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.25);
+}
+.project-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /* 行**不再是卡**（卡里套卡很脏）：透明底 + 一条分隔线，悬停/选中只换底色 */
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f4f6fa;
+  border-radius: 8px;
+  padding: 13px 14px;
+  cursor: pointer;
+  /* 行是整行拖拽源：禁文本选择，避免按下拖动时浏览器先选中文字 */
+  user-select: none;
+  -webkit-user-select: none;
+  min-width: 0;
+  transition: background 0.2s ease;
+}
+.project-row:hover {
+  background: #f6faff;
+}
+/* 末行不画分隔线（卡片底边就是它的下沿）。
+   ⚠️ 不能用 `:last-child`：列表里那三行后面还有拖拽用的垫空哨兵 div，行不是最后一个子元素；
+   所以由 React 按序号给末行打 `is-last`。 */
+.project-row.is-last {
+  border-bottom: none;
+}
+.project-row:focus-visible {
+  outline: 2px solid #1677ff;
+  outline-offset: 2px;
+}
+.project-row-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #1677ff;
+  background: linear-gradient(135deg, #e6f4ff 0%, #d8eaff 100%);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.project-row:hover .project-row-icon {
+  color: #fff;
+  background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+}
+.project-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.project-row-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2329;
+  margin: 0;
+  line-height: 1.4;
+  /* 长项目名单行省略：不吃元信息区，保证各行动态对齐 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* 收缩贴合文本宽度（tooltip 锚点=可见文字而非整行空白区）；超宽时仍限到 100% 截断 */
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+}
+.project-row:hover .project-row-title {
+  color: #1677ff;
+}
+/* 元信息：三枚图标+文本右聚单行；文本弱化、图标三色区分（不再是整块彩色胶囊），云无备份灰显 */
+.project-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: 8px;
+}
+.project-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4e5969;
+  white-space: nowrap;
+  min-width: 0;
+}
+.project-meta-item .anticon {
+  font-size: 13px;
+}
+/* 三色区分（只上图标色）：文件=蓝 / 更新时间=绿 / 云备份=紫 */
+.project-meta-item.files .anticon {
+  color: #0958d9;
+}
+.project-meta-item.time .anticon {
+  color: #389e0d;
+}
+.project-meta-item.cloud .anticon {
+  color: #531dab;
+}
+/* 云备份无数据：整项（含图标）灰显，文案「未备份」 */
+.project-meta-item.cloud.none {
+  color: #8c8c8c;
+}
+.project-meta-item.cloud.none .anticon {
+  color: #bfbfbf;
+}
+.project-row-more {
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+/* 批量模式：行首勾选框（阻断指针/点击，不当拖源、不触发导航） */
+.project-row-check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+/* 批量模式选中行：浅蓝底 + 蓝框（比 hover 态更强，hover 时不回退） */
+.project-row.selected,
+.project-row.selected:hover {
+  background: #f0f7ff;
+}
+.project-row.selected .project-row-title,
+.project-row.selected:hover .project-row-title {
+  color: #1677ff;
+}
+
+/* ---------- 项目列表拖拽排序（整行按住拖动 + 恢复默认） ---------- */
+/* 顶部操作栏（常驻显示）：批量 全选/计数/备份/删除 + 恢复默认排序 + 批量开关。
+   仅启用态互斥：批量开关=选择态（行勾选 + 批量操作启用）；非选择态=拖拽排序 + 恢复默认可用。 */
+.project-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 32px;
+  /* 外面裹一张白卡（用户口径 2026-10-04）：与工具箱那条筛选带同一个样式 */
+  padding: 10px 20px 10px 16px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  /* 全选 与下方行 checkbox 同列：行内容左缘 = 行 border(1px) + padding-left(16px) = 17px，
+     这张卡也是 border(1px) + padding-left(16px) ⇒ 仍然对齐 */
+  margin: 0 0 16px;
+}
+.project-toolbar .project-toolbar-spacer {
+  flex: 1 1 auto;
+}
+.project-toolbar .project-toolbar-progress {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 40%;
+  font-size: 12px;
+}
+/* 拖拽中的被拖行本体：隐藏但保留占位高度（实时让位的空位基础；内容由 DragOverlay 幽灵跟随） */
+.project-row.is-sorting {
+  opacity: 0;
+}
+.project-list.dragging {
+  user-select: none;
+  cursor: grabbing;
+  /* 🔴 **不再藏滚动条**（用户口径：「不要隐藏滚动条」）：拖住瞬间列表从分页切片切成全量 ⇒
+     必产生内部滚动，原先靠 `scrollbar-width: none` 连那条滚动条占的宽度一起藏掉，
+     免得「拖一下就弹滚动条/右缘抖动」。现在换成 `scrollbar-gutter: stable` ——
+     **宽度照样不跳**（那 8px 一直留着），而滚动条本身照常看得见。
+     ⚠️ 别把 `scrollbar-width` 写回来：那会把系统滚动条整条藏掉（这一版要的就是它）。 */
+  scrollbar-gutter: stable;
+}
+/* 拖拽幽灵（DragOverlay 内）：与源行同构，抬升阴影以区分 */
+.project-row-ghost {
+  box-sizing: border-box;
+  width: 100%;
+  cursor: grabbing;
+  border-color: #91caff;
+  box-shadow: 0 12px 32px rgba(30, 55, 100, 0.2), 0 3px 10px rgba(15, 23, 42, 0.1);
+}
+
+/* ---------- 项目页顶部深蓝工具条（全宽，品牌主视觉） ---------- */
+.project-nav-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 14px 20px;
+  background: #1e40af;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(15, 30, 70, 0.28);
+}
+/* 工具条内文字/按钮一律白字（覆盖 antd 默认深色） */
+.project-nav-card .ant-typography {
+  color: #fff;
+}
+.project-nav-card .ant-btn {
+  color: rgba(255, 255, 255, 0.92);
+}
+.project-nav-card .ant-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+/* 页头标题区（项目名 + 下拉 + 元信息同一行） */
+.project-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.project-nav-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+.project-nav-meta .anticon {
+  font-size: 12px;
+}
+.project-nav-meta-dot {
+  color: rgba(255, 255, 255, 0.38);
+}
+/* 三个面板切换按钮：深底半透明白胶囊，激活翻转为白底深蓝字 */
+.project-nav-card .panel-toggle-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+.project-nav-card .panel-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+.project-nav-card .panel-toggle-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+/* ---------- 工作台（左文件栏 + 右工作区，全出血贴边） ---------- */
+.workbench {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #fff;
+}
+.file-panel {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  /* 左文件栏浅灰底：与白色内容区分层 */
+  background: #e9edf4;
+}
+.file-panel-head {
+  margin: 12px 12px 0;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.file-list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin: 12px 12px 0;
+  /* 🔴 **右边不留内边距**（用户口径 2026-10-08：「目录树滚动条要贴边，当前有间距」）：
+     滚动条是画在滚动容器**内部**的，容器右边留 6px ⇒ 滚动条离卡片边就有 6px ✗。
+     行自己的左右退进（`.file-tree-node { padding: 0 8px }`）不受影响，文字不会被顶到边上。
+     左边那 6px 留着：它管的是整列内容离卡片边的距离，与滚动条无关。
+     🔴 **上下也不留**（用户口径 2026-10-08：「目录树滚动条顶部还有间距」）：滚动条长在滚动容器的
+     **内边距框**上，容器上边留 2px、下边留 6px ⇒ 滚动条两头各缩进去一截。那两处的"呼吸"由
+     **首末行的外边距**给（`.ant-tree-treenode:first-child { margin-top: 15px }` / `:last-child { margin-bottom: 13px }`），
+     与内边距是两回事，删掉内边距不会让首末行贴边。 */
+  padding: 0 0 0 6px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+}
+/* ---------- antd Tree 文件面板节点 ---------- */
+.file-list .ant-tree {
+  background: transparent;
+  font-size: 13px;
+}
+/* 行上下等距：中间行距 = 文件行 44(或文件夹行 30) + 2(上) + 2(下)；
+   顶部首节点多 15px、底部末节点多 13px（那两条要的是整棵树的呼吸，与行高无关）。
+   ⚠️ 从前这里钉着「`itemHeight` 需取最大行距 62（虚拟滚动按此估算，避免截断）」——
+   **那条已经作废**：虚拟滚动整个关掉了（见 `ProjectPage` 的 `<Tree virtual={false}>`），
+   rc-tree 的 `itemHeight` 只收数字、逼得文件夹行也占 44px。现在每种行各用各的高度。
+   ⚠️ 行高 2026-10-07 从 24 提到 40、再提到 **44**（文件行改成两行；44 = 4 + 18 + 18 + 4，上下各留 4px，
+   免得 hover 底色块顶边贴着复选框），下面那三个数都跟着变过。 */
+.file-list .ant-tree-treenode {
+  /* 行与行之间 2px（原来 3）：行高分开之后外边距也收一档（用户口径：「文件夹之间的间距太大了」） */
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+/* 🔴🔴 **整棵树的上下呼吸挂在「滚动内容」自己身上，不挂在首/末行的外边距上**
+   （2026-10-09，用户口径：「折叠展开文件夹的时候滚动条会闪现几次」——真机抓到根因）。
+   原来这两截是 `.ant-tree-treenode:first-child { margin-top: 15px }` /
+   `:last-child { margin-bottom: 13px }`：**首/末行是会换人的** —— 展开一个文件夹时，新行插到
+   末尾（或在中间撑开），那个 13px 的下外边距就从这一行跳到另一行：整棵树的**内容高度**在运动的
+   那几帧里先掉 9~13px 再涨回去（真机逐帧量到的序列：`572 → 563 → 564 → 598 → …`，收起来时
+   `… → 565 → 563 → 572`）。
+   屏幕上的后果有两个、且**与树高够不够无关**：① 滚动条滑块的长度/位置跟着一跳一跳（就是那几次
+   「闪现」）；② 真滚起来时 `scrollTop` 会被这次高度变化带着挪 9px。
+   ⇒ 改成 `.ant-tree-list-holder-inner` 自己的 `padding`：它是**滚动内容那一层**，上下那两截
+   与「现在谁是首/末行」再无关系，翻身时一个像素都不动。
+   （与 `.pf-scroll` 那条同一个教训：滚动容器自己的内边距**不占滚动条的位置**、也不会随内容换人
+   而变，所以「缝隙」要挂在它身上。） */
+.file-list .ant-tree-list-holder-inner {
+  padding-top: 15px;
+  padding-bottom: 13px;
+}
+/* 🔴 **给目录树的滚动条留一条常驻的槽**（用户口径 2026-10-09：「左侧目录树展开文件右侧滚动条会
+   闪动」）。这一栏用的是**系统那套**滚动条（宽、占位，见文件开头那段）—— 它一出现就把可滚区挤窄
+   17px，一消失又还回来：树长到视图那么高时（展开一个文件夹、或翻开一份文件后自动滚到它那儿），
+   滚动条会在那一两帧里**亮一下又灭**，整片行跟着横着抖一下。真机量到过这一帧：`clientWidth`
+   268 → **251**、`scrollHeight` 恰好比 `clientHeight` 多 2px。
+   `scrollbar-gutter: stable` 把那 17px **恒留**下来：有滚动条时它被滚动条占着（与从前逐像素相同），
+   没有时是一条**卡片内的白槽**（卡片自己是白底、边线不动，所以看得见的差别只有行的 hover 底色
+   早 17px 收住）。
+   ⚠️ 与 `.pf-scroll`（iCook 那份）那条**刻意相反**：那边是「没有滚动条时把 17px 还回来」，
+   因为那里窄下来的是**卡片本身**（边线会跟着挪，看得出「白白窄一条」）；这里窄的只是**行**。 */
+.file-list .ant-tree-list-holder {
+  scrollbar-gutter: stable;
+}
+.file-list .ant-tree-node-content-wrapper {
+  position: relative;
+  /* ⚠️ 这里原来钉着 `min-height: 44px`（全树统一 44px 那会儿的遗留）。行高分开之后它成了
+     **天花板**：文件夹行本身已经压到 30px，可这一层仍把整行撑到 44 ⇒ 里外白改一场
+     （外层 flex 的 `align-items: flex-start` 拦不住 `min-height`）。现在不钉了 ——
+     高度由里面那层 `.file-tree-node`（文件夹 30 / 文件 44）说了算。
+     行高仍不能沿用 antd 的 24px：两行内容会被压进一行。 */
+  min-height: 0;
+  line-height: normal;
+  padding: 0 4px;
+  flex: 1;
+  min-width: 0;
+  /* **把箭头和复选框之间那道缝收干**（用户口径 2026-10-04：「折叠箭头与右侧复选框太远」→「距离再小些」）。
+     缝的构成量过：图标右缘→复选框 17px = 5px 空白余量 + 4px 本内边距 + 8px 行内退进。
+     后 8px 是落点框的落脚地，动不得；前 9px 全是白站的地方，全部收掉：
+       - 左内边距 4px → 0
+       - 再 `margin-left: -10px` 把整块往左拉，落成图标右缘外 3px
+     量出来的约束：折叠箭头的**图标只有 10px 宽**（switcher 框 27px 里大半是空白、且没有任何
+     hover 背景），所以内容块只要不压到图标本体就行 —— 压到了点箭头会变成打开文件。
+     挂在 wrapper 上而不是缩窄箭头：wrapper 是 flex:1，负 margin 只让它起点提前、右边缘不动；
+     缩窄箭头会把图标本身带着挪（图标居中），算下来缝一点不变。 */
+  padding: 0 4px 0 0;
+  margin-left: -10px;
+}
+/* antd 用 inline span 包 titleRender，需参与收缩否则长文件名撑出横向滚动条 */
+.file-list .ant-tree-node-content-wrapper .ant-tree-title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  /* `overflow:hidden` 的裁剪盒 = padding 盒。落点框比行本身高 6px（见 `.file-drop-row`），
+     这里把裁剪盒上下各放宽 3px，那 6px 才画得出来。padding 与 margin 一加一减，
+     **行距和内容位置都不动**。纵向不会被别的祖先再裁（wrapper / treenode 都是 visible）。 */
+  padding: 3px 0;
+  margin: -3px 0;
+}
+.file-tree-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* 🔴 **文件夹行（一行内容）= 30px**（用户口径：「文件夹之间的间距太大了，要全盘考虑各种状态」）。
+     以前全树**统一 44px** —— 虚拟滚动只认一个 `itemHeight` 数字，单行的文件夹行于是上下各空 13px。
+     现在虚拟滚动**关掉了**（见 `ProjectPage` 的 `<Tree virtual={false}>`），每种行各用各的高度：
+     · 文件夹行 / 空文件夹行 = **30**（一行字 + 上下各 6）
+     · 文件行 = **44**（两行字，见 `.file-tree-node-file`）
+     ⚠️ 这三处要一起看：`.file-list .ant-tree-treenode` 的外边距、这两条高度、`.file-drop-row`
+     （落点**不许改几何** —— 它只加底色与线框）。 */
+  min-height: 30px;
+  height: 30px;
+  width: 100%;
+  /* 左右退进 8px：**不是为了好看见，是落点框没地方画**。
+     落点框只能画在行框上（`inset` box-shadow），而行框左边缘原来就是复选框的左边缘，
+     框线只能紧贴复选框（实测间距 0px）。想让框线退到复选框左边，就得让内容本身退进去。
+     ⚠️ 必须**所有行一起退**、不能只给高亮那行加：只加一行的话，拖动时那一行会横着跳 8px。
+     左边那 2px 会被框线占掉，所以实际留出的空当是 6px —— 正好和行内图标间距同一个节奏。 */
+  padding: 0 8px;
+  cursor: pointer;
+  /* 不能 overflow hidden：会裁掉拖拽插入线的左端/上下延伸 */
+}
+/* **文件行（两行）**：顶对齐 + 上下各留 2px，让左侧那颗类型图标与**第一行**同一个 top
+   （用户口径 2026-10-07：「第一行顶部和图标要对齐」）。
+   注意三件事一起才成立：① 本行 `align-items: flex-start`；② 行内那个两列 span 不设
+   `justify-content: center`（它会把第一行推下去）；③ 两行各 18px 行高、不额外加 gap，
+   `2 + 18 + 18 + 2 = 40` **上下留白正好相等**——第二行因此与第一行同节奏，整行读起来是匀的。
+   分组行**不吃这条**：它只有一行内容，居中才不出「上吊」的怪相。 */
+.file-tree-node-file {
+  align-items: flex-start;
+  /* 两行：名字一行、基本信息一行（2026-10-07 用户口径）⇒ **高度是它自己那一份**（44px），
+     不吃 `.file-tree-node` 上那个给文件夹行的 30px。 */
+  min-height: 44px;
+  height: 44px;
+  /* 上下各留 4px（行高 44 = 4 + 18 + 18 + 4）：原来只留 2px，hover/选中的底色块顶边
+     几乎贴着复选框（用户口径 2026-10-07：「底色块顶部与复选框贴太近了」）。 */
+  padding: 4px 8px;
+  /* ⋮ 是**绝对定位**的（见下一条），所以这里要立个定位上下文 */
+  position: relative;
+}
+/* 🔴 **文件行的对齐口径（用户口径）：「文件类型（图标）还是顶部对齐，复选框和文件图标水平要对齐」**
+   —— 所以这一行**什么都不加**：行是 `align-items: flex-start`，复选框（18px）与类型图标（18px）
+   顶边同一条（实测都是 t=215 ⇒ 中心 224）✓，与第一行文字同一个 top。
+   ⚠️ 我先前在这儿加过 `align-self: center`（想让复选框跟折叠箭头对齐）—— 那是**量错了对象**：
+   文件行里根本没有折叠箭头（叶子节点那个槽是空的），歪的是**文件夹行**箭头的**字形**，
+   修在 `.file-list .ant-tree-switcher`（见下面那条）。加了这一条反而把复选框从图标上挪开了 9px。 */
+/* 🔴 **折叠箭头要对齐的是「字形」，不是「盒子」**（用户口径：「是折叠图标，只有文件夹类型左侧才有
+   折叠图标，把这个和复选框水平对齐」）：`.ant-tree-switcher` 的盒子确实是整行高（44）、
+   量盒子中心也是 433 —— 但它是 `display:block` + `line-height:27px`，里面那颗 caret 因此贴着
+   **顶部**：实测**字形**中心 425 vs 复选框 433，**差 8px**。量盒子中心永远量不出这个。
+   改成 flex 居中，字形才真落在行的中线上。⚠️ 只挑**文件树**这一棵（`.file-list`）——
+   选择器弹窗里那棵树没有这个问题，别顺手一起改。 */
+.file-list .ant-tree-switcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 文件行的 ⋮（更多）：**落在第一行那条横带**上、右端与第二行那颗云端徽标**同一条右轴**
+   （用户口径 2026-10-07：「是垂直方向对齐，但是按钮位置一个在第一行，一个在第二行」）。
+   各占一行、右端对齐——这样两颗既不重叠，又共用同一条右轴。
+   * `position: absolute` 是必须的：留在文档流里它自己占一列，第二行那颗徽标就被挤到它左边，
+     两颗的右缘再也对不齐（我先前试过「同在第二行并排」，那是把「垂直方向」理解反了）。
+   * `right: 8px` = 行的右内边距 ⇒ 与第二行内容右缘同一条；
+   * `top: 2px` = 行的上内边距 ⇒ 正好是第一行那条横带；
+   * `height: 18px` = 第一行的高度，让按钮本体也只占那一条（不跨到第二行去）。
+   ⚠️ 选择器写两个类（`.file-tree-node.file-tree-node-file`）是**故意**的：上面
+   `.file-tree-node .ant-btn` 把高度钉成 24px 也带 `!important`，两条**特异度相同**时靠源码顺序
+   决胜负——而本块排在它**前面**，照原样写就是 24px 赢（实测按钮仍是 24px 高、与第二行那颗叠 3px）。
+   多挂一个类把特异度抬到 3，就与顺序无关了。 */
+.file-tree-node.file-tree-node-file .file-del {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  /* 盒宽固定 16px、去掉内边距、图标靠盒**右**缘：与第二行那颗云端徽标同一条右轴
+     ——不是盒子的右缘对齐，是**字形**对齐（见下一条）。 */
+  width: 16px;
+  min-width: 16px;
+  padding: 0;
+  /* ⚠️ 边框必须去掉：antd 的按钮带 1px 透明边框，内容盒被它内缩 1px，
+     于是即使 `justify-content: flex-end`，图标右缘也比盒子右缘少 1px（实测 268 vs 269）。 */
+  border: 0;
+  justify-content: flex-end;
+  height: 18px !important;
+}
+/* 🔴 **两颗图标必须同款**（用户口径 2026-10-07：「没有对齐，你把两个图标样式改成一样」）。
+   改之前它们根本不是一样的东西：云端是一颗裸 `<CloudOutlined>`（12px），
+   ⋮ 是 antd 小按钮里的图标（**14px，且按钮左右各 7px 内边距**）——
+   于是两个盒子右缘都是 269，**字形**却差了七八像素，看着就是没对齐。
+   现在两处都从这里取字号（云端那边的 inline `fontSize` 已删掉，免得两处各写一遍又漂）。 */
+.file-tree-node-file .file-del .anticon,
+.file-tree-node-file .file-tree-cloud {
+  font-size: 12px;
+  line-height: 1;
+}
+/* hover 到那颗 ⋮ 时，云端徽标让位（用户口径 2026-10-07：「hover 到下拉菜单按钮要隐藏云端备份图标」）。
+   ⚠️ 得用 `:has()`：两颗**不在同一棵子树里**（⋮ 是内容列的兄弟，云端在内容列的第二行），
+   后代选择器串不起来。WebView2 是 Chromium，`:has()` 可用。
+   ⚠️ 仍用 `visibility` 而不是 `opacity`：未备份那枚徽标带**行内** `opacity: .75`，
+   行内样式压过样式表，`opacity: 0` 落不下去。 */
+.file-tree-node-file:has(.file-del:hover) .file-tree-cloud {
+  visibility: hidden;
+}
+/* 名字**不许钻到 ⋮ 底下**（用户口径：「名称不能超过下拉菜单的按钮，当前有重叠了」）。
+   ⋮ 绝对定位后不再占布局位，所以得由第一行自己把那一格让出来：
+   它宽 27（`right: 8` ⇒ 占 [行右 − 35, 行右 − 8]），加 5px 呼吸 ⇒ 名字补 32px 的右内边距。
+   ⚠️ 只补在**第一行**：第二行那颗云端徽标是刻意贴右缘的，给了就白留一块。 */
+.file-tree-node-file .file-tree-name {
+  padding-right: 32px;
+}
+/* 第二行：基本信息（左）+ 云同步徽标（右）。
+   左端与第一行的名字同一条左轴；徽标靠右是**它自己的 `margin-left: auto`**，不插撑杆节点。 */
+.file-tree-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  line-height: 18px;
+}
+/* 复选框要与**第一行**齐平（用户口径 2026-10-07：「第一行要和左侧复选框齐平，相当于之前的一样式，
+   只是添加了第二行」）。实测：antd 的 `.ant-checkbox-wrapper` 是 22px 行高（14px × 1.5715），
+   里面那颗 18px 的框在它里头垂直居中 ⇒ 整体比第一行低 **2px**。
+   把 wrapper 的行高压到 18px，框就撑满它，于是复选框、类型图标、文件名**同占第一行那一条 18px**。 */
+.file-tree-node-file > .ant-checkbox-wrapper {
+  line-height: 18px;
+}
+/* 基本信息要能被压（不然长文案会把右边的徽标顶出去），压了就省略号 */
+.file-tree-sub .file-tree-meta {
+  min-width: 0;
+}
+/* 行内下拉按钮压到 24px，保证行高与 antd titleHeight 一致（插入线靠行间距显示） */
+.file-tree-node .ant-btn {
+  height: 24px !important;
+}
+/* rc-tree 自带的拖拽图标遮挡落点，隐藏（整行可拖） */
+.ant-tree-draggable-icon {
+  display: none !important;
+}
+/* 空文件夹占位行：与文件夹行同高（30），一行字垂直居中 */
+.file-tree-empty {
+  color: #c0c4cc;
+  font-size: 12px;
+  padding: 0 8px;
+  min-height: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+}
+.file-tree-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1f2329;
+  font-size: 13px;
+  line-height: 18px;
+}
+.file-tree-meta {
+  color: #86909c;
+  font-size: 12px;
+  white-space: nowrap;
+  /* 与名字行同为 18px：两行同节奏，上下的留白才量得齐（见 `.file-tree-node-file` 那段） */
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-tree-count {
+  font-weight: 400;
+  color: #86909c;
+  font-size: 12px;
+}
+.file-tree-node .file-del,
+.file-tree-node .file-group-more {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.file-tree-node:hover .file-del,
+.file-tree-node:hover .file-group-more {
+  opacity: 1;
+}
+/* 非选中行 hover 轻灰底（配合侧栏浅色底的可点感；选中行保持蓝底不覆盖） */
+.ant-tree-treenode:not(.ant-tree-treenode-selected):hover .file-tree-node {
+  background: #eef2f7;
+  border-radius: 6px;
+}
+/* 树节点选中态更醒目：整行浅蓝底 + 名称加粗变蓝（覆盖 antd 默认浅淡选中） */
+.ant-tree-treenode-selected .file-tree-node {
+  background: #e6f1ff;
+  border-radius: 6px;
+}
+.ant-tree-treenode-selected .file-tree-name {
+  color: #1677ff;
+  font-weight: 600;
+}
+/* ---------- 从资源管理器拖文件进来：落点标识 ---------- */
+/* 要点亮的是"**真正会接到文件**的那一行"：
+   - 指在分组行上 → 就是它自己；
+   - 指在文件行上 → 是它所在的那个**文件夹行**（文件进的是那个文件夹，不是文件旁边）；
+   - 指在空文件夹占位行上 → 是占位行自己（它就是那个文件夹）。
+   所以落点标识和文件实际去的地方永远同一个来源（`resolveOsDrop`）。
+   类挂在外层 `display:contents` 的壳上，靠后代选择器点亮行内那层 div —— 分支不用各改一遍。
+   `!important` 是必需的：行本身的 hover 底（`.ant-tree-treenode:hover .file-tree-node`）
+   特异度比这里高，不加就被 hover 的浅灰盖掉，拖动过程中反而看不见落点。 */
+.file-drop-row .file-tree-node,
+.file-drop-row .file-tree-empty {
+  /* 底色 + 线框都加重一档：原来那版太淡，扫一眼看不出来是"落点"（2026-10-04 用户口径「整体效果都要调整」）。
+     左侧那口气来自 `.file-tree-node` 自己的 8px 内边距，这里不用再动——
+     ⚠️ 曾经的写法是 `margin-left:-6px + width:calc(100%+6px)` 把框往外扩，
+     量着是"外扩 6px"，**屏幕上一像素没变**：外层 `.ant-tree-title` 带 `overflow:hidden`
+     （防长文件名撑出横向滚动条那条），而它正好起于复选框左边缘，外扩那截全被裁掉了。 */
+  background: #cfe4ff !important;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #1677ff;
+  /* 🔴 **行一格不动，只加边框**（用户口径：「拖文件到目录树的时候文件夹整体偏移了，
+     应该要保持原位只是加了边框显示」）。
+     这里原来还有 `height:30px; min-height:30px; margin-top:-3px; margin-bottom:-3px` ——
+     那是行还是 **24px** 那会儿写的（想让框内的上下留白多一点）。2026-10-07 行变成 **44px**（两行）之后
+     这条就**反过来**了：实测套上落点类，文件夹行**从 44 压成 30、整体上移 3px**（t 411→408）——
+     拖过去的那一行自己跳一下、它下面的行也跟着窜。
+     `inset` 的线画在盒**内侧**，不占布局 ⇒ 只留底色与线框，几何一个像素都不变。 */
+}
+.file-drop-row .file-tree-name,
+.file-drop-row .file-tree-meta,
+.file-drop-row .file-tree-count {
+  color: #0958d9;
+  font-weight: 600;
+}
+/* 落点标签（"添加到「某目录」"）——由 portal 挂到 body，`position:fixed` 才不会被面板裁掉。
+   **钉在树上沿正中、骑在边框上**，不跟指针：跟指针时正好落进 Windows 拖拽角标（"复制"那个）的地盘，
+   被它盖掉一半（2026-10-04 截图实录）。钉在上沿还顺带解决了另一个问题——标签不再压住任何一行。
+   `translateX(-50%)` 是居中用的，所以定位只写 left/top。 */
+.os-drop-chip {
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 3000;
+  pointer-events: none; /* 绝不挡住 elementFromPoint 的命中测试 */
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1677ff;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(9, 88, 217, 0.28);
+}
+.move-target-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1f2329;
+  transition: background 0.15s;
+}
+.move-target-item:hover {
+  background: #f7f9fc;
+}
+.move-target-item.selected {
+  background: #eaf2ff;
+  color: #1677ff;
+}
+/* 移动弹窗 footer 左侧「根目录」行：紧凑、随 footer 纵向居中 */
+.move-target-item.move-root-in-footer {
+  padding: 4px 8px;
+}
+/* 移动分组时「根目录」不可选（移到根=原地 no-op） */
+.move-target-item.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.move-target-item.disabled:hover {
+  background: transparent;
+}
+.file-panel-foot {
+  margin: 12px 12px 12px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  /* **装不下就换行**（用户口径 2026-10-02：「要不改两行，不要你平衡美观」）：
+     选中多个文件时这一条要塞「已选 N 项 + 删除 + 加入对话 + 上传」，窄窗口/多位数就挤爆。
+     换行比"把动作收进下拉"更少动交互——按钮还在原地，只是掉到第二行。
+     ⚠️ 换行的**单位是"组"不是"个"**：裸着一排按钮直接 wrap 会把动作切散
+     （真机复现：「删除」留上一行、「加入对话/上传」掉下一行，右侧云图标还被甩到第二行末尾），
+     所以下面按"动作组 / 右侧组"两块来排。 */
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+/* **选中后的动作区**（删除 / 上传 / 加入对话）——用户口径 2026-10-02：放在**目录树下方**、
+   底栏之上，**三个按钮居中显示**。刻意**不做成卡片**（上下已有搜索栏与底栏两张卡，再来一张太重），
+   只是一排文字按钮，有勾选才出现。 */
+.file-panel-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 12px 0;
+  margin-bottom: -6px;
+  flex-wrap: wrap;
+}
+/* 右侧组：**靠右**。用 `margin-left: auto` 而不是一个 `flex:1` 占位符——
+   占位符在换行那一行会把后面的东西一路甩到下一行末尾（真机就是那么难看的）。 */
+.file-panel-foot-side {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+/* 中间预览区：独立白卡片，与左右面板卡片同款；白色工作台上靠边框/投影可见 12px 上下间隙 */
+.preview-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* 与左右面板同款浅灰底：中间区不再是整体白卡片，标题/内容各自是独立白卡片，轮廓清晰 */
+  background: #e9edf4;
+}
+/* 预览区空态：无打开文件时的占位（logo + 一行提示，替代 antd Empty 默认插画）。
+   logo 走「印在背景上」的路子：不放圆角底、不加阴影，靠正片叠底把蓝墨吃进下方浅灰底 */
+.preview-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 0;
+  padding: 20px 16px;
+  /* 说明写进这块空页之后它**真的会有内容**：面板矮（窗口小 + 两边栏都开着）时得能滚。
+     `safe` 是给"内容比容器还高"那种情况的 —— 不带它的话 flex 居中会把超出部分顶到
+     滚动区上方，**滚不回去**（顶上那截永远看不见）。认不得 safe 的浏览器自动退回上一行。 */
+  justify-content: safe center;
+  overflow-y: auto;
+}
+/* ---------- 空页上的说明：怎么把文件加进 AI 面板的文件列表 ----------
+   2026-10-04 用户口径「整体样式还是不直观，不易理解」之后重做：
+   原来五张一模一样的卡并排、每张都要读完才知道"去哪儿"；现在**按"在哪儿"分两栏**，
+   左边一栏＝左侧目录树、右边一栏＝右侧 AI 面板，**跟着屏幕上二者的左右关系排**。
+   栏头写的就是界面上那个词，所以"去哪儿找"由版式本身回答，剩下的字只解释"怎么放进去"。 */
+.add-ways {
+  width: 100%;
+  max-width: 620px;
+  margin-top: 4px;
+}
+/* 两段（"加进项目" / "加进 AI 列表"）之间比段内松一档，一眼能看出是两件事 */
+.add-ways + .add-ways {
+  margin-top: 14px;
+}
+/* 第一段上面（＝那句"从左侧选择文件预览"底下）再松一档（用户口径 2026-10-04：
+   「电脑里的文件拖拽加入左侧目录树 距离上方大点，当前太近了」）。
+   比两段之间还大一点是有意的：那是"标题区结束、说明开始"的分界，读起来才像分块。 */
+.preview-empty-hint + .add-ways {
+  margin-top: 22px;
+}
+.add-ways-title {
+  /* 标题与后面那句小字**排成一行**（用户口径 2026-10-04：「不要两行」）。
+     用 flex + baseline 对齐：小字比标题矮一档，靠基线对齐才不会看着是飘的。 */
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* 标题和下面那张卡之间留出空当（用户口径：「和下方卡片要有间距」） */
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2329;
+  text-align: center;
+}
+/* 🔴 **两栏那套 CSS 随「加入对话」一起退休**（2026-10-17）：那张说明卡从「左栏＝目录树 /
+   右栏＝AI 面板」的等高网格改成**一张通栏卡**（左边只剩一条方法，两栏撑开就是一整片留白）。
+   删掉的是 `.add-ways-cols`、它的 subgrid 那条、以及栏头 `.add-way-col-head`；
+   卡本身（`.add-way-col`）与行（`.add-way-row`）照旧 —— 上面「拖到目录树上」那张也在用。 */
+.add-way-col {
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.add-way-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+}
+/* 行与行之间用虚线：和栏头那条实线分开，一眼能数出这栏里有几种 */
+.add-way-row + .add-way-row {
+  border-top: 1px dashed #f0f2f5;
+}
+.add-way-ico {
+  color: #1677ff;
+  font-size: 12px;
+  flex: none;
+  /* **和第一行文字垂直对齐**（用户口径 2026-10-04：「图标都偏大，没有和文本垂直对齐」）。
+     行里是 `align-items: flex-start`，图标盒子高多少就直接顶在行首；原来给的是
+     `line-height: 19px`，和标题那行的 18px 差一档，于是图标的中线比文字中线上偏 0.5px，
+     再加上 14px 的字号，看着就是"浮在文字左上角"。
+     改成：盒子高**正好等于第一行行高**（18px）＋ 内部居中 —— 两者中线就都在离顶 9px 处。
+     （`vertical-align` 在这儿不起作用：图标是 flex item，不是行内盒。） */
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+}
+.add-way-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+/* 界面上那个**原字**：加粗变色但不上底色 —— 它要在两栏里当行首，太抢眼反而盖住栏头 */
+.add-way-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0958d9;
+  line-height: 18px;
+}
+.add-way-desc {
+  font-size: 12px;
+  color: #86909c;
+  line-height: 17px;
+}
+.preview-empty-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  /* 正片叠底 = 墨渗进纸面（图案与底色相乘，而非浮在上面），再压低浓度当背景印记 */
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+  /* 源图自带约 14% 的透明下边距：抵消掉，否则「图标—文字」的光学间距被撑大一圈。
+     这个量随显示尺寸走（168px 时抵 12px），跟着缩到 96 就同步缩到 7px，视觉间距才不变 */
+  margin-bottom: -7px;
+  user-select: none;
+}
+.preview-empty-hint {
+  /* 居中（用户口径 2026-10-04：「上面的文本要居中」）：它一句就占两行，
+     `align-items: center` 只把**这一块**居中，块里的文字仍是左对齐，两行看着是歪的。 */
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  /* 冷调灰（与背景同色系，不用 antd secondary 的中性灰——它在蓝底上显脏），
+     同时压深到 3.5:1 上下：上面那枚淡墨印记已经抢眼，这行字再虚就看不清了 */
+  color: #6f7a90;
+}
+/* 预览区内部：标题独立卡片（左标题右工具）+ 内容区，与左右面板同款卡片风格；
+   外层 .preview-card 提供白底边框，这里只负责纵向排布与标题卡片 */
+.preview-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* 自身灰底：全屏时（top-layer 脱离外层卡片）不露黑/白底 */
+  background: #e9edf4;
+}
+.preview-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  /* 侧边距归 0：左右间距由相邻面板卡片 margin / 面板 padding 承担，
+     避免三栏并列时卡片各自 12px 边距叠加成 24px（双倍） */
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+}
+/* 桌面端「无边框窗口全屏」：窗口由 Rust 铺满整块显示器（见 lib/fullscreen.ts / src-tauri/src/fullscreen.rs），
+   页面里由这个类把目标铺满视口。与 `:fullscreen` 的差别是**不进 top-layer**，所以位置、尺寸、层级、
+   底色都得自己写；z-index 压过 antd 弹层（1000）与页面上的一切。
+   下面凡是 `:fullscreen` 的配套规则，都成对带上这一类名。 */
+.sp-app-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 2147483000 !important;
+}
+/* 全屏（top-layer 脱离面板流，无邻居提供间距）：恢复 12px 侧边距保持卡片观感 */
+.preview-area:fullscreen .preview-head,
+.preview-area.sp-app-fullscreen .preview-head {
+  margin: 12px 12px 0;
+}
+.preview-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-title-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2d3d;
+}
+.preview-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* 侧边距归 0：同 .preview-head，避免三栏并列时与邻居卡片边距叠加成双倍；
+     间距由相邻面板卡片 margin / 面板 padding 提供 */
+  margin: 12px 0 12px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+  overflow: hidden;
+  /* 相对定位：让加载遮罩（.logo-loading--overlay，absolute inset:0）圈在卡片内，而非覆盖整个预览区
+     否则 loading 白屏无卡片 12px margin、还会盖住标题卡 */
+  position: relative;
+}
+/* 全屏：恢复 12px 侧边距 */
+.preview-area:fullscreen .preview-body,
+.preview-area.sp-app-fullscreen .preview-body {
+  margin: 12px;
+}
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.preview-toolbar-pct {
+  min-width: 42px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.preview-toolbar-page {
+  min-width: 46px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* 产物里那颗全屏按钮全屏的是**承载它的 iframe**（见 useArtifactFullscreen）：iframe 上带着内联的
+   height（= 文档内容高，为的是让外层滚而不是它内部滚），全屏时要让给屏幕高。不写这条，`:fullscreen`
+   的 UA 样式会被内联样式压住——产物在全屏里只占原来那么高，上面留一大片黑。 */
+iframe:fullscreen,
+iframe.sp-app-fullscreen {
+  width: 100%;
+  height: 100% !important;
+}
+/* 真实预览：Excel/WPS 悬浮按钮（预览区右下角、工作表标签栏上方；水平并排；每按钮 = 左图标右文案、同宽高、圆角发光） */
+.preview-real-open {
+  position: absolute;
+  right: 40px; /* 距右 20+20 */
+  bottom: 68px; /* 距底 48+20，仍高于 .sheet-tabs(sticky ~34px)，不压盖标签 */
+  z-index: 20;
+  display: flex;
+  flex-direction: column; /* 垂直摆放（Excel/WPS/AI） */
+  align-items: center;
+  gap: 10px; /* 垂直间距 */
+}
+.preview-real-open .ant-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 74px; /* 两按钮同宽（紧凑） */
+  height: 32px; /* 同高（紧凑） */
+  padding: 0 6px;
+  border-radius: 16px; /* 圆角胶囊 */
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.preview-real-open .ant-btn .anticon {
+  font-size: 15px;
+}
+/* Excel：品牌绿，默认柔光 */
+.preview-real-open-btn-excel:not(.ant-btn-disabled) {
+  color: #217346;
+  border-color: #9dccb2;
+  background: #f0f9f3;
+  box-shadow: 0 0 10px rgba(33, 115, 70, 0.22), 0 3px 8px rgba(33, 115, 70, 0.12);
+}
+.preview-real-open-btn-excel:not(.ant-btn-disabled):hover {
+  transform: translateY(-2px);
+  color: #1a5c38;
+  border-color: #217346;
+  background: #e3f2e9;
+  box-shadow: 0 0 14px rgba(33, 115, 70, 0.3), 0 4px 10px rgba(33, 115, 70, 0.16);
+}
+/* Word / PowerPoint：各自的品牌色（用户口径 2026-10-02：「ppt word 的图标不能黑色」）
+   ⚠️ 这两族是 2026-10-02 扩三族时才加进按钮的——那会儿只写了 excel/wps/ai 三套配色，
+   于是 word/ppt 的类名没有对应规则，落到 antd 默认色（近黑）上。 */
+.preview-real-open-btn-word:not(.ant-btn-disabled) {
+  color: #2b579a;
+  border-color: #a8bfe0;
+  background: #f2f6fc;
+  box-shadow: 0 0 10px rgba(43, 87, 154, 0.22), 0 3px 8px rgba(43, 87, 154, 0.12);
+}
+.preview-real-open-btn-word:not(.ant-btn-disabled):hover {
+  transform: translateY(-2px);
+  color: #1f4278;
+  border-color: #2b579a;
+  background: #e6eefa;
+  box-shadow: 0 0 14px rgba(43, 87, 154, 0.3), 0 4px 10px rgba(43, 87, 154, 0.16);
+}
+.preview-real-open-btn-ppt:not(.ant-btn-disabled) {
+  color: #c43e1c;
+  border-color: #e8ac99;
+  background: #fdf3f0;
+  box-shadow: 0 0 10px rgba(196, 62, 28, 0.22), 0 3px 8px rgba(196, 62, 28, 0.12);
+}
+.preview-real-open-btn-ppt:not(.ant-btn-disabled):hover {
+  transform: translateY(-2px);
+  color: #9d3116;
+  border-color: #c43e1c;
+  background: #fbe8e2;
+  box-shadow: 0 0 14px rgba(196, 62, 28, 0.3), 0 4px 10px rgba(196, 62, 28, 0.16);
+}
+/* WPS：品牌红，默认柔光 */
+.preview-real-open-btn-wps:not(.ant-btn-disabled) {
+  color: #d94343;
+  border-color: #f0b4b4;
+  background: #fdf2f2;
+  box-shadow: 0 0 10px rgba(217, 67, 67, 0.22), 0 3px 8px rgba(217, 67, 67, 0.12);
+}
+.preview-real-open-btn-wps:not(.ant-btn-disabled):hover {
+  transform: translateY(-2px);
+  color: #b93636;
+  border-color: #d94343;
+  background: #fbe5e5;
+  box-shadow: 0 0 14px rgba(217, 67, 67, 0.3), 0 4px 10px rgba(217, 67, 67, 0.16);
+}
+/* AI 伴生窗：靛蓝胶囊 */
+.preview-real-open-btn-ai:not(.ant-btn-disabled) {
+  color: #5b5bd6;
+  border-color: #c5c5f0;
+  background: #f0f0fd;
+  box-shadow: 0 0 10px rgba(91, 91, 214, 0.22), 0 3px 8px rgba(91, 91, 214, 0.12);
+}
+.preview-real-open-btn-ai:not(.ant-btn-disabled):hover {
+  transform: translateY(-2px);
+  color: #4545b8;
+  border-color: #5b5bd6;
+  background: #e5e5fa;
+  box-shadow: 0 0 14px rgba(91, 91, 214, 0.3), 0 4px 10px rgba(91, 91, 214, 0.16);
+}
+/* 打开后/打开中 → 按钮不可用：灰底去光泽，明显区分 */
+.preview-real-open .preview-real-open-btn-excel.ant-btn-disabled,
+.preview-real-open .preview-real-open-btn-word.ant-btn-disabled,
+.preview-real-open .preview-real-open-btn-ppt.ant-btn-disabled,
+.preview-real-open .preview-real-open-btn-wps.ant-btn-disabled,
+.preview-real-open .preview-real-open-btn-ai.ant-btn-disabled {
+  color: #b0b6bf !important;
+  background: #f0f1f3 !important;
+  border-color: #d9dbe0 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+/* 转为 xlsm：橙色胶囊（效果同 AI，独立配色） */
+.preview-real-open-btn-convert {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+.preview-real-open-btn-convert:not(.ant-btn-disabled) {
+  color: #e8590c;
+  border-color: #f2b18c;
+  background: #fdf1e8;
+  box-shadow: 0 0 10px rgba(232, 89, 12, 0.22), 0 3px 8px rgba(232, 89, 12, 0.12);
+}
+.preview-real-open-btn-convert:not(.ant-btn-disabled):hover {
+  transform: translateY(-2px);
+  color: #c74308;
+  border-color: #e8590c;
+  background: #fbe5d2;
+  box-shadow: 0 0 14px rgba(232, 89, 12, 0.3), 0 4px 10px rgba(232, 89, 12, 0.16);
+}
+/* 不可用（未安装本机应用）：置灰 + 半透明，无发光 */
+.preview-real-open .ant-btn-disabled {
+  opacity: 0.5;
+  background: #f5f6f8;
+  border-color: #e2e6ec;
+  box-shadow: none;
+}
+
+/* ========== 伴生 AI 小窗（CompanionPage）========== */
+.companion-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f6fa;
+  font-size: 13px;
+}
+.companion-titlebar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  background: #fff;
+  border-bottom: 1px solid #e5eaf3;
+  user-select: none;
+}
+.companion-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2d3d;
+  pointer-events: none;
+  min-width: 0;
+}
+/* 应用胶囊（Office 蓝 / WPS 红）+ 文件名 */
+.companion-app-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* 只两支：.office / .wps —— **按名字分，不按引擎分**（用户口径 2026-10-06：「徽标只区分
+   WPS/OFFICE，不再细分了」）。与 WPS 的**形状/字号/圆角/内边距完全共用**（都在上面那条基类里），
+   只差颜色。引擎→色调的映射在 CompanionPage 的 APP_BADGE 里，两边都只认两支。 */
+.companion-app-badge.office {
+  color: #0f6cbd;
+  background: #eef6fd;
+}
+.companion-app-badge.wps {
+  color: #d94343;
+  background: #fdf2f2;
+}
+.companion-file-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2d3d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.companion-pin-active {
+  color: #5b5bd6 !important;
+}
+/* 取消置顶：PushpinOutlined 默认斜 45°，旋转为正立（放正） */
+.companion-pin-flat .anticon-pushpin {
+  transform: rotate(45deg);
+}
+.companion-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.companion-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.companion-inputbar {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 10px 12px;
+  background: #fff;
+  border-top: 1px solid #e5eaf3;
+}
+/* ========== 共享对话帧（ChatMessageList，主 AI 面板 + 伴生小窗 共用）========== */
+.chat-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+.chat-row-user {
+  justify-content: flex-end;
+}
+.chat-avatar {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6f4ff;
+  color: #1677ff;
+  font-size: 16px;
+  margin-top: 2px;
+}
+/* 用户列：气泡 + 操作条（右缘对齐）。max-width 留出两侧头像+间距（30+8），与 AI 列对称 */
+.chat-user-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: calc(100% - 76px);
+}
+.chat-user-bubble {
+  max-width: 100%;
+  background: #1677ff;
+  color: #fff;
+  border-radius: 12px 12px 4px 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.chat-user-actions {
+  display: flex;
+  gap: 4px;
+}
+/* AI 列：气泡左对齐。max-width 留出两侧头像+间距（30+8），右缘与用户气泡右缘对齐 */
+.chat-ai-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: calc(100% - 76px);
+}
+/* 白卡片（方案/结果卡） */
+.chat-card {
+  max-width: 100%;
+  background: #ffffff;
+  color: #1f2329;
+  border: 1px solid #e3e8f0;
+  border-radius: 12px 12px 12px 4px;
+  padding: 0 16px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.chat-card-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 12px 0 10px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.chat-card-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* 浅蓝气泡（AI 普通回复 / 媒体结果） */
+.chat-bubble {
+  max-width: 100%;
+  background: #f0f7ff;
+  color: #1f2329;
+  border: 1px solid #d6e4ff;
+  border-radius: 12px 12px 12px 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+/* 状态行 */
+.chat-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #86909c;
+  font-size: 13px;
+}
+/* 失败详情 */
+.chat-detail {
+  margin-top: 4px;
+  font-size: 12px;
+  word-break: break-all;
+  color: #c0392b;
+}
+/* 底部操作条 */
+.chat-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.chat-loading {
+  text-align: center;
+  margin-top: 40px;
+}
+/* 有选中时计数变蓝色胶囊：稳定品牌锚点 + 选区状态一目了然 */
+.file-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: #e6f1ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.work-panel {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* AI 面板常驻右栏：中间预览去内边距，三栏之间只留 1px 分隔线 */
+  padding: 0;
+}
+/* ---------- AI 面板（右侧内嵌占位，可拖宽分栏） ---------- */
+/* 右栏面板骨架 —— **AI 面板与画布配置面板共用这一套**。
+   两个类名都列在同一条规则里，而不是把 `.ai-panel` 改名成中性的：改动面为零，
+   而改名要动 AI 面板的 DOM（那边有既有判据与真机走查记忆，收益小于风险）。
+   新面板一律挂 `.side-panel*`，样式自动与 AI 面板一致。 */
+.ai-panel,
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  /* 「更多操作」的蒙版以这一层为边界：只盖右栏，不盖画布（用户口径 2026-10-19）。 */
+  position: relative;
+  /* 极浅蓝底：与中间白色内容区分层 */
+  background: #e9edf4;
+  /* 左右内边距由 ai-editor 面板级条件控制，避免相邻面板关闭时间距叠加 */
+  padding: 0 0 12px;
+}
+/* 「更多操作」弹层打开时的右栏蒙版：点它就关浮层；浮层本身在 body portal 里，盖不到。 */
+.pf-more-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.5);
+}
+.ai-panel-head,
+.side-panel-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+}
+.ai-panel-body,
+.side-panel-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* 画布配置面板里的白卡片（与 `.ai-msg-card` 同一套观感，但不吃 flex:1——它按内容长） */
+.side-panel-card {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+}
+/* 下面那**一整块**：不与头卡片并列成两张小卡片，而是像 AI 面板的正文卡片那样撑满剩余高度。
+   用户口径 2026-10-07：「右侧配置面板下面要在（同一）个面板内」。 */
+.side-panel-card-fill {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+/* 🔴 **预览态那一层遮罩**（用户口径：「预览状态右侧显示一个正在预览 mask」）：
+   盖住整块正文，中间一颗牌子 —— 既是「现在看的是预览」，也是回编辑态的入口。
+   ⚠️ **底不透明**（用户口径：「不要透出底」）：先前写的是 0.5 的白纱，底下那层置灰的表单
+   会从纱里透出来 —— 满屏灰糊糊的形状加一颗牌子，谁也不像。现在就是**一块干净的底**。
+   🔴 **要挡事件**（用户口径 2026-10-09：「预览状态虽然看不到后面的控件，但鼠标 hover 上去
+   还弹出了 tooltips」）：先前这里是 `pointer-events: none`（写的是「只当提示、不当挡板」），
+   于是鼠标**穿过**遮罩命中底下那些看不见的控件 —— 控件是禁用的、点不动，可 antd 的 Tooltip
+   是挂在外层 `span` 上的（`TilePalette.PaletteRow` 那条注释：禁用按钮收不到事件，提示只能挂外面），
+   悬停照样弹。改成 `auto` 之后遮罩自己就是命中目标，底下那一整片谁也 hover 不到，
+   tooltips 与原生 `title` 一起没了。
+   ⚠️ 一并的代价：预览态右栏**滚不动**了。能接受 —— 遮罩是不透明的，底下的字本来也看不见；
+   tab 本来就切不了（见下面 `:has(.pf-preview-mask)` 那条）。 */
+.pf-preview-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  pointer-events: auto;
+  z-index: 2;
+}
+/* 小卡片自己那份标题栏（「AI」）也要浮在遮罩之上，与上面那张卡的标签条同理 */
+.canvas-ai-card-h {
+  position: relative;
+  z-index: 3;
+}
+/* 🔴 **两张**大卡片的标题栏**要留着、但不可交互**（用户口径：「卡片标题栏要保留，但不可交互」
+   → 补一句「右侧两个大卡片标题栏」）：一处是配置卡顶部那条**标签条**，一处是 AI 卡的「AI」。
+   遮罩盖住正文之后它们浮在**上面**，一眼还看得出这是哪几个 tab / 这是哪张卡；
+   但预览态**点不动** —— 预览就是只看不改，tab 也一样。
+   ⚠️ **只在预览态失效**：`pointer-events: none` 先前写成了无条件的，
+   编辑态连 tab 都切不了（用户：「编辑状态 tab 不能切换」）。判据用**遮罩在不在**
+   （`:has`，这一版 Chrome 支持；仓里 `.file-tree-node-file:has(...)` 那条也在用）——
+   不必再给「是不是预览态」加一个类，遮罩本身就是那个标记。
+   ⚠️ 别把这一条做在**卡片里那些小块自己的标题**上：那些是**正文的一部分**，
+   遮罩本该把它们一起盖住。（2026-10-09 两栏统一后，ick 的块头由 `ReportPanelKit` 的 `Block` 画、
+   **没有自己的类名**，从前那个 `.pf-block-h` 已随那一刀删掉——这条警告照旧：别为它补一个类名再把它排除。）
+   遮罩本该把它们一起盖住。 */
+.side-tabs > .ant-tabs-nav {
+  position: relative;
+  z-index: 3;
+}
+.side-panel-card-fill:has(.pf-preview-mask) .side-tabs > .ant-tabs-nav {
+  pointer-events: none;
+}
+/* 预览态中间那颗牌子。⚠️ **屏上并排的两颗（右栏 + 底部 AI 卡片）都得是按钮**（用户口径
+   2026-10-09：「把正在预览改成进入编辑，点击后切到编辑状态」「两个一样的」）——所以这里只写
+   「牌子」的样子，按不按得动由调用方用什么标签决定（`<button>` / `<span>`，见各处的
+   `onEnterEdit` 传没传）。 */
+.pf-preview-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  /* **不透明的底**（用户口径：「不要透出底」）：先前用的是 8% 的蓝 —— 底下那层置灰的表单
+     会从这颗标签里透出来，字压在花花的形状上。白底 + 一条浅边，读起来是「一颗牌子」而不是
+     「一层滤镜」。 */
+  background: #fff;
+  border: 1px solid #dbe4f0;
+  color: #1e3a8a;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.12);
+}
+/* 能按的那两颗（见上）。`<button>` 自带的是浏览器那套底色/圆角/字体，这里逐条按回牌子的样子；
+   只多两件：`cursor: pointer` 与一个悬停态 —— 不然它看上去仍是一颗死牌子。 */
+button.pf-preview-tag {
+  font-family: inherit;
+  cursor: pointer;
+}
+button.pf-preview-tag:hover {
+  background: #f2f7ff;
+  border-color: #a8c4ea;
+}
+button.pf-preview-tag:active {
+  background: #e8f0ff;
+}
+/* **页面 / 组件 / 识别 三个 tab**（用户口径：「编辑页面分 tabs」）。
+   ⚠️ 滚动归**内容区**（`.ant-tabs-content-holder`）：交给外层的卡片滚，标签条会跟着滚走 ——
+   面板里滚了两屏之后就不知道自己在哪一个 tab 里了。 */
+.side-tabs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.side-tabs > .ant-tabs-nav {
+  /* 🔴 **标签条下沿就是滚动区的上沿**（用户口径 2026-10-08：「滚动条顶部要到 tabs 栏下方贴着」）：
+     滚动条画在滚动容器里 —— 只要标签条带下外边距占着那 12px，滚动条的**上端就悬在标签条下面 12px** ✗。
+     把这个外边距去掉，滚动条顶上就贴着标签条。
+     ⚠️ 第一张卡离标签条那 12px 那道缝**没丢**：改由 `.pf-scroll` 自己的 `padding-top` 让
+     （滚动容器自己的内边距在 padding 盒里侧，**不占滚动条的位置** —— 与 AI 面板那条同一个道理）。 */
+  margin: 0;
+}
+/* 🔴 **滚动归每个 tab 面板自己**（`.pf-scroll`），holder 不再滚 —— 这样 `.pf-foot`（「开始转换」那条）
+   能待在**滚动区之外**，永远贴着面板下沿（用户口径：「开始转换按钮始终固定在底部」）。
+   ⚠️ 一开始写的是 `position: sticky; bottom: 0`：那玩意儿只在**快滚到底**时才粘住，
+   内容长的时候按钮照样在屏幕外（真机实测：不滚时它离可视底 −489px）—— 要「始终可见」就得把它挪出滚动区。 */
+.side-tabs > .ant-tabs-content-holder {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.side-tabs .ant-tabs-content {
+  height: 100%;
+}
+/* 🔴 **只给「当前那个」面板摆成列**：`.ant-tabs-tabpane` 上写 `display: flex` 会把
+   antd 隐藏非活动面板用的 `.ant-tabs-tabpane-hidden { display: none }` **压掉**
+   （两者的特异度：`.side-tabs .ant-tabs-tabpane` 0,0,2,0 > `.ant-tabs-tabpane-hidden` 0,0,1,0）
+   —— 症状是**三个面板同时显示、切 tab 内容不变**（2026-10-08 自己踩的）。 */
+.side-tabs .ant-tabs-tabpane {
+  height: 100%;
+}
+.side-tabs .ant-tabs-tabpane-active {
+  display: flex;
+  flex-direction: column;
+}
+/* **「预览 | 编辑」那颗的选中态用主色**（用户口径 2026-10-09：「预览/编辑这两选中态要主色」）：
+   两个设计器的头卡片正中间各挂一颗（`IConfigPanel` 与 `ReportDesigner`），两处都写 `seg-primary`
+   —— 各自写一份内联样式迟早会长歪（上一版那条 `shape="round"` + 一套 segTheme 就只加在报表那颗上）。
+   ⚠️ **只染选中那一格**：轨道底色 / 尺寸一律留给 antd 缺省。上一版那颗蓝色**药丸**撤过
+   （用户 2026-10-09：「预览/编辑样式改成和 ick 一样」），那条管的是**长相**，这条只管颜色与圆角。
+   ⚠️ 选择器写成 `.ant-segmented.seg-primary …`（0,3,0）：antd 那条
+   `.ant-segmented .ant-segmented-item-selected`（0,2,0）是运行时注入的 `<style>`，与 index.css
+   **谁在前不好保证**，同分就靠先后定输赢 —— 多带一层类，省得赌这件事。
+   ⚠️ 选中格底下还有一层 `.ant-segmented-thumb`（antd 拿它做滑动动画），**必须一起染**：静态量
+   的时候它不在 DOM 里（探针取到 null），可真切一下它就冒出来 —— 只染 `-item-selected` 的话，
+   切换那一瞬间滑块是**白的**、底下那格才是蓝的，眼睛看见的就是闪一下白。真机切一次盯
+   （`F:\tmp\probe-thumb-color.mjs`）：动画中 `thumb = rgb(22,119,255)`、`-item-selected = null`；
+   动画走完反过来 —— 两头都是蓝的，中间没有白帧。
+   ⚠️ **圆角 4 是同心算出来的**，不是随手挑的（用户口径 2026-10-09：「要加一点圆角」）：真机量到
+   轨道圆角 6、轨道内边距 2、格子高 23 —— 内层想要与外圈**同心**，半径就得是 `6 − 2 = 4`，
+   而 antd 缺省给的是 2（`borderRadiusXS`），所以那颗蓝格子看着像块方角砖嵌在圆轨道里。
+   三种格子（选中 / 未选中 / thumb）**一起给**：只圆选中那一格的话，划过未选中格时那层灰底
+   还是 2px 方角，而 thumb 若与选中格不同值，滑动落定的那一瞬四角还会跳一下。 */
+.ant-segmented.seg-primary .ant-segmented-item-selected,
+.ant-segmented.seg-primary .ant-segmented-thumb {
+  background: #1677ff;
+  color: #fff;
+}
+/* 圆角单独一条，写全三种格子（选中格也是 `.ant-segmented-item`，被下面这条一起盖住）——
+   **不把它并进上面那条**：并进去就等于给每个格子都发了蓝底，
+   还得再写一条把它按顺序盖回来（同分靠先后定输赢），那种写法读的人一眼看不出「哪些格子是蓝的」。
+   🔴 这两条 `!important` **不是图省事**：antd 给 `size="small"` 钉圆角的那条是
+   `.ant-segmented.ant-segmented-sm .ant-segmented-item`（源码 `es/segmented/style/index.js` 的
+   `-sm` 块），**与我们同分（0,3,0）** —— 不给 `!important` 就变成赌「cssinjs 运行时注的
+   `<style>`」和「打进来的 index.css」谁在后。颜色那条不用，因为它压的是
+   `.ant-segmented .ant-segmented-item-selected`（0,2,0），比我们低一档，稳赢。 */
+.ant-segmented.seg-primary .ant-segmented-item,
+.ant-segmented.seg-primary .ant-segmented-thumb {
+  border-radius: 4px !important;
+}
+/* 「字也变白」不必单写一条：`.ant-segmented-item-label` 上只有尺寸与内边距（antd 源码里那两处
+   `-item-label` 块没写 `color`），选中那份字色是从 `.ant-segmented-item-selected` 继承下来的。 */
+/* **空态**：整档只有一个居中的小字（用户口径 2026-10-09：「把没有选择元件时右侧设置面板…
+   水平垂直居中显示」）。两个设计器共用（`CanvasPropsSection` 那句「点一下画布上的元素」、
+   `ReportDesigner` 的「配置」档那句 `panel.none`）——用户口径 2026-10-09：「irt 配置同理」。
+   ⚠️ **两条尺寸各有各的活**，少了哪条就有一个设计器是歪的，别以为是重复：
+   · `min-height:100%` 管 **ick**：那一档的内容外面是 `.pf-scroll`（`display:block`，
+     `flex` 在块布局里是废的），靠百分比撑满；
+   · `flex:1 1 auto` 管 **irt**：那一档的壳是 `ReportDesigner.railScroll` 里那层
+     `display:flex; flexDirection:column` 的列（内联样式，不是 `.pf-scroll`），百分比高度在
+     这层列上不保证解析得出来，靠 flex 吃满剩下的空间。
+   ⚠️ **量它的时候别拿错参照盒** —— 这一条我第一次就判错了，写下来省得下回再判错：
+   `.pf-scroll` 的内边距是 `padding: 12px 12px 12px 0`（左边那 12 由卡片自己给，见
+   `.side-panel-card-fill`），所以
+   · 拿 `.pf-scroll` 的**边框盒**比 ⇒ 看着左 76.9 / 右 88.9，像是偏了 12；
+   · 拿卡片的 **padding 盒**比 ⇒ 看着偏 −6。
+   两个都是假的：**卡片给左、滚动区给右**，左右合起来正好对称，真正该比的是**卡片的边框盒**
+   （也就是眼睛看见的那块面）。真机量（`F:\tmp\verify-empty-center3.mjs`）：文字中点与卡片中点
+   **都落在 1710.1，偏差 0**；上下留白恒相等（两次量到 252.3 / 237.5，只随面板高度走）。
+   ⚠️ `min-height` 而不是 `height`：给死高度的话，哪天这句提示长过一屏就再也滚不到下半截。
+   ⚠️ 别加上 `padding` 之外的纵向内边距，也**别在容器里再挂一个占位的兄弟块**：irt 那边原来
+   列尾挂着一颗「删除」块，什么都没选时它虽然一个孩子都不渲染、却仍占着 `paddingTop:12`，
+   于是居中会被顶高 6px（现在那句已改成「没选中就整个不渲染」，见 `railRemoveBlock`）。 */
+.pf-empty {
+  min-height: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 16px;
+}
+/* 面板里那一截**会滚的内容**（每个 tab 的内容外面包了一层） */
+.pf-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  /* **卡片右边那 12px**：这一版滚动条用**系统那套**（宽、带上下箭头，实测 17px）——
+     它塞不进 12px 里 ⇒ 先前那套「12px 里同时装下缝和滚动条」的算法作废。现在就是普通做法：
+     卡片离滚动条 12px，滚动条自己占它该占的宽度。
+     🔴 **不要写 `scrollbar-gutter: stable`**（我先写的就是它）：那会在**没有滚动条时也留一条空槽**，
+     卡片白白窄一条 —— 用户口径：「没有出现滚动条的时候间距要恢复」（2026-10-08）。
+     现在就是浏览器默认行为，两种状态各自量过：
+       · **没有滚动条** ⇒ 那 17px **还回来**，卡片宽 469、右边距 13 ≈ 左边 13（左右一样）；
+       · **有滚动条**   ⇒ 卡片宽 452（窄的那 17 就是滚动条）、**卡片↔滚动条 12**、
+         卡片到面板右缘 30（= 12 + 17）。
+     ⚠️ **什么能一致、什么不能**：「卡片↔滚动条」那道缝**两种状态都是 12** ✓；
+     而「卡片到面板右缘」只要有滚动条就必然多出 17 —— 那 17 是滚动条自己，
+     **系统滚动条外观与「左右边距完全等宽」互斥**，只能挑一个（这一轮按用户口径挑了外观）。
+     ⚠️ 别在这条上再加 `::-webkit-scrollbar`：一写就把上下箭头去掉（见文件开头那段）。 */
+  padding-right: 12px;
+  /* **底部留一口气**（用户口径：「删除这个元素按钮底部没有显示全」）：`.pf-block` 的
+     `:last-child` 把最后一块的下外边距清零，滚动区自己再没有下内边距 ⇒ 那个按钮**贴着滚动区下沿**，
+     看起来像被削掉一条（实测它的下缘正好压在滚动区边界上，差 1px 都在外面）。 */
+  /* **顶上那道缝**（第一张卡离标签条 12）：放在**滚动容器自己**的 padding 里 ——
+     它不占滚动条的位置，所以滚动条顶上能贴着标签条，而内容照样退让 12（用户口径：
+     「滚动条顶部要到 tabs 栏下方贴着，当前有间距」）。 */
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+/* 🔴 **带 tab 的那张卡右边不再留内边距**：滚动条贴面板内缘，卡片与它之间那道缝由上面
+   `.pf-scroll` 的 `padding-right: 6px` 给（6 + 6 = 12 ⇒ 卡片右缘离面板外缘仍是 12，与左边一样）。
+   ⚠️ 只挑 **`:has(.side-tabs)`** 这张：别的 `.side-panel-card-fill` 没有这套算法，
+   跟着改成 0 会把它们的右边距一起抹掉。 */
+.side-panel-card-fill:has(.side-tabs) {
+  /* 右边不留内边距：滚动条贴面板内缘（左边那 12 不动）—— 见 `.pf-scroll` 那段 */
+  padding-right: 0;
+  /* 🔴 **底部也不留**（用户口径 2026-10-08：「右侧配置滚动条由于容器内边距没有顶两端」）：
+     滚动条画在滚动容器的 padding 盒里，卡片下面那 12px 会把它的**下端往里收**
+     （实测：卡片 197…712，滚动条到 699 就没了）。
+     内容自己的底部呼吸由 `.pf-scroll { padding-bottom: 12px }` 给 —— 那一条不影响滚动条的两端。
+     ⚠️ 顶部那道 12px 留着：它上面是标签条（不是内边距），滚动条本来就该从**滚动区**的顶开始。 */
+  padding-bottom: 0;
+}
+
+/* 🔴 **报表那一栏跟进 iCook 的做法**（用户口径 2026-10-09：「tab 里面的滚动条右侧要贴边，
+   所有的都同理」）：右边那 12px **不由卡片给，由每个滚动区自己给**。
+   上面那条 `:has(.side-tabs)` 把卡片的右边内边距抹掉，正是为了这一件事 —— 滚动条画在滚动区
+   自己的右缘，卡片不给内边距，滚动区才能一路顶到面板内缘。
+   ⚠️ 2026-10-09 早先这里挂过一条 `padding-right: 12px` 的反向覆盖（为的是「内容别贴着卡片
+   右缘只剩 1px」）——那条修的是症状。现在三档的滚动区各自带 `padding-right: 12`
+   （`.pf-scroll` 那一套的数），内容一样有 12，滚动条还贴了边，**不需要**这条覆盖了。 */
+/* ⚠️ 这里**不写任何滚动条样式**：整仓都没有（见文件开头那段）—— 用的是**系统那套**（宽 + 上下箭头）。
+   这一块只管几何：卡片右边留 12px 给滚动条。 */
+/* **底部固定条里的按钮收进一个容器**（用户口径 2026-10-19：「放到一个容器内，一眼看出成一块」
+   →「使用主色虚线框」）：主色虚线 + 10px 圆角 + 极淡底。只包按钮，不改按钮自己的样式；
+   容器负责把它们圈成一组，固定条的定位/量高仍由 `.pf-actions-fixed` 管。 */
+.pf-actions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px dashed #1677ff;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+/* **底部固定区统一：一行一个、同宽同高**（用户口径 2026-10-19）。行容器原来横排几颗的，
+   这里一律改成竖排；按钮自己的外边距清掉，间距只由容器的 `gap` 给。 */
+.pf-actions-group > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 !important;
+}
+.pf-actions-group .ant-btn {
+  width: 100%;
+  margin: 0 !important;
+}
+/* 容器自己给了上内边距；第一颗按钮原来那 12px 上外边距在容器里会变成 20px 的悬空 */
+.pf-actions-group > :first-child {
+  margin-top: 0 !important;
+}
+/* 「更多」浮层里的那一列：分组 + 一行一个，内部滚动；层级高过画布选中框（1000000）。 */
+.pf-actions-more {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  max-height: 56vh;
+  overflow-y: auto;
+}
+.pf-actions-more .ant-btn {
+  width: 100%;
+  margin: 0 !important;
+}
+.pf-more-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pf-more-sec-title {
+  margin: 2px 0;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #86909c;
+}
+.pf-more-popover {
+  z-index: 1000001 !important;
+}
+/* 钉在底部的那一条：**在滚动区之外**，内容怎么滚它都在这儿。
+   背景与面板卡片同色（不透明），免得与内容之间出现透缝。 */
+.pf-foot {
+  flex: 0 0 auto;
+  padding-top: 10px;
+  /* **底下也留一口气**（用户口径 2026-10-08：「开始转换按钮与底部要有间距」）：
+     卡片那道底部内边距为了让滚动条顶到卡片下沿已经去掉了（见
+     `.side-panel-card-fill:has(.side-tabs)`），所以这口气由页脚自己给。 */
+  padding-bottom: 12px;
+  background: #fff;
+}
+/* **选中项的动作直接钉在右栏底部**（用户口径 2026-10-18：「不要改变任何样式，直接固定在底部」）：
+   这一层只做定位 —— 按钮自己的 JSX/尺寸/间距一个字节不改（见 `FixedActionsBar`）。
+   ⚠️ `display:flex` 只为拦住子元素外边距的穿透（第一颗按钮那 12px 上边距要留在框内），
+   不改任何按钮长相。 */
+.pf-actions-fixed {
+  position: fixed;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* 背景铺到卡片下沿；按钮自己的下缘仍留 12（与它在滚动区里的原位置一致） */
+  padding-bottom: 12px;
+  background: #fff;
+}
+/* 固定条占住底部：滚动区补出它的高度，最后一张卡才滚得出来 */
+.pf-scroll:has(.pf-actions-fixed) {
+  padding-bottom: calc(24px + var(--pf-actions-h, 0px));
+}
+/* 页脚那块**两格小仪表**（「个人剩余 / 共享剩余」）——用户口径 2026-10-14：原来那一行
+   （「本次 N 页 · 个人剩余 X 页 · 今日剩余约 M 页（全平台共享）」≈30 字）在 382px 宽的页脚里
+   正好卡在换行线上，太长 ⇒ 改成并排两格：上灰标签、下粗数字，一眼扫得到。
+   ⚠️ 只有一维（后台没配个人额度）时只摆一格，靠 `justify-content: center` 仍然居中。 */
+.pf-quota-cards {
+  display: flex;
+  justify-content: center;
+  /* 上下都留气（用户口径：「额度和按钮加间距」） */
+  gap: 20px;
+  margin: 8px 0 10px;
+}
+.pf-quota-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.pf-quota-label {
+  font-size: 11px;
+  line-height: 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
+.pf-quota-value {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #1e3a8a;
+}
+/* 用完那一条还是**一整行字**（它要读完才明白，不适合压成仪表） */
+.pf-quota {
+  display: block;
+  /* 上下都留气（用户口径：「额度和按钮加间距」） */
+  margin: 8px 0 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #1e3a8a;
+}
+/* 用完了 / 不够这一次：红字。那颗按钮同时会灰掉，这条就是「为什么点不动」。 */
+.pf-quota-out {
+  color: #cf1322;
+  font-weight: 400;
+}
+/* **右栏底部那张 AI 小卡片**（用户口径：「底部和 AI 面板那样添加一个小卡片，支持通过 AI
+   对话来创建或修改内容」）。里面装的是**同一个 AI 面板**的 `mini` 模式 ——
+   所以这里只管外层尺寸与「别抢正文的高度」。 */
+.canvas-ai-card {
+  /* 预览态那层遮罩是 `inset: 0` 挂在它里面的（要立个定位上下文） */
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  max-height: 46%;
+  overflow: hidden;
+  /* 与上面那块（tab 卡片）**留出间距**（用户口径：「AI 卡片和上方要有间距」）——
+     与 `.ai-msg-card` / `.side-panel-card` 那 12px 一套节奏 */
+  margin-top: 12px;
+  /* 🔴 **一整块**（用户口径：「把 AI 小面板合成一整块」）：外框只这一条，
+     里面那两张卡（对话 / 输入）在 mini 下把边框圆角全交出来 —— 不是两块拼在一起。 */
+  background: #fff;
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+}
+.canvas-ai-card:focus-within {
+  border-color: #2563eb;
+}
+/* 小卡片的**标题栏**（用户口径：「小面板要添加标题栏」）：一条浅底 + 下边线，
+   与右栏其它卡的标题同一套读法（先说「这是谁」）。 */
+.canvas-ai-card-h {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #fafbfd;
+  border-bottom: 1px solid #eef1f6;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+.canvas-ai-card-t {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 标题栏右侧那颗**清空聊天记录**（用户口径 2026-10-09）：`margin-left:auto` 把它顶到最右，
+   整行的上下留白不动（标题栏自己的 `padding: 7px 12px` 管）。 */
+.canvas-ai-card-clear {
+  margin-left: auto;
+  color: #86909c;
+  /* 跟着标题栏走 12px（antd 的 small 按钮默认 14px，在这一行里偏大） */
+  font-size: 12px;
+}
+/* 「图标小点近点」（用户口径 2026-10-09）：antd 那颗图标默认 14px、与字之间还留着 8px 的缝
+   （`.ant-btn > .anticon + span { margin-inline-start: 8px }`），在标题栏里又大又散 ⇒
+   图标收 12px、缝收 4px（选择器带类名，压得过 antd 那条）。 */
+.canvas-ai-card-clear .anticon {
+  font-size: 12px;
+}
+/* 🔴 **缝是 flex 的 `gap`，不是 margin**（antd v5 的按钮是 `display:flex; gap:8px`）——
+   一开始照老写法去改 `margin-inline-start` 一点没动，真机上量出来才看见。
+   ⚠️ 选择器写**两个类**：antd 那条同特异度、而它的样式是运行时后注入的，单类压不过它。 */
+.canvas-ai-card-h .canvas-ai-card-clear {
+  gap: 4px;
+}
+.canvas-ai-card-clear:hover {
+  color: #d4380d;
+}
+/* 与配置卡那条标签条**同一条口径**：预览态**看得见、点不动** —— 清空按钮也不例外
+   （那个状态下整张卡都被遮罩盖着，能点到清空就等于"预览还能改数据"）。 */
+.canvas-ai-card:has(.pf-preview-mask) .canvas-ai-card-h {
+  pointer-events: none;
+}
+/* mini：同一个面板去掉自己的底色与内边距（它现在是右栏里的一张卡，不是一整栏），
+   会话栏与文件卡那两段由组件那边收起来。 */
+.ai-panel-mini {
+  background: transparent;
+  padding: 0;
+}
+.ai-panel-mini .ai-panel-head {
+  display: none;
+}
+.ai-panel-mini .ai-msg-card,
+.ai-panel-mini .ai-compose-card {
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 🔴 **mini 下这一栏按内容长**（用户口径：「AI 小卡片高度减小，会话列表和底部不要有间距」）：
+   `.ai-panel-body` / `.ai-msg-card` 默认都是 `flex: 1` —— 会话列表不再撑满之后，富余的那点高度
+   被摊在**两张卡中间**（实测正好 12px，就是「会话列表和底部的那道缝」）。让它们都按内容长，
+   卡片高度也跟着内容走（小卡片因此从 408 缩到 ~312）。 */
+.ai-panel-mini .ai-panel-body {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+}
+.ai-panel-mini .ai-msg-card {
+  flex: 0 0 auto;
+}
+/* 聚焦高亮交给外面那一圈（`.canvas-ai-card:focus-within`）：上半截是对话，
+   敲字时不该把「对话那一块」也跟着描一道蓝边 */
+.ai-panel-mini .ai-compose-card:focus-within {
+  border: none;
+  box-shadow: none;
+}
+
+/* 🔴 **mini 的输入行**（用户口径 2026-10-08：「把输入框换个样式，右侧放发送按钮」）：
+   输入框与发送**并排一行** —— 输入框占满剩下的宽（带描边 + 圆角，原来是无边框的，
+   落在白卡上看不出哪儿能打字），发送贴在它右边。
+   ⚠️ 走 CSS 而不是再写一套 JSX：卡片里那个文件区在 mini 下本来就是 `display:none`、
+   分隔线这里也藏掉 ⇒ 这一行自然只剩 [输入框][发送]。 */
+.ai-panel-mini .ai-compose-card {
+  display: flex;
+  flex-direction: row;
+  /* 🔴 **按钮始终垂直居中**（用户口径 2026-10-08：「按钮要始终垂直居中」）：输入框长到几行，
+     按钮都在这一行的中线上（原来写的 `flex-end` 会把它压到底部）。 */
+  align-items: center;
+  gap: 8px;
+  /* 🔴 **输入框与发送共用一个框**（用户口径：「发送按钮和输入框放一个框内」）：
+     边框 / 圆角 / 内边距都画在**这一行**上，里面的输入框只当一块无边框的文本区。
+     左内边距宽一点（光标进来时看着舒服）。 */
+  padding: 6px 8px 6px 12px;
+  /* **框与上下要有间距**（用户口径）：「上」离会话 8、「下」离卡片底 12；
+     左右与上面那一列消息**同一条轴**（消息那边是 msg-card 的 12 + 列表的 12）。 */
+  margin: 8px 12px 12px;
+  border: 1px solid #dce3ef;
+  border-radius: 10px;
+  background: #fff;
+}
+.ai-panel-mini .ai-compose-divider {
+  display: none;
+}
+/* 里面那个文本区：边框交给外框，自己只留文字 */
+.ai-panel-mini .ai-compose-card .ant-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* 焦点态画在**外框**上（输入框自己已经没有边框了） */
+.ai-panel-mini .ai-compose-card:focus-within {
+  border-color: #2563eb;
+}
+/* 发送那一组在这一行里不许被压 */
+.ai-panel-mini .ai-compose-actions {
+  flex: 0 0 auto;
+}
+/* mini 里那一段文件区整段收起（输入文件由卡片钉死成当前这份画布） */
+.ai-files-region-hidden {
+  display: none;
+}
+/* 🔴 **发送靠右**（用户口径：「发送按钮放右侧」）：`justify-content` 是**写在 JSX 行内**的
+   （`mini ? 'flex-end' : 'space-between'`）—— 行内样式压过这里的 CSS，所以这条只是
+   「万一哪天行内那份被改了」的兜底说明，别指望它能覆盖。
+   ⚠️ 左边那组（添加文件/粘贴数据）在 mini 里是 `display:none`，而 `space-between`
+   只剩一个孩子时会把它摆到**左边**。 */
+.ai-panel-mini .ai-compose-actions {
+  justify-content: flex-end;
+}
+/* ⚠️ **发送那颗在禁用时也得看得出是颗按钮**（用户口径：「发送按钮要保留，当前怎么消失了」）：
+   公用那条禁用样式是「灰字 + #f2f4f7 底 + 透明描边」，落在白卡片上几乎看不见 ——
+   小卡片里给它一条描边 + 深一点的灰。 */
+.ai-panel-mini .ai-send-pill.ant-btn:disabled {
+  color: #86909c;
+  background: #f7f8fa;
+  border: 1px solid #e3e6eb;
+}
+/* AI 对话消息区：独立白卡片，与头部/已选文件/输入卡片同一套卡片风格 */
+.ai-msg-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  /* 右不留内边距：让滚动容器贴到卡片右缘，滚动条贴边；内容右留白由滚动容器自身 padding 承担 */
+  /* 🔴 **竖直内边距交给里面的滚动容器**（用户口径 2026-10-08：「AI 小面板和主面板都有同类问题」，
+     与配置面板那条同一个毛病）：滚动条画在滚动容器的 padding 盒里，卡片自己带 12px 上下内边距
+     ⇒ 滚动条的**上下两端各被收进去 12px**（实测：卡片 645…935，滚动条 657…923）。
+     滚动容器**自己的**上下内边距不占滚动条的位置（它在 padding 盒里侧），所以挪过去正好。
+     横向仍是「右不留内边距、滚动条贴卡片右缘」，那道缝由滚动容器自己的 `paddingRight` 给。 */
+  padding: 0 0 0 12px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+/* AI 面板底部合成卡片：已选文件 tab 与输入区合成一张白卡片，中间细分隔线；聚焦输入时整卡亮品牌蓝环 */
+.ai-compose-card {
+  background: #fff;
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+  padding: 8px 12px 10px;
+  box-shadow: 0 2px 10px rgba(30, 58, 138, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ai-compose-card:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.ai-compose-card .ant-tabs-nav {
+  margin-bottom: 8px;
+}
+.ai-compose-divider {
+  border-top: 1px solid #eef1f6;
+  margin: 8px 0 10px;
+}
+/* 输入区底部胶囊组（添加文件/粘贴数据/发送）：统一造型尺寸——等高(antd small=27)、
+   同 padding/圆角/透明描边、字号 12(图标随字号 1em 同步)，均为 tint 底+彩色字，仅配色区分 */
+.ai-files-add-pill.ant-btn,
+.ai-files-paste-pill.ant-btn,
+.ai-send-pill.ant-btn {
+  padding: 0 10px;
+  border-radius: 999px;
+  border-color: transparent;
+  font-size: 12px;
+}
+/* 文件列表卡片右上头部胶囊：与输入区底部胶囊同套造型（999 圆角/透明描边/字号 12/等高 antd small），
+   仅配色区分——「全部」蓝 tint（内嵌计数小胶囊转白底）、折叠开关灰 tint（展开/收起文案已删，只剩上/下箭头）；
+   「全部」0 文件禁用时整颗转灰、计数同步灰 */
+.ai-files-all-pill.ant-btn,
+.ai-files-fold-pill.ant-btn {
+  padding: 0 10px;
+  border-radius: 999px;
+  border-color: transparent;
+  font-size: 12px;
+  line-height: 1;
+}
+/* 「全部」与折叠开关同字号 12px，横向内边距略窄(8px)使胶囊稍紧凑 */
+.ai-files-all-pill.ant-btn {
+  padding: 0 8px;
+  font-size: 12px;
+}
+.ai-files-all-pill.ant-btn:not(:disabled) {
+  background: #e6f1ff;
+  color: #2563eb;
+}
+.ai-files-all-pill.ant-btn:not(:disabled):hover {
+  background: #d0e4ff !important;
+  color: #1d4ed8 !important;
+  border-color: transparent !important;
+}
+.ai-files-all-pill.ant-btn:disabled {
+  color: #9aa0a6;
+  background: #f2f4f7;
+  border-color: transparent;
+}
+.ai-files-all-pill.ant-btn .ai-files-count-chip {
+  background: #fff;
+  margin-left: 6px;
+}
+.ai-files-all-pill.ant-btn .ai-files-count-chip.is-empty {
+  background: #fff;
+  color: #9aa0a6;
+}
+.ai-files-fold-pill.ant-btn {
+  padding: 0 8px;
+  background: #f2f4f7;
+  color: #4b5563;
+}
+.ai-files-fold-pill.ant-btn:hover {
+  background: #e5e7eb !important;
+  color: #1f2937 !important;
+  border-color: transparent !important;
+}
+.ai-files-count-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e6f1ff;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+.ai-files-count-chip.is-empty {
+  background: #f2f4f7;
+  color: #9aa0a6;
+}
+.ai-files-add-pill.ant-btn:not(:disabled) {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.ai-files-add-pill.ant-btn:not(:disabled):hover {
+  background: #bbf7d0 !important;
+  color: #15803d !important;
+  border-color: transparent !important;
+}
+.ai-files-paste-pill.ant-btn:not(:disabled) {
+  background: #ffedd5;
+  color: #ea580c;
+}
+.ai-files-paste-pill.ant-btn:not(:disabled):hover {
+  background: #fed7aa !important;
+  color: #c2410c !important;
+  border-color: transparent !important;
+}
+.ai-files-add-pill.ant-btn:disabled,
+.ai-files-paste-pill.ant-btn:disabled {
+  color: #9aa0a6;
+  background: #f2f4f7;
+  border-color: transparent;
+}
+/* 发送完全仿「粘贴数据」tint 胶囊（非实心主蓝），仅换蓝色系；加载/悬停结构一致 */
+.ai-send-pill.ant-btn.ant-btn-primary:not(:disabled) {
+  background: #e6f4ff;
+  color: #1677ff;
+}
+.ai-send-pill.ant-btn.ant-btn-primary:not(:disabled):hover {
+  background: #bae0ff !important;
+  color: #0958d9 !important;
+  border-color: transparent !important;
+}
+.ai-send-pill.ant-btn.ant-btn-primary:disabled {
+  color: #9aa0a6;
+  background: #f2f4f7;
+  border-color: transparent;
+}
+/* AI 消息气泡内 Markdown 正文排版：white-space 归一化（气泡容器是 pre-wrap，MD 需要 normal），
+   标题/列表/表格/代码块规范间距，修复 MD 源换行导致的稀松双倍行距 */
+.ai-msg-markdown {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #1f2329;
+  white-space: normal;
+  word-break: break-word;
+}
+/* 更新日志 markdown（更新弹窗）：限高滚动，基础样式对齐 ai-msg-markdown */
+.update-notes {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #1f2329;
+  word-break: break-word;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.update-notes > :first-child {
+  margin-top: 0;
+}
+.update-notes > :last-child {
+  margin-bottom: 0;
+}
+.update-notes p {
+  margin: 0 0 8px;
+}
+.update-notes ul,
+.update-notes ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.update-notes li {
+  margin: 2px 0;
+}
+.ai-msg-markdown > :first-child {
+  margin-top: 0;
+}
+.ai-msg-markdown > :last-child {
+  margin-bottom: 0;
+}
+.ai-msg-markdown p {
+  margin: 0 0 8px;
+}
+.ai-msg-markdown h1,
+.ai-msg-markdown h2,
+.ai-msg-markdown h3,
+.ai-msg-markdown h4 {
+  margin: 14px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+.ai-msg-markdown h1 {
+  font-size: 16px;
+}
+.ai-msg-markdown ul,
+.ai-msg-markdown ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.ai-msg-markdown li {
+  margin: 2px 0;
+}
+/* GFM 待办复选框列表（执行计划步骤）：去圆点，复选框与文字 flex 对齐 */
+.ai-msg-markdown ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.ai-msg-markdown ul.contains-task-list > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ai-msg-markdown ul.contains-task-list > li > .ant-checkbox-wrapper {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+/* 完成步骤 → ✅ 绿色对勾（执行规划/待执行计划的已完成步骤）——主面板与伴生窗统一 */
+.ai-msg-markdown ul.contains-task-list > li > .ai-task-done {
+  margin-top: 2px;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ai-msg-markdown code {
+  background: #eef3fb;
+  border: 1px solid #e3ebfa;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  color: #c7254e;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+.ai-msg-markdown pre {
+  background: #f6f8fa;
+  border: 1px solid #e5eaf3;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 8px;
+  overflow-x: auto;
+}
+.ai-msg-markdown pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+.ai-msg-markdown table {
+  border-collapse: collapse;
+  margin: 0 0 8px;
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ai-msg-markdown th,
+.ai-msg-markdown td {
+  border: 1px solid #e3e8f0;
+  padding: 6px 10px;
+  text-align: left;
+}
+.ai-msg-markdown th {
+  background: #f0f5ff;
+  font-weight: 600;
+}
+.ai-msg-markdown blockquote {
+  margin: 0 0 8px;
+  padding: 2px 12px;
+  border-left: 3px solid #d6e4ff;
+  color: #5a6b85;
+}
+.ai-msg-markdown hr {
+  border: none;
+  border-top: 1px solid #e5eaf3;
+  margin: 10px 0;
+}
+/* react-pdf Document 容器保持普通块级（不创建 containing block），页面绝对定位以预览根容器为中心 */
+.pdf-preview-doc {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+/* 分隔条：视觉 1px 细线（左文件栏 / 主工作区 / AI 面板之间共用）；
+   ::before 扩大命中区（拖拽/双击复位仍可用），不占布局宽度 */
+.split-resize-handle {
+  width: 1px;
+  flex: 0 0 auto;
+  background: #eef0f5;
+  position: relative;
+  z-index: 1;
+  transition: background 0.15s;
+}
+.split-resize-handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+}
+.split-resize-handle:hover,
+.split-resize-handle[data-separator='active'] {
+  background: #1677ff;
+}
+/* 拖拽分栏中禁用 iframe 鼠标事件：office 预览 iframe 会吞 mousemove，否则拖拽经过 iframe 会中断 */
+.panel-dragging iframe {
+  pointer-events: none;
+}
+/* 面板显隐动画：宽度由 flex-grow 决定，过渡平滑收展 */
+[data-panel] {
+  transition: flex-grow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* 拖拽分栏时关闭过渡，避免拖拽时面板宽度滞后 */
+.panel-dragging [data-panel] {
+  transition: none;
+}
+.run-history-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+/* ---------- 在线客服聊天窗（Drawer） ---------- */
+.cs-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.cs-chat-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: #f7f9fc;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cs-no-more {
+  text-align: center;
+  color: #c0c4cc;
+  font-size: 12px;
+  padding: 6px 0 2px;
+}
+.cs-closed-hint {
+  align-self: center;
+  margin: 6px 0;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #fff2e8;
+  color: #fa8c16;
+  font-size: 12px;
+}
+/* 消息行：用户右、客服左 */
+.cs-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 78%;
+}
+.cs-msg-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.cs-msg-agent {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.cs-msg-name {
+  font-size: 11px;
+  color: #86909c;
+  margin: 0 4px 2px;
+}
+.cs-msg-bubble {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.cs-msg-user .cs-msg-bubble {
+  background: #1677ff;
+  color: #fff;
+  border-top-right-radius: 2px;
+}
+.cs-msg-agent .cs-msg-bubble {
+  background: #fff;
+  color: #1f2329;
+  border: 1px solid #eef0f5;
+  border-top-left-radius: 2px;
+}
+.cs-msg-text {
+  white-space: pre-wrap;
+}
+.cs-msg-img {
+  display: inline-block;
+  max-width: 220px;
+  max-height: 220px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eef0f5;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.cs-msg-user .cs-msg-img {
+  border-color: #1677ff;
+  box-shadow: 0 1px 2px rgba(22, 119, 255, 0.15);
+}
+.cs-msg-img .ant-image-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 220px;
+  display: block;
+  border-radius: 8px;
+}
+.cs-msg-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs-msg-user .cs-msg-file {
+  color: #fff;
+}
+.cs-msg-time {
+  font-size: 11px;
+  color: #b0b6c0;
+  margin: 2px 4px 6px;
+}
+.cs-chat-input {
+  flex-shrink: 0;
+  border-top: 1px solid #f0f2f5;
+  padding: 8px 10px 10px;
+  background: #fff;
+}
+.cs-chat-toolbar {
+  margin-top: 4px;
+}
+.cs-channel-type {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #e6f4ff;
+  color: #1677ff;
+  font-size: 12px;
+}
+.cs-channel-hint {
+  margin-top: 4px;
+  color: #86909c;
+  font-size: 12px;
+}
+
+/* ---------- 自定义标题栏窗口控制（decorations:false，按钮位于页头右侧） ---------- */
+/* 页头整条禁选文本：拖拽/点击时防止误选 logo/导航文字 */
+.app-header {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.win-controls {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #595959;
+  cursor: pointer;
+  font-size: 13px;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+.wc-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #262626;
+}
+.wc-close:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+/* ---------- 统一加载态：logo 居中 + 品牌蓝弧旋转环 ----------
+   几何与动画只有这一份定义；首屏启动屏(.app-splash)直接用同一组 ring/logo 类、不加任何尺寸覆盖，
+   于是启动 → 页面加载没有视觉跳变。块状加载一律 default；只有与文字并排的（气泡状态行、
+   退款计算中）和代码编辑器占位才降档：tiny 气泡/状态行、small 代码编辑器/退款行内。 */
+.logo-loading-ring {
+  --ll-ring: 96px;
+  --ll-logo: 82px;
+  --ll-border: 3px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ll-ring);
+  height: var(--ll-ring);
+}
+/* 围绕 logo 的旋转加载环：灰底圆环 + 品牌蓝弧线 */
+.logo-loading-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--ll-border) solid #e6e8f0;
+  border-top-color: #1677ff;
+  border-right-color: #1677ff;
+  border-radius: 50%;
+  animation: app-splash-spin 0.9s linear infinite;
+}
+.logo-loading-logo {
+  width: var(--ll-logo);
+  height: var(--ll-logo);
+}
+
+.logo-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+/* 与文字同行（气泡、状态行） */
+.logo-loading--inline {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 8px;
+  vertical-align: middle;
+}
+/* 撑满父槽，用于卡片/列表的内容区 */
+.logo-loading--fill {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 96px;
+}
+/* 盖住父级（父级须 position:relative）。替代 <Spin spinning>：保留子树挂载，表单/编辑器状态不丢 */
+.logo-loading--overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #fff;
+}
+.logo-loading--tiny .logo-loading-ring {
+  --ll-ring: 16px;
+  --ll-logo: 14px;
+  --ll-border: 2px;
+}
+.logo-loading--small .logo-loading-ring {
+  --ll-ring: 28px;
+  --ll-logo: 24px;
+  --ll-border: 2px;
+}
+.logo-loading-text {
+  font-size: 13px;
+  color: #8c8c8c;
+}
+/* 页面级加载占位：铺满 Content 并居中。Content 是 flex 列布局里的 flex:auto 子项、高度确定，
+   所以这里的 height:100% 有解——不用 calc(100vh - 顶栏 - 横幅) 这种会随横幅显隐算错的魔法数 */
+.page-loading {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* antd Table 的 loading 走 Spin 的 nested 模式。它给自定义 indicator 的接法是 cloneElement 把
+   `.ant-spin-dot` 合并到标识元素上（antd/es/spin/Indicator），同时按**它自己圆点**的尺寸给成
+   20px 绝对定位盒（top/left 50% + margin:-10px）——64px 的环落进去会被推偏约 22px，还被
+   inline-block 的 1em 盒子箍住。按 antd 的完整链路多带一级类名（0,4,1 压过它的 0,3,1）把布局
+   交回来：撑满 `.ant-spin` 那层（它已 absolute inset 0），居中交给 .logo-loading 自己的 flex。 */
+.ant-spin-nested-loading > div > .ant-spin.ant-spin-spinning > .logo-loading.ant-spin-dot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+/* ---------- 首屏品牌加载屏：logo 居中，加载动画环在 logo 周围旋转（与官网一致） ---------- */
+.app-splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  /* 999 而非更高：须低于 antd Modal 默认 z-index(1000)，否则加载期间点「关闭」时确认弹窗被 splash 盖住 */
+  z-index: 999;
+}
+/* splash 顶部骨架条：对齐正式头部（64px、padding 24px、白底 + 分隔线），右侧复用 WindowControls，
+   加载期间窗口即可拖动/最小化/最大化/关闭；App 挂载后随 splash 一起卸载 */
+.app-splash-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid #ebeef5;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.app-splash-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 700;
+}
+.app-splash-bar-logo {
+  width: 28px;
+  height: 28px;
+}
+/* 加载环自转。名字保留 app-splash-* 是因为启动屏(React 之前)也在用它——实际服务 splash 与 .logo-loading 双方 */
+@keyframes app-splash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* 选中那一枚是实心主色，antd 文本按钮的两套 hover 底色在上面都不成立：普通款是 6% 黑（压在蓝底上
+   发脏），danger 款是淡粉 `colorErrorBg`，配着仍是白色的图标既糊又串色。统一换一层透明白，
+   图标保持白——这才是实心底上「反色」该有的样子。（`:not(:disabled)` 是给「只剩一页」那颗留的。） */
+.page-chip.is-active .ant-btn:not(:disabled):hover {
+  background: rgba(255, 255, 255, .24);
+}
+
+/* ---------- 报表设计器：筛选控件不要聚焦装饰 ---------- */
+
+/* 那几颗 antd 控件（Select / DatePicker）的**内层 input** 一拿到焦点，antd 就给整只控件加一圈
+   主色边框 + 主色光晕，范围控件还会在内层输入框底下画一条主色横条（`.ant-picker-active-bar`，
+   实测 87px 宽）。设计器画布上这几颗就长在卡片边上，那一圈蓝在一份报表的观感里是纯噪音。
+   **只管设计器这一块**：应用别处的输入框照旧有聚焦反馈。
+
+   选择器得压过 antd 自己那条
+   `.ant-select-focused:not(.ant-select-disabled).ant-select:not(.ant-select-customize-input) .ant-select-selector`
+   （(0,5,0)，而 antd 的样式是运行时注入到 head、排在静态表之后）——所以这里是**有意**用
+   `!important` 盖掉一个第三方库的交互态，不是随手加权重。`#d9d9d9` 是这套主题下 antd 常态边框
+   （`colorBorder`，实测值）。 */
+.report-designer .ant-picker-active-bar {
+  display: none !important;
+}
+.report-designer .ant-picker-focused {
+  border-color: #d9d9d9 !important;
+  box-shadow: none !important;
+}
+.report-designer .ant-select-focused .ant-select-selector {
+  border-color: #d9d9d9 !important;
+  box-shadow: none !important;
+}
+
+/* 工具箱里**用 Tabs 当选择器**的地方（现在是元数据表单的类型页那一处；
+   列表页的二级分组 2026-10-03 已改成顶部筛选行，不再用 Tabs）：
+   Tabs 只当选择器用（内容在别处），空的内容区要藏掉、别留一条高度；
+   标签栏别换行——装不下的由 antd 自己收进「更多」下拉。 */
+.tools-subtabs > .ant-tabs-content-holder {
+  display: none;
+}
+.tools-subtabs > .ant-tabs-nav {
+  margin-bottom: 0;
+}
+
+/* 文件列表里行内的小动作（另存为 / 删除）：平时淡着，指上去才亮——不抢文件名的视线 */
+.tool-row-act.ant-btn {
+  opacity: 0.45;
+}
+.tool-row-act.ant-btn:hover {
+  opacity: 1;
+}
+
+/* 工具箱右侧预览区：**全屏目标就是这一层**（连标题栏一起全屏，与目录树的 `.preview-area` 同一套口径）。
+   进全屏后它脱离外层卡片、进 top-layer —— 底色与内边距得自己给，否则贴边、且露白底。 */
+.tools-preview-area:fullscreen,
+.tools-preview-area.sp-app-fullscreen {
+  padding: 12px;
+  background: #f0f2f5;
+  overflow: hidden;
+}
+
+/* 预览区**右下角浮着**的一组动作（另存为 / 文件信息）——原来挂在预览标题栏、与工具条挤一行。
+   浮着不占排版、也不跟工具条抢位置；全屏时它在 `.tools-preview-area` 里面，跟着一起进。
+   z-index 压在预览之上、但在加载遮罩（.logo-loading--overlay 是 10）之下：
+   跑起来时遮罩要盖住它（那会儿也不该另存为）。
+   ⚠️ 两颗按钮**各浮各的**（各带白底与投影），不是包在一个胶囊里 —— 用户口径「底部按钮要分开」。 */
+.tools-preview-float {
+  position: absolute;
+  right: 60px;                 /* 原 50：再往左 10 */
+  bottom: 40px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;      /* 用户口径：**垂直排列**（原来横着并排） */
+  /* 两块**一样宽**：列向 flex 的 `stretch` 会把它们拉到最宽那块（文案长的那个）的宽度。
+     别用 `flex-end` —— 那是各自宽度、只对齐右沿，看起来一凸一凹。 */
+  align-items: stretch;
+  gap: 10px;
+}
+.tools-preview-float .ant-btn {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(15, 26, 60, 0.10);
+  border-radius: 999px;
+  /* 磨砂要**看得出来**才叫磨砂。白色半透明压在白色的 PDF 页上等于没效果 ——
+     所以靠三样把它「显出来」：底色偏冷（不是纯白）、描边略深、投影略重，
+     外加一道顶部内高光；模糊只对底下真有内容的地方起作用（滚动的页面边缘、文字会糊开）。
+     ⚠️ 两个按钮**同一套样式**（用户口径：不要一轻一重）。 */
+  background: rgba(230, 239, 253, 0.62);
+  backdrop-filter: blur(16px) saturate(1.9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.9);
+  box-shadow: 0 6px 18px rgba(15, 26, 60, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #26314a;
+}
+.tools-preview-float .ant-btn:hover,
+.tools-preview-float .ant-btn:focus {
+  background: rgba(214, 230, 253, 0.9);
+  border-color: rgba(22, 119, 255, 0.34);
+  color: #1677ff;
+}
+
+/* 文件信息的每一格：**一行到底**（长路径、长时间都不换行，放不下就省略号，悬停出全文） */
+.tool-info-cell {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 文件信息那张表：**不许撑出容器**。
+   六列 + `white-space: nowrap` 时，表格默认按内容排布 ⇒ 整张表比容器宽 ⇒ 右边冒出横向滚动条。
+   锁成 `table-layout: fixed; width: 100%`：列宽按容器分，格内自己省略号（见 .tool-info-cell）。 */
+/* ⚠️ 必须写到 `.ant-descriptions-bordered > .ant-descriptions-view > table` 这么长：
+   antd 自己给 bordered 那张表写了 `table-layout: auto`（选择器里带 `:where(...)`，而 `:where()`
+   的**特异性算 0**，所以它实际是 3 段）——只写 `.tools-info .ant-descriptions-view table`（2 段）
+   压不过它，真机上算了半天还是 auto、表格纹丝不动地撑到 909px。 */
+.tools-info .ant-descriptions.ant-descriptions-bordered > .ant-descriptions-view > table {
+  table-layout: fixed;
+  width: 100%;
+}
+.tools-info .ant-descriptions-item-label,
+.tools-info .ant-descriptions-item-content {
+  min-width: 0;
+}
+
+/* 工具箱列表页的卡片：平时是干净白卡，**指上去边框才变成本组主色**（色系不靠粗边来喊） */
+.tool-card {
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+/* 悬停：一族一个描边色（下面那六条），再轻轻抬一下——比只换描边更像「一张卡」 */
+.tool-card:hover {
+  box-shadow: 0 6px 20px rgba(15, 26, 60, 0.08);
+  transform: translateY(-1px);
+}
+.tool-card.g-pdf:hover { border-color: #fa541c; }
+.tool-card.g-image:hover { border-color: #eb2f96; }
+.tool-card.g-sheet:hover { border-color: #2e9e44; }
+.tool-card.g-word:hover { border-color: #2b579a; }
+.tool-card.g-ppt:hover { border-color: #c43e1c; }
+.tool-card.g-gen:hover { border-color: #722ed1; }
+
+/* 工具箱搜索框：**空着的时候**把 placeholder 居中显示。
+   `:placeholder-shown` 只在「输入框为空、正在显示 placeholder」时命中——一打字就自动回到左对齐，
+   光标与文字不会跟着文字飘（不必为这件事挂 React 状态去切类名）。
+   ⚠️ **不要再补 `padding-right`**：原以为要补左侧那枚放大镜的半个身位，实测两边基本抵消
+   （前缀 ~20px、右侧 `allowClear` 的叉位 ~16px），居中点只偏 +2px（560 宽里 0.35%）；
+   补 20px 反而把文字推到偏左 8px。见 F:/tmp/qrestore.mjs 的实测口径。 */
+.tools-search .ant-input:placeholder-shown {
+  text-align: center;
+}
+
+/* ---------- i 族画布**编辑态**（ICanvasEditor） ----------
+   元素本体是 `elementHtml` 出来的 HTML（与落盘那份同一份渲染），
+   选中框/把手/辅助线都是压在上面的**覆盖层** —— 不包住元素本体，
+   否则拖动与命中都要跟元素自己的 `position:absolute` 打架。 */
+.ice-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #f5f6fa;
+  /* **四边都留 20**（2026-10-17）：横向从前是 0 —— 纸比视口窄时靠 `margin:auto` 居中，
+     看不出问题；一按 100% 让纸**宽过视口**（横向滚动条出现），auto 边距当场归零，纸就贴着
+     滚动容器的左右边，而当前页那圈 `outline-offset:2px` 画在纸**外面**，左右两条正好被
+     容器的 `overflow:auto` 裁掉，屏幕上只剩上边那一条（用户报的就是这个）。
+     给横向留 20 与纵向那圈同数：纸贴边时那圈边框仍有地方可画，滚到两端各看得见一条。
+     **不改变「自适应宽度」的观感**：`useICanvasDoc.fitTo` 按 `clientWidth - 48` 留了 24 的
+     边，加 20 内边距之后 auto 边距还剩 4，合起来仍是 24。 */
+  padding: 20px;
+  /* **只为「整摞纸比视口矮时垂直居中」**（用户口径：「页面都要垂直居中」）——
+     靠 flex 项上的 `margin: auto` 来做，不用 `justify-content`：后者在内容**高于**视口时
+     会把顶部切掉且滚不到（那个坑很出名）。`auto` 的语义正好相反：有余量就居中、没余量就归零。 */
+  display: flex;
+  flex-direction: column;
+}
+/* **按住空格 = 抓手**（用户口径 2026-10-08：「按住 space 键可以移动画布」）：
+   指针变抓手，拖哪儿画布跟着走（逻辑在 `ICanvasEditor` 的 `panReady` 那一段）。
+   ⚠️ **里面的元素自己带 `cursor: move`** —— 不 `inherit` 的话，指针一进画布就变回移动箭头，
+   看着就不像在挪画布（那时拖下去挪的其实是画布，光标却说是挪元素）。 */
+.ice-viewport[data-ice-pan] {
+  cursor: grab;
+}
+.ice-viewport[data-ice-pan] * {
+  cursor: inherit;
+}
+.ice-viewport[data-ice-pan][data-ice-drag='pan'] {
+  cursor: grabbing;
+}
+
+/* 空格抓手模式下，**滚动条那一列不跟着变抓手**（用户口径：「space 按下拖动和滚动条好像有冲突」）：
+   滚动条归浏览器，光标说「能拖画布」、拖下去却是滚滚动条，那一下就会觉得别扭。
+   ⚠️ 与上面那条 `* { cursor: inherit }` 配套：那条让画布里的元素跟着变，这条把滚动条摘出来。 */
+.ice-viewport[data-ice-pan]::-webkit-scrollbar {
+  cursor: default;
+}
+
+/* **画布上的一拖，只许是「挪东西 / 挪画布」，绝不许起「选字」**（用户口径 2026-10-09：
+   「ick 中按住 space 拖动有 bug：按住只要拖动就自动滚到页面底部或最后一页底部」）。
+   真机日志（CDP 挂钩子抓的）原话：`pointerdown@画布 元素: mo` → `selectstart` →
+   `selectionchange 选了几个字: 16` → 0.15 秒后 `scroll事件 div.ice-viewport 从 500 到 942`，
+   **一条 JS 调用栈都没有** —— 是浏览器替「选区」自己滚的，不是我们哪行代码。
+   只要选区起得来，指针一拖出下沿，浏览器就一路往下滚到 `可滚到`（＝最后一页的底），
+   而且松手前不会停。三条按下路径都留着这个口子：
+     · 分支 ③（按在没选中的东西或空白处）只 `onSelect([])`，不 `preventDefault`；
+     · 分支 ② 那条 `if (!orig.size) return`（按下的元素**不在当前页**）在 return 前也没补；
+     · `.ice-sel` 那层覆盖框盖在元素上，按下去同样落到分支 ③。
+   在这儿从源头断掉：`user-select: none` ⇒ 压根没有选区可起，三条路一起消失。
+   这本来也对 —— 画布上的字要改是双击进下面的就地框，不是在上面拉选。
+   🔴 就地改字框必须**显式**把选择性要回来：`user-select` 会往下传，不写这几行就改不动字。
+   （同类先例见 `.pf-*` 那几行：「行是整行拖拽源：禁文本选择，避免按下拖动时浏览器先选中文字」。） */
+.ice-viewport,
+.ice-viewport * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ice-viewport .ice-rf-box,
+.ice-viewport .ice-rf-box *,
+.ice-viewport input,
+.ice-viewport textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+/* chip 是**例外**：它要的是「整块选中」（点一下就选上、退格整个删掉），
+   不是可以划开来选一半 —— 上面那条 `.ice-rf-box *` 会盖掉 `RF_CSS` 里那份，
+   所以在这儿用同等特异度、靠次序把它要回来。 */
+.ice-viewport .ice-chip {
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.ice-scaler {
+  /* `zoom` 由内联样式给（工具条那条缩放）；这一层只负责居中与留白。
+     ⚠️ `margin: auto`（不是 `0 auto`）：横向居中照旧，**纵向**在纸堆比视口矮时也居中；
+     没余量时四个 auto 都归零 ⇒ 顶格，滚动照旧。
+     🔴 `position: relative`（第八十八轮）**只为 `.ice-guides` 那一层当包含块**：
+     参考线从「住在某一张纸里」搬到了这一层（见 `.ice-guides`），它得有个定位祖先 ——
+     不给的话 `absolute` 会一路找到初始包含块，跟着滚动/缩放一起错位。
+     ⚠️ 这一层里除了纸只剩那一层参考线（都是 `absolute` 的纸内覆盖层在更里面），
+     给 `relative` 不会把谁的定位祖先换掉。 */
+  position: relative;
+  margin: auto;
+  width: fit-content;
+}
+.ice-paper {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+/* 🔴 **拖元素那几秒，纸沿不再是硬裁**（用户口径 2026-10-12 第八十七轮
+   「跨页拖拽组件拖出页边缘会看不见」）。
+   `.ice-paper` 的 `overflow:hidden` 是画布上**唯一**那层裁剪祖先（`.ice-scaler` 一个 overflow
+   都没有、`.ice-viewport` 是滚动容器），而拖动只写一颗 `transform`（`.ice-ghost`）——
+   被拖的那一件**人还在纸里**，一过纸沿就被裁掉，屏幕上就是「拖出去就没了」。
+   放开裁剪只管**拖元素**那两档：`move`（挪位置）与 `resize`（改尺寸，一样能把件拖出纸沿）。
+   ⚠️ **不含 `pan`**（空格平移）：平移放开只会让满屏的溢出件一起乱露，零收益。
+   ⚠️ 放手即恢复 —— `data-ice-drag` 只在手势起止时变，不是每帧。
+   ⚠️ 代价（如实记）：拖动那几秒里，**别的**本就超出纸面的件也会跟着露出来（同一件事的另一面）。 */
+.ice-viewport[data-ice-drag='move'] .ice-paper,
+.ice-viewport[data-ice-drag='resize'] .ice-paper {
+  overflow: visible;
+}
+/* **iCanvas 右栏那几张卡片的外壳**。
+   🔴 2026-10-09 起它**不再画任何东西**（从前这里是整整一套：灰蓝底 + 10px 圆角 + 内边距，
+   与报表那一栏**逐项都不同**）。卡片本体 —— 白底 / `#e8eef7` 边 / 8 圆角 / 32 高的标题栏 ——
+   已经归 `ReportPanelKit` 的 `Block`，**与报表那一栏同一份**（用户口径：「把 ick 右侧里面的表单
+   样式统一成 irt 右侧面板中一样的风格，这样两个面板风格统一，用户使用起来方便」）。
+   这一层只剩三件事：块与块之间的 12px（刻度见 `ReportPanelKit` 的 `GAP.block`）、
+   整张卡当拖拽落点（`.is-drop`）、以及 `FormRow` 挂在 `RowWide` 上的 `.pf-field` 那条钩子。 */
+.pf-block + .pf-block {
+  margin-top: 12px;
+}
+
+/* 🔴 **一行里只有一件控件时，它吃满整宽**。
+   报表那一栏的每一格实测就是整宽（Select / Segmented / Button 都是 335 = 块身内宽），
+   而这里从前的写法是「挨个写死宽度」（铺法 96、不透明度 70、纸张 `flex:1`…）——同一个右栏
+   两种读数。判据收在这一处之后，四十几个调用点谁也不必记得传 `WIDE`，
+   **写死宽度的那几处才是要删的**（见 `FormRow` 那段注释）。
+   ⚠️ 只管**独占一行**的那一颗：行里还有别件的（`FILL` 平分，或有定宽的那颗）不落这一条。 */
+.pf-field > *:only-child {
+  width: 100%;
+}
+/* 页眉/页脚那一格**富文本**与右边那颗对齐按钮同行 ⇒ 它吃剩余、按钮按自身宽（同报表那条
+   「会长文本的一律 `FILL`」）。`min-width: 0` 是重点：缺了它富文本格的 `min-width: auto`
+   会按内容撑住不缩，那颗按钮就被挤出卡片（这一栏 225px 宽，撑不下两件都不缩的东西）。 */
+.pf-field > .hf-rich {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* 「同一张卡里的第二段」那条小标题（`.pf-sub-h`）**2026-10-09 删了**：ick 那一栏改成
+   **一件事一张卡、卡头一个短名字**（用户口径：「ick 中的配置设计和布局要和 irt 一样，
+   当前不对，删除冗余」）—— 卡头自己就是那个短名字，卡内不再需要第二条细分隔线。
+   这一族类名到此为止，**别再为它补一条**：有了它，同一个词就会在卡头与段头各印一遍。 */
+/* 底图那一行的**小预览**：与同排控件等高（27）、圆角小方块 —— 一眼看出选的是哪张。
+   （图是从磁盘选的，本来就没名字可给，所以只给缩略图不给文件名。） */
+.pf-thumb {
+  width: 44px;
+  height: 27px;
+  object-fit: cover;
+  border: 1px solid #e5eaf3;
+  border-radius: 4px;
+  background: #fff;
+}
+/* **选中的文件列表**（识别转换）：一行一份，**顺序就是页序** —— 拖左侧抓手重排
+   （用户口径：「面板中直接显示出选择的文件列表，而且要支持 dnd 拖拽排序，合并的时候就按顺序进行」）。 */
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* 左边那 8px 是留给**拖拽抓手**的（用户口径：「文件列表左侧的手柄太贴近左边了」）——
+     抓手本身才 14px 宽，贴着卡片边看着像压在框线上；右边 4px 够放 ✕ 就行。 */
+  padding: 3px 4px 3px 8px;
+  background: #fff;
+  border: 1px solid #eef1f6;
+  border-radius: 6px;
+  font-size: 12px;
+}
+/* **点一行 = 打开预览**（用户口径：「列表点击可以直接的开预览」）：
+   可点的那几行给手型与悬浮反馈；没给 `onOpen` 时（不可点）这一条不挂上去。 */
+.pick-row.is-openable {
+  cursor: pointer;
+}
+.pick-row.is-openable:hover {
+  border-color: #bae0ff;
+  background: #f5faff;
+}
+.pick-row-grip {
+  cursor: grab;
+  opacity: 0.45;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.pick-row-n {
+  flex: 0 0 16px;
+  text-align: center;
+  color: #86909c;
+  font-size: 11px;
+}
+.pick-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1f2329;
+}
+/* 行尾那个**只读读数**（纸张尺寸这种）：做成**胶囊**（用户口径：「右侧的宽高使用胶囊样式」）——
+   与 AI 面板那几颗（「全部」）同一套造型：999 圆角 + 浅蓝底 + 蓝字，推到最右。 */
+.pf-pill {
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f0f5ff;
+  color: #1677ff;
+  /* 字号与这一栏里其它小字同一档（12）—— 从前是 11，与报表那一栏的 `StatusChip`
+     （`TEXT.hint` = 12）并排就看得出来差一号。 */
+  font-size: 12px;
+  /* **高度与同排控件一致**（用户口径：「右侧胶囊高度也要统一一样的」）：
+     这块面板里的控件实测 Select 27 / Segmented 27 / InputNumber 25~27 / Pagination 27，
+     而胶囊原来只有 20 —— 站在一起明显矮一截。 */
+  height: 27px;
+  line-height: 27px;
+  white-space: nowrap;
+}
+/* 页数那一行里的分页控件**跟右边的胶囊一条中线**（用户口径：「后边的分页要 antd 组件且水平对齐」）：
+   antd `simple` 的分页自带一圈内边距，光靠行的 `align-items: center` 还不够 ——
+   它自己是个 inline-flex、量出来比 18px 的标签高，看着就偏下。钉一下高度与对齐。
+   ⚠️ 宿主是 `.pf-field`（`FormRow` 里那只控件行）—— 从前写的是 `.pf-row`，那一族类已随
+   「ick 表单改用报表那套原件」一起删了。 */
+.pf-field .ant-pagination-simple {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+}
+/* 🔴 **分页里面那几个元件也要一条基线**（用户口径：「分页里面的元件为什么没有水平对齐」）：
+   `‹`〔输入框里的 1〕`/`〔4〕`›` 各是各的盒子，而它们的**字号不一样**
+   （antd 分页不跟着 `size="small"` 缩字号，于是它按 14px 排，而这块面板是小号 12px），
+   基线一错开，屏幕上就是「箭头在上、斜杠在下」。
+   修法：把这几段的字号与行高**统一成一套**，箭头那两颗再改成 flex 居中（它是 SVG，
+   靠行高居中会受 font 的 ascent/descent 摆布）。 */
+.pf-field .ant-pagination,
+.pf-field .ant-pagination-simple-pager,
+.pf-field .ant-pagination-simple-pager input,
+.pf-field .ant-pagination-slash {
+  font-size: 12px;
+  line-height: 22px;
+}
+.pf-field .ant-pagination-slash {
+  margin: 0 6px;
+}
+.pf-field .ant-pagination-item-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 🔴 **整张卡就是落点**（识别转换那份文件列表）：拖到卡上任意一处都算，卡自己高亮 ——
+   用户口径：「不要单独的拖拽区域，让文件列表整个面板都支持拖入」。
+   （原来那条独立的虚线格子撤了；列表空着时给的那句提示见 `.pf-drop-hint`。）
+   ⚠️ **高亮画在里面那张卡上**（`> div` 就是 `ReportPanelKit` 的 `Block`），不是这层壳上：
+   壳子与卡片同尺寸、卡片白底不透明，画在壳上什么也看不见。
+   ⚠️ 两条 `!important` 不是图省事：卡片那身皮是**内联样式**（`BLOCK_BOX`），
+   内联恒压过样式表，不写 `!important` 这两条等于没写（拖上去一点反应都没有）。 */
+.pf-block.is-drop > div {
+  border-color: #1677ff !important;
+  background: #f5faff !important;
+}
+/* 列表空着时那一句「把文件拖到这里」：与列表同宽、居中，不占额外高度（有文件就不渲染） */
+.pf-drop-hint {
+  padding: 10px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #86909c;
+}
+/* 挑图弹窗里那一列 */
+.img-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 340px;
+  margin-top: 8px;
+  overflow: auto;
+}
+.img-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #4e5969;
+}
+.img-item:hover {
+  background: #f2f6ff;
+}
+.img-item.is-on {
+  background: #e8f1ff;
+  color: #1677ff;
+}
+.img-item-n {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+/* 颜色下拉里那个小色块（工具条上的 A 与菜单项各一个） */
+.hf-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+/* **页眉页脚那一格**：TipTap 是 headless 的，样式全在这儿给它。
+   工具条在上（浅底 + 一条分隔线，一眼看得出「这是个能改格式的输入框」）、正文在下一行。
+   ⚠️ 字号不写死在这儿：跟着档位走，由 `.hf-rich` 上的 `--hf-fs` 给（见 HFRichField）。 */
+.hf-rich {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+.hf-rich:focus-within {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.08);
+}
+.hf-rich-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  padding: 2px 4px;
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+.hf-rich-tools .ant-btn {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  font-size: 12px;
+}
+/* 工具条里那两条竖线：把「改字」与「插入」分开 */
+.hf-rich-sep {
+  width: 1px;
+  height: 14px;
+  background: #e8e8e8;
+  margin: 0 3px;
+}
+.hf-rich-body-wrap {
+  position: relative;
+}
+.hf-rich-body {
+  outline: none;
+  font-size: var(--hf-fs, 12px);
+  line-height: 1.5;
+  padding: 4px 6px;
+  /* **默认两行高**（用户口径：「富文本高度默认两行」）：行高 1.5 ⇒ 两行 = 字号 × 3。
+     跟着 `--hf-fs` 走，改了字号也还是两行。原来给的是 24px（一行半）——
+     填一行显得空、第二行又挤。 */
+  min-height: calc(var(--hf-fs, 12px) * 3);
+  /* 🔴 **不设上限，高度跟着内容长**（用户口径 2026-10-08：「页眉页脚不要限制高度，栏高要自适应」）。
+     这里原本钉着 `max-height: 132px; overflow: auto` —— 那是「两行高」那版一起给的：
+     写够七八行（或字号一大、三四行就够）之后，这一格**自己长出内滚动条**，外面的「第 N 栏」
+     那一行也跟着停在那儿不动了：内容明明还长着，框却是死的。
+     `min-height` 是**默认两行**（空着也够点进去），`max-height` 是**天花板** —— 两者不是一回事，
+     现在只留前者。长起来之后整块由外层 `.pf-scroll` 滚，这一格不再有自己的滚动条。 */
+  overflow: visible;
+}
+.hf-rich-body p {
+  margin: 0;
+}
+.hf-rich-ph {
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  font-size: 12px;
+  color: #bfbfbf;
+  pointer-events: none;
+}
+/* 编辑态**一页一页连着画**（所见即所得）：纸与纸之间留一条缝 —— 与落盘那份文档里
+   `.page { margin: 20px auto }` 同一个意思，屏幕上就是「一张张纸摞下来」 */
+.ice-paper + .ice-paper {
+  margin-top: 24px;
+}
+/* **每张纸在纸堆里横向居中**：各页可以有自己的纸（第 2 页换成 A3 横那种），
+   宽度不一时靠左边对齐会参差不齐 —— 居中之后一叠纸看起来才是一叠 */
+.ice-paper {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* **指着哪一页**（点下去「当前页」就落到它 —— 新件的插入页、跨页拖动落哪一页，都看那个页号）：
+   一道**淡蓝**边，故意比下面那条当前页**浅一档**，两级扫一眼分得开。
+   🔴 **只在没有手势时露**（2026-10-12 第一百零四轮，用户口径「页面hover以及选中态要明显，当前不清晰」）：
+   · 拖动中指针底下一页一页扫过去（跨页拖动那几秒，纸正从指针底下过）⇒ 边一闪一闪，纯噪声；
+   · 空格抓手时整摞纸在挪，同一条理由。
+   ⚠️ 闸写成 `[data-ice-drag='']` —— **空串**，判的是属性的**值**不是它**在不在**：
+   `dragging` 的初值就是 `''`，React 照样把属性写出来（实测 `renderToStaticMarkup` 给的是
+   `<div data-ice-drag=""></div>`）。写成 `[data-ice-drag]` 会**恒真**（那属性一直在，
+   等于这道闸从来没生效）；反过来哪天有人把它改成 `{dragging || undefined}`，这条就**永远不成立**
+   ⇒ hover 一辈子不出现，且一处都不报错。
+   ⚠️ `:not(.ice-paper-cur)`：当前页那一圈本来就最浓，hover 再叠一层只会把浓的那条**换浅**。
+   ⚠️ 实线不是随手选的：虚线在这张画布上已经被**版心线 / 栏线 / 布局网格**占满了
+   （`.ice-margin` / `.ice-col` / `.ice-grid`，全是「只给人看的尺子」）—— hover 用虚线会读成同一族。 */
+.ice-viewport[data-ice-drag='']:not([data-ice-pan]) .ice-paper:not(.ice-paper-cur):hover {
+  outline: 2px solid #a8c5f0;
+  outline-offset: 2px;
+}
+/* **当前页**（点哪一页、新件插到哪一页、跨页拖动落哪一页都看它）。
+   🔴 第一百零四轮从「1px `#a8c5f0`、别抢戏」提到 **2px 主色**（同一句用户口径）：那一档的色号
+   与画布底 `#f5f6fa` 太接近，缩到「整页可见」时根本找不着自己在哪一页。
+   ⚠️ `outline` 不占布局（纸的宽高由 `geo.w/h` 说了算），`border` 会把内容挤走。
+   ⚠️ **也别用 `box-shadow` 画外晕**：`.ice-paper` 自己那条投影（`0 2px 14px rgba(0,0,0,.2)`）
+   会被整条盖掉，纸会突然变「平」；而 `filter` / `transform` / `opacity` 那一类**碰不得** ——
+   `.ice-paper` 现在**不是层叠上下文**（`position:relative` ＋ `z-index:auto`），件与件谁压谁
+   全靠这一条（见 `icanvas-layer-floor.spec.ts`），加一个就把件按纸**关起来**了。
+   ⚠️ 几何与 hover 那一档**逐点相同**（同 `outline-offset: 2px`）：两档之间动的只有颜色与粗细，
+   纸不会「跳」一下。 */
+.ice-paper-cur {
+  outline: 2px solid #1677ff;
+  outline-offset: 2px;
+}
+/* 版心参考线：纸面减四边页边距。**它不是元素**，只给人看 */
+.ice-margin {
+  position: absolute;
+  border: 1px dashed #d6dae3;
+  pointer-events: none;
+}
+/* **栏参考线**：开了分栏之后每一栏一个虚线框 —— 「这一栏到哪儿为止」是分栏最缺的那把尺子
+   （没有它，用户只能靠数元素猜栏宽）。与版心线同一套，也只给人看：预览/PDF/DOCX 里没有它。 */
+.ice-col {
+  position: absolute;
+  border: 1px dashed #d6dae3;
+  pointer-events: none;
+}
+/* ⚠️ 这一层**不是层叠上下文**（只有 position:absolute、没有 z-index）—— 于是 `z-index` 没设的
+   那些件**完全按树序画**，「插在谁后面」＝「画在谁上面」。就地编辑层正是靠这一条与元素**同层**的
+   （用户口径 2026-10-12「跟元素自己的层级」），所以别给这一层加 z-index / transform / filter。
+   ⚠️ 里面的 `.ice-frag` **故意没有样式**：元素本体**一片一件**装进来，它只负责把编辑层夹在
+   正确的两份 HTML 中间（见 `ICanvasEditor` 的 `bodyPartsByPage` / `editSlotAfter`）。 */
+.ice-body {
+  position: absolute;
+  inset: 0;
+}
+/* **布局网格的虚线参考线**（用户口径 2026-10-10：「把表格改成布局，只显示虚线不需要实际线框」）：
+   每格一个虚线框 —— 网格本身**不在渲染里**（格里的件各自绝对定位，见 `tableLayoutHtml`），
+   编辑档里全靠它才看得出「哪些件是摆在一张网格里的」。与版心线 / 栏线同一套：只给人看 ——
+   预览、分享、HTML、PDF、PNG、DOCX 里一格都没有。
+   ⚠️ `pointer-events:none`：划过格子线不该挡住底下的件。
+   ⚠️ z 压在 `.ice-cells`（格选区那层淡蓝）**下面**：选中的那一格要盖得住它。 */
+.ice-grid {
+  position: absolute;
+  border: 1px dashed #c8cfda;
+  pointer-events: none;
+  z-index: 999998;
+}
+/* ⚠️ `border-style` **由行内逐边覆盖**（用户口径 2026-10-11「有框线的边不画虚线」）：
+   那条边已经画得出真线 ⇒ 行内给 `none`（1px 的虚线压在真线上显脏）。**别在这里收死**它。 */
+/* **表格里选中的那一格**（画布上点一格，或右栏那张小网格里选一片）：**一层淡蓝底，就这一层**。
+   「新件加到哪一格」全靠它看得见 —— 没有它，从元素库点一下等于闭着眼放。
+   🔴 **2026-10-11 撤掉描边**（用户口径「单元格选中只需要变背景色就行，不需要边框变样式」）：
+   从前这里还跟着一条 `outline: 1px solid #1677ff` —— 它**压在表格自己的框线上**，把那一格的
+   线画粗、还换了个颜色 ⇒ 看着就像「选中把边框样式改了」，而选中只需要说清「是哪一格」。
+   底色已经把这句话说完了，框线归表格自己那份定义管。
+   z 压在 `.ice-sel`（1000000）下面：表被选中时，那条蓝边还要看得清。 */
+.ice-cells {
+  position: absolute;
+  background: rgba(22, 119, 255, 0.1);
+  pointer-events: none;
+  z-index: 999999;
+}
+/* **拖到这一格上**（松手就落进来）＝「可插入处」。
+   🔴 **2026-10-11 第二次改**（用户口径「拖入元件到单元格也同理，但换个同色系的颜色，当前太突兀了」）：
+   上一版是一圈**绿描边**（`#389e0d`，2px 边框 ＋ 同色 18% 底）—— 绿跟画布这一套蓝
+   **不是一个色系**，跳出来太抢眼。现在两件事一起改：
+   ① **描边撤掉**，与 `.ice-cells` 一样只留底色（理由见它那一条）；
+   ② 换回**同一个蓝**（`#1677ff`），只把**深浅**拉开：已经选中的那一格 10%、落点 26%
+      ⇒ 一个色系两种深浅：**浅 = 已经选中**、**深 = 松手落这儿**，不必再靠换个色相去喊。
+   ⚠️ 这个框**只在真的落得进去时才画**（`dropTargetAt` 落回 `null` 就不画 —— 不在表上、
+   指针还在自己原来那一格、多选……），所以「深蓝 = 可插入」是**画出来就等于可插入**，
+   不需要再分「候选 / 生效」两档颜色。 */
+.ice-dropcell {
+  position: absolute;
+  background: rgba(22, 119, 255, 0.26);
+  pointer-events: none;
+  z-index: 1000006;
+}
+/* **拖动排序的插入线**：Flow 页上按指针算出的目标位置。
+   比落格底色高一层（它俩不会同时出现，但都盖在选中框上），只是一条线，不吃事件。 */
+.ice-flowslot {
+  position: absolute;
+  height: 3px;
+  border-radius: 2px;
+  background: #1677ff;
+  /* 白边 + 外发光：表格/选中框本身也是蓝的，单靠一条细线会被当成边框（用户 2026-10-19
+     「表格拖拽的时候也要有蓝色插入线」—— 线其实画了，只是和表的选中边框混在一起）。 */
+  box-shadow: 0 0 0 1px #fff, 0 0 0 4px rgba(22, 119, 255, 0.18);
+  pointer-events: none;
+  z-index: 1000009;
+}
+/* **列宽把手**：表内每两条列边界上一根窄条，拖它改列宽（Word 那个脾气）。
+   🔴 z 必须**高于 `.ice-sel`**：表被选中时选中框正好盖在表上，低了就一根都按不中。
+   ⚠️ 正因为这个 z，**骑在控制点上的那一小段必须在几何上挖掉**（`barPieces`，见 `.ice-rowhand`
+   那条注释）；挖掉的那一段条**不画**，不是靠 `pointer-events` 让路。
+   ⚠️ 窄条比那条边界宽（±3px，见 `colHands` 的 `left: x - 3`）才好按；两头各留 24px
+   （`TABLE_MIN_COL`）是为了不让某一列被拖成 0 宽 —— 那之后把手也按不中了。
+   ⚠️ 切过的那几段把宽高写进行内（`whole` 为假），没切过的一根**一个字节都不多写**。 */
+.ice-colhand {
+  position: absolute;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 1000005;
+}
+/* **划过才亮**：平时它是一根看不见的热区（画一条常驻的竖线会把表格画花），
+   但一划过去就得出声 —— 否则「列宽可以拖」这件事没有任何地方写着（用户口径里最烦的那类）。 */
+.ice-colhand:hover {
+  background: rgba(22, 119, 255, 0.35);
+}
+/* **行高把手**：表内每两条行边界上一根窄条，拖它改行高 —— 与 `.ice-colhand` **逐条对称**
+   （宽高对调、光标换轴、同一个 z、同一个 hover 色）。两族放一起看才看得出它们是同一件事。
+   🔴 **横贯整宽＝在两行的表里正好骑住左/右中点那两个 `.ice-handle`**（列宽把手骑上/下中点
+   是同一个位置关系）。这条**不再靠 z 硬压**：热条在 `barPieces` 挖掉控制点那 8×8 之后
+   才画出来（第一百一十一轮，用户口径「分不清是拖控制点还是拖行线」⇒「控制点优先，线让一小块」）
+   —— 缺口那几像素上指针落到把手上，其余地方仍然是这根条，`:hover` 亮起来就是
+   「这一下真的会拖到线」。⚠️ 所以**挖洞只改命中，不改长度**：一根条被切成几段时，
+   每一段照旧带着整根条那份 `data-colhand-rows` / `data-rowhand`。 */
+.ice-rowhand {
+  position: absolute;
+  height: 7px;
+  cursor: row-resize;
+  z-index: 1000005;
+}
+.ice-rowhand:hover {
+  background: rgba(22, 119, 255, 0.35);
+}
+/* **拖动中的「幽灵」**（用户口径 2026-10-11：「拖动组件移动位置要实时反馈，当前经常拖不顺畅」）：
+   被拖的那几件在拖动全程**不提交模型** —— 位置只体现在下面这两个变量上（写在 `.ice-viewport`
+   上，靠继承传给每一个后代），一个 React 组件都不重渲染；**松手那一刻**才把位置写进模型
+   （见 `ICanvasEditor` 的 `ghostStart` / `ghostMove` / `ghostClear` 与 `endDrag`）。
+   ⚠️ **量纲**：`.ice-scaler` 那一层是 CSS `zoom` ⇒ **层内的 px 就是文档坐标**，
+      `translate` 拿到的就是「指针位移 ÷ zoom」那一份，**不要再乘一次**。
+   ⚠️ 元素本体（`.blk` 那一族）**自己没有 `transform`**，所以这条不会跟谁打架；
+      打上这个类名的还有选中框与那张表的三层尺子（格虚线 / 格选区 / 分界线把手）。
+   ⚠️ 缺省值给 `0px`：类名在、变量还没来得及写（同一帧内）时是**原地不动**而不是跳一下。 */
+.ice-ghost {
+  transform: translate(var(--ice-ghost-x, 0px), var(--ice-ghost-y, 0px));
+}
+/* **拖动中那一件要压得过纸面**（用户口径 2026-10-12 第八十七轮「跨页拖拽组件拖出页边缘会看不见」——
+   真机走查逮到的**第二半**：松开裁剪只治好「拖到灰底上」，拖到**另一张纸上**照旧看不见）。
+   🔴 真因：`.ice-paper` 是 `position:relative` ＋ `z-index:auto`（**不产生层叠上下文**）
+   ⇒ 两张纸与件**同在 `.ice-scaler` 那一层**里按树序画，而第 2 张纸是后面的兄弟 ——
+   件住在第 1 张纸的子树里，一拖到第 2 张纸的范围上就被那张纸的白底整个盖住
+   （屏幕上只剩一个空蓝框，因为选中框 z 1000000 还在上面）。
+   ⇒ 拖动那几秒给**件本体**一个正的 `z-index` 就够了：同一个层叠上下文里，正数必压过 `auto`。
+   ⚠️ **只认 `.cel`**（件本体那一族）：`.ice-ghost` 还打在表格那几层尺子（`.ice-grid` 999998、
+      `.ice-cells` 999999、`.ice-colhand`/`.ice-rowhand` 1000005）与选中框上 —— 一起改就把它们拽下来了。
+   ⚠️ **1000 是个折中**：比用户「置顶」那串个位数大（拖动那几秒它该在最上面让人看得见），
+     又远低于选中框（1000000）与落点（`.ice-dropcell` 1000006）／分界线把手（1000005）——
+     框与把手照旧画在它上面。件**行内写了正数 `z-index`**（用户自己置顶过）的照旧赢行内那一份。
+   ⚠️ `resize` 那一档也带上：改尺寸同样能把件拖到另一张纸上面（它没有位移，只有层级）。
+   ⚠️ 松手即恢复：`data-ice-drag` 只在手势起止时变。 */
+.ice-viewport[data-ice-drag='move'] .cel.ice-ghost,
+.ice-viewport[data-ice-drag='resize'] .cel.ice-ghost {
+  z-index: 1000;
+}
+/* 编辑态那几层的**梯子**（层级从低到高）：
+   .cel（元素本体，z 由用户设） < .ice-guide（参考线） < .ice-sel（选中框） < .ice-rf-pop(公式小窗)。
+   🔴 数字**故意这么大**：元素的层级现在由用户说了算（右栏「置顶」就是 `max+1`，按几下就到个位数），
+   画布那几层覆盖物要是还用 5、999 这种小数，用户一置顶就把它盖住了 —— 症状是「弹窗被压在下面」。
+
+   🔴 **2026-10-12 第八十五轮：`.ice-rf`（就地改字框）从这把梯子上下来了** ——
+   用户口径「文字组件：选中的位置与尺寸，双击进入编辑还有一个位置与尺寸，这两个数据应该是
+   共享的」＋「还包含层级」：编辑框**就是元素框**，层级也**跟元素自己那一份**
+   （两处收在同一个 `paintZ` 上：**正数才写** `z-index`；0 / 没设 / 负的都不写，那时按树序 ——
+   它插在元素自己那一件的后面，见 `ICanvasEditor` 的 `bodyPartsByPage` / `editSlotAfter`）。
+   从前它钉死在 `z-index:1000020`、浮在所有件上面 ⇒ 双击改字的那一件**跳到最上层**，
+   与画布排的版对不上，正是用户报的那一条。
+   ⚠️ 于是「编辑框压在选中框（1000000）**下面**」成了常态：见 `.ice-sel-editing` ——
+   编辑期间那一件的选中框让位（不挡指针），否则点在编辑框里的每一下都被它吃掉。 */
+.ice-sel {
+  position: absolute;
+  outline: 1px solid #1677ff;
+  cursor: move;
+  z-index: 1000000;
+}
+/* **表格专用拖动手柄**（2026-10-19）：选中表或格里的任意件都显示在表左上角。
+   按它起手拖的永远是整张表（按框内会被下钻成格里的文字，插入线因此不出现）。
+   位置由渲染层按表的绝对坐标写 left/top；这里只负责长相与层级。 */
+.ice-move-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: #1677ff;
+  color: #fff;
+  cursor: move;
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+  z-index: 1000006;
+}
+.ice-move-handle:hover {
+  background: #4096ff;
+}
+/* **正在就地编辑的那一件**：选中框让位。
+   用户口径 2026-10-12「与元素框逐点相同」—— 两个框现在**逐点重合**，再画一圈描边就是
+   同一根线画两遍（蓝框由 `.ice-rf-box` 那圈不占布局的 box-shadow 画，位置尺寸都是模型那一份）。
+   🔴 **更要紧的是指针**：编辑框已经跟元素同层（见上面那条），而选中框是 1000000 ——
+   不让路的话点在编辑框里的每一下都落在选中框上，光标都放不下去、字都改不了。
+   ⚠️ **不是隐藏**：八颗把手还要能按 —— 框本体 `pointer-events:none`，把手逐个放行
+   （`pointer-events` 是可以被子元素重新打开的）。 */
+.ice-sel-editing {
+  outline: none;
+  pointer-events: none;
+}
+.ice-sel-editing .ice-handle {
+  pointer-events: auto;
+}
+/* 🔴 **只留布局那一件**：八颗把手的长相（8×8、实心 `#1677ff`、圆角 2、无描边）从
+   `SelectionChrome.HANDLE_STYLE` 来（**报表设计器 `.irt` 的八颗是同一份**，用户口径
+   2026-10-12 第九十五轮「ick/irt 组件选中都要显示 8 节点，而且要实心的，样式统一起来」）；
+   落点（含居中那半个身位）由 `ICanvasEditor` 内联写（要读 `HANDLE_SIZE`）。
+   从这里搬走颜色的理由很实：两处各写一份蓝，改一处必漂一处，而屏幕上分不出来。
+   ⚠️ `position: absolute` **不能删**：它是那两处的百分比落点能生效的前提
+   （`.ice-sel` 是与件等大的定位盒子）。 */
+.ice-handle {
+  position: absolute;
+}
+/* **两个连接点**（用户口径 2026-10-12 第八十八轮「一个文字组件要两个连接点，一个流入一个
+   流出，固定在组件中间一个左一个右，建立连接的点要同一个编号，这要清晰」）。
+   🔴 这一层**常驻在 DOM 里**（不像第八十七轮那颗把手只画在选中框上）——
+   每一个**顶层文字件**的左中一颗（流入）、右中一颗（流出）。
+   ⚠️ **2026-10-12 第九十九轮起不再常显**：默认收起、**指着那一件才露出来**，而**已经连上的
+   那一颗始终露着**（用户口径「文本组件的连接点默认隐藏，hover 上去显示，已经连接的节点
+   始终显示」）。三个触发点：① 指针压着那一件（`.ice-ports-on`，画布打类名）；
+   ② 那一件**被选中**（也是 `ice-ports-on`：空文字件压根不落 DOM、hover 不到它，
+   选中是它唯一能被指着的时候）；③ **连上的那一颗**（`.ice-port-on`）—— 与①②无关。
+   🔴 **摆在框内侧**（用户口径 2026-10-12 本轮的「把出入两个按钮放到框内侧」）：
+   左右各内缩 **8px**。上一版是**挂在框外**（让开 6px）——
+   贴着纸沿的那些件，两颗点整颗落在 `.ice-paper { overflow: hidden }` 外面被裁掉：
+   用户看不见它，自然也想不到能拖它。
+   ⚠️ **8px 的账**：框沿那八颗改尺寸把手里，正中两颗（`w` / `e`）是 8×8、**骑在框沿上**
+      （`margin: -4px`）⇒ 它们占 x∈[-4,4]。点 16px 宽、从框沿往里 8px 起 ⇒ 占 x∈[8,24]：
+      与把手之间留着 4px 的空档，**一个像素都不压**，也不至于把框沿那条边整条让出去。
+      🔴 起手是 **4px**（点占 x∈[4,20]，与把手恰好相邻），用户看过真机之后说
+      「两个按钮边距再加点」⇒ 本轮到 **8px**。再往里每 1px 就多盖住一点正文（见下面那条代价），
+      要再挪是一行的事。
+   🔴 **`z-index` 必须高过 `.ice-sel`（1000000）**：选中框是一层**与件等大**的盒子，把件整个
+      盖住 —— 点搬进框里之后，不让路的话**一选中反而拖不动那颗点**（正好是最想连的时候）。
+      1000002：高于选中框，低于拖连通时那层 `.ice-linkover`（1000004）。
+   ⚠️ **代价（如实记）**：点现在压在**文字**上（文字件没有内边距，字从 x=0 起排）——
+      框高的中线上左右各遮 16px。所以**正在就地编辑的那一件，两颗点整层收起**
+      （`.ice-ports-editing`）：那 16px 正好压着中间一行的头几个字，既挡眼睛又吃光标。
+   ⚠️ 外框这一层 `pointer-events: none`（它是个与元素等大的盒子，拦住的话连件都拖不动）；
+   两颗点各自 `auto`（点本身要能按、要能悬停出原生提示）。
+   ⚠️ 两档样式：**连上了 ⇒ 实心蓝底白号**；**没连 ⇒ 白底蓝框的「入」/「出」**。
+   一实一空，扫一眼就知道哪些点还空着。
+   ⚠️ **两颗点都能拖**（用户口径本轮「出入两个都能拖到空白区移除连通」）：拖到另一件文字上
+      ＝连通（把**入**点拖到某件上＝那一件流进我），拖到空白处＝把这一件从链里摘出来。
+      所以两档光标都是十字。 */
+.ice-ports {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000002;
+}
+/* 正在就地编辑的那一件：两颗点整层收起（理由见上） */
+.ice-ports-editing {
+  display: none;
+}
+.ice-port {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  box-sizing: border-box;
+  border: 1px solid #1677ff;
+  border-radius: 50%;
+  background: #fff;
+  color: #1677ff;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+  font-family: inherit;
+  /* 🔴 **默认收起**（用户口径 2026-10-12 第九十九轮「文本组件的连接点默认隐藏，hover 上去
+     显示，已经连接的节点始终显示」）—— 上一版是**常显**：一页五件文字就是十颗蓝圆点挂着，
+     满屏都是它，而用户一眼看过去只想要正文。露出来的两档见下面那两条规则。
+     ⚠️ **收起的那些必须 `pointer-events: none`**：光 `opacity: 0` 的话，每一件文字的
+     中线左右各留着一枚**看不见的 16px 圆**在吃指针 —— 按不下去、也拖不动那一件东西，
+     而屏幕上什么都看不出来（这一族最典型的一种坏法）。 */
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  /* 两颗都拖得动 —— 十字光标与第八十七轮那颗连通把手同一套说法 */
+  cursor: crosshair;
+}
+.ice-port-in {
+  left: 8px;
+}
+.ice-port-out {
+  right: 8px;
+}
+/* 连上了：实心蓝底 + 白号。**同一条连接两头是同一个号**（`portNosOf`）。 */
+.ice-port-on {
+  background: #1677ff;
+  color: #fff;
+  font-weight: 600;
+}
+/* 🔴 **两档「露出来」**（用户口径 2026-10-12 第九十九轮，见 `.ice-port` 那段）：
+   · `.ice-ports-on` ＝ **指针正压着那一件**（类名由画布自己打，见 `ICanvasEditor.portsHover`：
+     只改这一个类名，**不走 React** —— 每帧 `setState` 就是整页重画，与「划过哪张表」同一笔账）；
+   · `.ice-port-on` ＝ **已经连上的那一颗**，**始终**露着（不指着也露）—— 那是这条链现在长什么样，
+     与「收起没连的那些」是两件事。
+   ⚠️ `.ice-port-on` 与 `.ice-port` **同特异度**（都是一个类名）⇒ 靠**次序**赢：它必须写在
+   `.ice-port` 后面（就在上一行）。挪到前面去的话，「连上的始终显示」这条当场哑掉、还不报错。 */
+.ice-ports-on .ice-port,
+.ice-port-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* **拖连通把手时，指针底下那一件**：接得上＝蓝、接不上＝灰。
+   与 `.ice-cells` / `.ice-dropcell` 同一条规矩：**只给底色、不描边**（描边会压在件自己的
+   框线上，看着就是「把它的边框改了样式」）。 */
+.ice-linkover {
+  position: absolute;
+  background: rgba(22, 119, 255, 0.26);
+  pointer-events: none;
+  z-index: 1000004;
+}
+.ice-linkover-no {
+  background: rgba(0, 0, 0, 0.1);
+}
+/* **拖连通把手时那句话**：接上 / 断开 / 接不上，三种落点当场说清（新东西必须带字）。
+   🔴 `position: fixed`：不进画布的流（插在 `.ice-scaler` 里会跟着 `zoom` 一起缩放），
+   也不占任何布局。只在拖连通把手时渲染 —— 平时 DOM 里没有它。 */
+.ice-linkhint {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000020;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: #1677ff;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+.ice-linkhint-no {
+  background: #8c8c8c;
+}
+/* 吸附辅助线的**那一层**（用户口径 2026-10-12 第八十八轮：「红色线条要在整个画布可见，
+   当前好像被压盖了」）。
+   🔴 从前参考线是**某一张纸的子节点**（`ICanvasEditor` 里 `{p === guidePage ? …}`）——
+   它的包含块就是那张 `.ice-paper`，而那张纸是 `overflow: hidden` 的：
+   线只能在**那一页纸里**画，跨页拖动时一到纸沿就断，屏幕上正是用户说的「被压盖」。
+   现在整层搬到 `.ice-scaler` 底下（纸的**外面**）：`inset: 0` 铺满整摞纸
+   （= 最宽那张纸 × 各页高之和 + 纸缝），于是 **`-v` 竖线横跨整摞纸、`-h` 横线横跨整个画布**
+   —— `.ice-guide-v/-h` 那两条 `top/bottom` 与 `left/right` 的语义跟着从「纸」变成「整层」。
+   ⚠️ 每根线的坐标仍是**页内坐标**：`ICanvasEditor` 把 `guidePage` 那张纸在这一层里的原点
+   （`guideAt`）加在 `at` 上 —— 与吸附算出来的 `at` 同一把尺子，吸附逻辑一个字节没动。
+   ⚠️ `pointer-events: none`：它是尺子，划过它不该挡住底下的件（拖动中尤其）。
+   ⚠️ `z-index` 在这一层上（1000010，与从前每根线那个数相同 ⇒ 压得住选中框与格子那几层）。 */
+.ice-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000010;
+}
+.ice-guide {
+  position: absolute;
+  background: #ff4d4f;
+  pointer-events: none;
+}
+.ice-guide-v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.ice-guide-h {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+/* 就地改字：盖在元素上的 textarea。**不用 contenteditable** ——
+   它的输入法/换行行为各家 WebView 差得远，而这里只要一段纯文本。
+   （带公式时走 `.ice-rich` 那条路，层级由这里同一个类给） */
+.ice-textedit {
+  position: absolute;
+  z-index: 1000020;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #1677ff;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  font-family: 'SimSun', serif;
+  font-size: 14px;
+  line-height: 1.45;
+  background: #fff;
+}

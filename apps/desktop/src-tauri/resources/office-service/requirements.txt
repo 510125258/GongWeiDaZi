@@ -1,0 +1,70 @@
+# bundled python 运行时的依赖清单（setup-windows-runtime.mjs 直接读这份，单一出处）。
+#
+# 版本必须是 CPython 3.14 有 wheel 的版本——这一栏曾经照着旧版 python 写（pandas 2.2.3 等），
+# 在 3.14 上会掉进 sdist 源码编译，而 embeddable python 没有编译器，直接 BackendUnavailable 挂掉。
+# 下面这些是 runtime 里实际装着、且验证过可安装的版本，改动前先 dry-run：
+#   bin\python-win-x64\python.exe -m pip install --dry-run --ignore-installed -r requirements.txt
+#
+# ⚠️ 2026-10-01 第 5 期大删除：这份清单从 10 件瘦到 5 件。侧车现在只剩 COM + 格式转换 + 宏，
+# 每件都核过用主：
+#   openpyxl    —— convert（xlsx/xlsm/csv/tsv 互转）+ to-xlsm + gongweidazi_xlsm
+#   pandas      —— convert 的 csv/tsv → xlsx 那一路（_tabular_xlsx）
+#   dateutil    —— pandas 的传递依赖，显式钉住版本免得两边漂移
+#   pyopenvba   —— gongweidazi_xlsm 的 VBA 工程读写（to-xlsm）
+#   pywin32     —— office_com（real-open / real-exec / snapshot）
+# 删掉的：officecli-sdk（预览换引擎）、PyMuPDF（媒体链）、python-docx / python-pptx（office_lib 三族导出）、
+#        duckdb（datasets 的取数层）。
+openpyxl==3.1.5
+pandas==3.0.5
+python-dateutil==2.9.0.post0
+pyopenvba==3.4.0
+pywin32==311
+# ⚠️ 2026-10-02 **请回来两件**（第 5 期那次删过头了）：
+#   它们原来只服务侧车的 office_lib 三族导出（那条链已经退役），但**agent 自己要用**——
+#   随包的 `office-docx`/`office-pptx` 技能明写「用 python-docx 造和改」，而机器上那份
+#   `resources/bin/python-win-x64` 当时没有它 ⇒ 真机上模型只能**满磁盘去找**一个带 docx 的
+#   python（它翻到了 `promo/engine` 里那份，那是开发仓库的路径，装了包的机器上根本不存在）。
+#   lxml / Pillow 是它俩的传递依赖，pip 会一起装。
+python-docx==1.2.0
+python-pptx==1.0.2
+# ⚠️ 2026-10-03 **补上漏掉的三件**：工具箱那半边的 PDF/图片能力全靠它们，而这份清单里
+#   一件都没有——它们是**手工装进那份 dev 运行时副本**的，配方照着重装一次，工具箱的
+#   PDF 全族（合并/拆分/加密/压缩/转图）当场全废，而且报的是 ImportError 而不是「配置缺」。
+#   （同类的坑还有 packaging：pikepdf 导入时要它，pandas/pip 各自 vendor 了所以看不着。）
+#   Pillow 不用单独钉——python-docx / python-pptx 会把它带进来（上面那条注释已写明）。
+pikepdf==10.16.0          # PDF 结构：合并/拆分/旋转/重排/加密解密/压缩（MPL-2.0，底层 qpdf）
+pypdfium2==5.13.0         # PDF 渲染：→PNG/JPG（Apache-2.0，PDFium 本体 BSD-3）
+pypdf==6.19.0             # 抽文本层（BSD-3）
+packaging==26.3           # ↑ pikepdf 的硬依赖，且 embeddable python 里没有
+segno==1.6.6              # 二维码生成（BSD-3，**纯 python**——没有原生件，装起来最省事）
+pdfplumber==0.11.10       # 提取 PDF 表格（MIT）。会带 pdfminer.six（MIT）+ cryptography/cffi（宽松）
+
+# 扫描件 / 图片 → 可编辑 Word（PaddleOCR 那批模型的 ONNX 版）：
+# ⚠️ **不能装 paddlepaddle**——它没有 cp314 的轮子（本机随包 python 是 3.14、且没有编译器，
+#    掉进源码包必挂）。所以走 ONNX 这条路：同批模型、纯 CPU、体积小一个量级。
+rapidocr-onnxruntime==1.2.3
+onnxruntime==1.30.0
+
+# 扫描件 → **Excel**（表格）：整页找表 → 裁出来认结构 → 写 xlsx。
+#   rapid-layout —— 用它的 `pp_layout_table`（表格专用那档）在页面上找表格**框**
+#   rapid_table  —— SLANet 认**表结构**（行列 / 合并格 / 带文字的 HTML 表）
+# 两个模型（layout_table.onnx + ch_ppstructure_mobile_v2_SLANet.onnx，共约 15 MB）**随包、不入库**：
+#   node resources/scripts/setup-table-models.mjs --dev
+#
+# ⚠️ 这两个包会把**上一轮刚清掉的那条链**带回来（requests / urllib3 / certifi / idna /
+#    omegaconf / antlr4-python3-runtime / colorlog / colorama / tqdm）：它们的 `omegaconf`
+#    与 `requests` 是**顶格导入**（导入时就要，不是只在下载模型时才用），躲不掉。
+# ⚠️ 其中 `antlr4-python3-runtime` **只有 sdist、没有 wheel**，而随包 python 没 setuptools
+#    ⇒ 直接 `pip install` 会 BackendUnavailable。配方：用**系统 python** 先打出 wheel 再装：
+#      python -m pip wheel antlr4-python3-runtime==4.9.3 --no-deps -w <临时目录>
+#      <随包 python> -m pip install <临时目录>/antlr4_python3_runtime-4.9.3-py3-none-any.whl
+rapid-table==3.0.2          # Apache-2.0
+rapid-layout==1.2.1         # Apache-2.0
+
+# ⚠️ 2026-10-09 **duckdb 回来了**（报表编辑器恢复，见 docs/REPORT-EDITOR-RESTORE-PLAN.md 第 1 期）。
+#    它 2026-10-01 随三族一起被删（上面那条注释里点名的就是它），现在报表数据层又要用它：
+#    `datasets.py`（导入 / 画像）、`query_dsl.py`（DSL → SQL）、`report_join.py`（联表）、
+#    `report_cube.py`（物化）四支全建在它上面。
+#    **用户口径：「把 duckDB 内置打包」** —— 就是它跟着随包 CPython 走，不依赖用户机器上装没装。
+#    版本照旧钉 1.5.5（CPython 3.14 有 wheel；换版本前先按上面那条 dry-run 验一遍）。
+duckdb==1.5.5               # MIT
