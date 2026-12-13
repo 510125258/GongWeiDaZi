@@ -39,6 +39,27 @@ import { runLocalAgent } from './local-agent';
 import type { AiEndpoint } from './llm-types';
 import type { AgentSessionState } from './agent-session';
 import type { ConfirmAnswer, ConfirmRequest } from './confirm';
+// ── dsh（DeepSeek Harness）那一侧：与 SheetPilot 同一套客户端规矩 ────────────────
+// `dsh.ts` 只依赖 dsh-session / tauri-listen（叶子），与本文件不成环
+import {
+  dshCancel,
+  dshPrompt,
+  dshStart,
+  dshStatus,
+  dshStop,
+  dshToolReply,
+  subscribeDsh,
+  clearApprovalGrant,
+  AI_DECIDES,
+  type DshApprovalRequest,
+  type DshClientTool,
+  type DshConfirmAnswer,
+  type DshConfirmRequest,
+  type DshEntry,
+  type DshLaunchSpec,
+} from './dsh';
+import type { DshSessionState } from './dsh-session';
+import { executeWebTool } from './web-tools';
 import type { ApprovalOutcome, ApprovalRequest } from './approval';
 import { renderHtmlReport, type ReportData } from './report-render';
 import { excelScript, pptxScript, wordScript, type ReportThemeColors } from './report-formats';
@@ -357,6 +378,23 @@ export class RunService {
   /** 本次 run 里 data_exec 产出过的表格（工作区相对名，按产出先后）。报表工具在用户/模型**没点名用哪张表**
    *  时要靠它找到刚造出来的那份数据——产出只活在沙箱工作区，不看这份记录就只剩「workspace 里没有表格」。 */
 
+  /**
+   * 面板里的「一段对话」→ dsh 的「一个会话」。
+   *
+   * 为什么要标签：用户在「AI 设置」里改了配置（地址 / Key / 模型名）之后，
+   * **下一条消息起换一个新会话**——界面上的对话记录还在，但模型不再记得之前的上下文。
+   *
+   * ⚠️ dsh 的会话只 create 不 resume（对已存在的 sessionId 再 create 报 `already exists`），
+   *    所以"换会话"只能靠换 id：`dshIdOf()` 把指纹缀在调用方给的会话 id 后面。
+   *    键是**调用方给的会话 id**（不带标签）：run 记录、面板的会话归类、`endDshSession` 都用它。
+   */
+  private readonly dshSessions = new Map<string, { id: string; fingerprint: string }>();
+
+  /** 调用方的会话 id + 路由指纹 → **真正给 dsh 用的会话 id**。 */
+  private dshIdOf(conversationId: string, fingerprint: string): string {
+    return `${conversationId}#${fingerprint}`;
+  }
+
   constructor(private readonly deps: RunServiceDeps) {}
 
   // ================= 应用重启对账 =================
@@ -455,8 +493,15 @@ export class RunService {
   async cancelRun(runId: string, userId?: string): Promise<RunRecord> {
     const run = await this.getRunOwned(runId, userId);
     if (run.status !== 'pending' && run.status !== 'running' && run.status !== 'paused') return run; // 终态无可取消
+    // **dsh 那一轮在进程内跑**，abort 信号管不到它——得走桥上的 `agent.cancel`
+    // （SDK 协议线上没有取消方法，这一条是插件暴露的）。
+    // 判据用 sessionId 对上"当前这个 dsh 会话"：不对上的话，取消一个别的会话的 run
+    // 会把正在跑的那个会话一起打掉。
+    const live = run.sessionId ? this.dshSessions.get(run.sessionId) : undefined;
+    if (live) {
+      await dshCancel(live.id).catch(() => undefined);
+    }
     // abort 本地 Agent 的模型请求 / Python 执行 / 收工链
-
     this.runCancellations.get(runId)?.abort();
     // 暂停中取消：resolve 暂停信号让阻塞的逐页循环醒来，走下一轮的 isCancelled 检查终止
     // 写库前重读：并发 executeRun 已落 done/failed 则尊重终态，不覆盖（取消晚于完成）
@@ -898,24 +943,70 @@ export class RunService {
           const base = (picked[0]?.name ?? '报表').replace(/\.[^.]+$/, '');
           const files: string[] = [];
           const wants = (re: RegExp) => formats.length === 0 || formats.some((f) => re.test(f));
+          // 工作区里已有的文件（**只认根目录**）：`fs_list_dir` 会递归返回子目录里的文件，
+          // 不能拿 basename 直接判断——否则 inputs/ 里的源 xlsx 会被当成"已生成 Excel"。
+          const wsRootNorm = workspace.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+          const wsNames = (await listDir(workspace).catch(() => [] as string[]))
+            .filter((p) => {
+              const n = p.replace(/\\/g, '/');
+              const i = n.lastIndexOf('/');
+              return i > 0 && n.slice(0, i).toLowerCase() === wsRootNorm;
+            })
+            .map((p) => basename(p));
+          const hasExt = (ext: string) => wsNames.some((n) => n.toLowerCase().endsWith(ext));
 
-          if (wants(/html/i)) {
+          if (wants(/html/i) && !hasExt('.html')) {
             const fileName = `${base}_报表.html`;
             const { default: echartsRaw } = await import('echarts/dist/echarts.min.js?raw');
             const html = renderHtmlReport({ data, title: `${base}报表`, themeName, echartsJs: echartsRaw });
             await writeText(`${workspace}\\${fileName}`, html);
             files.push(fileName);
+            wsNames.push(fileName);
           }
 
-          const runScript = async (code: string, ext: string) => {
+          const runScript = async (code: string, ext: string, push = true) => {
             const name = `${base}_报表.${ext}`;
             const r = await this.deps.office.runPython({ code, root: workspace, cwd: workspace, timeoutSec: 120 }).catch(() => null);
             if (!r?.ok) return;
-            if (await exists(`${workspace}\\${name}`)) files.push(name);
+            if (await exists(`${workspace}\\${name}`)) {
+              wsNames.push(name);
+              if (push) files.push(name);
+            }
           };
-          if (wants(/excel|xlsx/i)) await runScript(excelScript(base, theme), 'xlsx');
-          if (wants(/word|docx/i)) await runScript(wordScript(base, theme), 'docx');
-          if (wants(/ppt|powerpoint|pptx/i)) await runScript(pptxScript(base, theme), 'pptx');
+          if (wants(/excel|xlsx/i) && !hasExt('.xlsx') && !hasExt('.xlsm')) await runScript(excelScript(base, theme), 'xlsx');
+          if (wants(/word|docx/i) && !hasExt('.docx')) await runScript(wordScript(base, theme), 'docx');
+          if (wants(/ppt|powerpoint|pptx/i) && !hasExt('.pptx')) await runScript(pptxScript(base, theme), 'pptx');
+
+          // PDF：优先由已存在的 Word/PPT/Excel 转（版式最完整）；只有 HTML 时用 Edge 打印
+          if (wants(/pdf/i) && !hasExt('.pdf')) {
+            const pdfName = `${base}_报表.pdf`;
+            try {
+              let source = wsNames.find((n) => /\.docx$/i.test(n)) ?? wsNames.find((n) => /\.pptx$/i.test(n)) ?? wsNames.find((n) => /\.xlsx$/i.test(n));
+              if (!source) {
+                // 只选了 PDF：先产一份 Word 作为中间件（不放进交付列表）
+                await runScript(wordScript(base, theme), 'docx', false);
+                source = `${base}_报表.docx`;
+                if (!(await exists(`${workspace}\\${source}`))) source = undefined;
+              }
+              if (source) {
+                await this.deps.office.fileops(
+                  'office-to-pdf',
+                  { path: `${workspace}\\${source}`, out: `${workspace}\\${pdfName}` },
+                  workspace,
+                );
+              } else {
+                const htmlName = wsNames.find((n) => /\.html$/i.test(n));
+                if (htmlName) {
+                  const url = `file:///${`${workspace}\\${htmlName}`.replace(/\\/g, '/')}`;
+                  await this.deps.office.fileops('url-to-pdf', { url, out: `${workspace}\\${pdfName}` }, workspace);
+                }
+              }
+              const pdf = (await listDir(workspace).catch(() => [] as string[])).map((p) => basename(p)).find((n) => /\.pdf$/i.test(n));
+              if (pdf) files.push(pdf);
+            } catch {
+              /* 转 PDF 失败不挡其它格式 */
+            }
+          }
 
           return files;
         },
@@ -924,7 +1015,7 @@ export class RunService {
             /** 用户的选择记到这一轮上（界面画在 AI 回复里，而不是另起一条用户消息）。 */
             const recordChoice = (a: ConfirmAnswer) => {
               run.turnChoices ??= [];
-              run.turnChoices.push({ ...a, step: lastState?.step, ts: new Date().toISOString() } as (typeof run.turnChoices)[number]);
+              run.turnChoices.push({ ...a, question: req.text, step: lastState?.step, ts: new Date().toISOString() } as (typeof run.turnChoices)[number]);
               void this.deps.stores.runs.update(run);
             };
             let settled = false;
@@ -1021,6 +1112,368 @@ export class RunService {
   }
 
   /**
+   * **发一轮 dsh 会话**（与 SheetPilot 同一套编排）。`run = 一个 turn`：
+   * 用户发一句话建一条 run，事件流推进它，`turn/end`+`idle` 收口。
+   *
+   * 顺序（每一步都有理由）：
+   *   1. **备料**：把选中的文件拷进会话工作区（`inputs/` / `templates/`）——先在，agent 才看得见；
+   *   2. **建 run**：先落库再发话，中途崩了也有审计行；
+   *   3. **取轮次句柄**：收工共用同一个 registrar；
+   *   4. **先订阅再启动**：握手那一刻就可能来事件；
+   *   5. **等 idle**：`turn/end` 之后 `session.status=idle` 才算这轮完（不靠超时猜）；
+   *   6. **收工**：扫工作区把产出搬进项目树（同一套 placeFile：配额 / 改原件 / 版本快照）。
+   *
+   * ⚠️ **不在这里停 dsh**：一个活跃会话一个进程，停了会话就续不上了。停止由调用方
+   *    在关会话/退应用时做（`endDshSession`）。
+   */
+  async sendDshTurn(opts: {
+    launch: DshLaunchSpec;
+    projectId: string;
+    sessionId: string;
+    /** **裸的 AI 会话 id**（`conversations` 表的键）——收工给产出挑分组要用它查会话名。 */
+    aiSessionId?: string;
+    text: string;
+    fileIds: string[];
+    templateFileIds?: string[];
+    extraInputs?: { name: string; path: string }[];
+    userId?: string;
+    onState?: (s: DshSessionState) => void;
+    /** 审批问询（沙箱提权等）。不给就等于没人应答——dsh fail closed。 */
+    onApproval?: (req: DshApprovalRequest) => void;
+    onRun?: (run: RunRecord) => void;
+    /** 注册给 dsh 的**客户端工具**目录（主面板 `[confirm, web*]`、伴随窗 `[confirm, read/exec]`）。 */
+    tools?: DshClientTool[];
+    entry?: DshEntry;
+    language?: string;
+    /** **把工具执行交给调用方**（伴随小窗那几个工具不走主面板那套）。 */
+    executeTool?: (name: string, args: unknown, workspace?: string) => Promise<{ ok: boolean; markdown: string }>;
+    /** 模型调 `confirm` 时的回调。**调用方必须最终调用 `accept` 或 `cancel`**。 */
+    onConfirmRequest?: (req: DshConfirmRequest) => void;
+  }): Promise<RunRecord> {
+    const project = await this.deps.projects.getOwned(opts.projectId, opts.userId);
+    const picked = opts.fileIds.length
+      ? await this.deps.projects.getFilesByIds(opts.projectId, opts.fileIds, opts.userId)
+      : [];
+    const templateIds = new Set(opts.templateFileIds ?? []);
+
+    // ---- 1. 备料 ----
+    // ⚠️ **工作区只有一个来源**：这里算出来的这个，然后**覆盖 `launch.cwd`**。
+    //    沙箱的写边界跟的是 `cwd`，备料与收工扫的也是这里算的目录——两者不同就是
+    //    "备料到 A、跑在 B、再从 C 收工"。
+    const dshId = this.dshIdOf(opts.sessionId, opts.launch.routingFingerprint);
+    const workspace = this.workspaceOf(dshId);
+    const launch: DshLaunchSpec = { ...opts.launch, cwd: workspace };
+    // 没选文件时也要把工作区建出来：`stageInputs` 在空清单下不建任何目录，
+    // 而 dsh 的 `cwd` 就是它——目录不存在时 spawn/写文件会报"找不到指定的路径"。
+    await ensureDir(IPC_STAGE_FS, workspace);
+    await clearWorkspace(IPC_STAGE_FS, workspace);
+    // 报表请求：把随包 ECharts 放进工作区，供 skill 内联进单文件 HTML
+    if (/报表|报告|看板|分析/.test(opts.text)) {
+      try {
+        const { default: echartsRaw } = await import('echarts/dist/echarts.min.js?raw');
+        await ensureDir(IPC_STAGE_FS, `${workspace}\\assets`);
+        await writeText(`${workspace}\\assets\\echarts.min.js`, echartsRaw);
+      } catch {
+        /* 缺资产不挡这一轮 */
+      }
+    }
+    const staged = await stageInputs(IPC_STAGE_FS, {
+      workspace,
+      groups: project.groups ?? [],
+      templateIds,
+      files: picked.map((f) => ({ id: f.id, name: f.name, path: f.path, group: f.group })),
+    });
+    // 附加输入（报表定义那一路）：拷进**同一个** `inputs/`——模型找文件看的就是它。
+    const extraStaged: { name: string; wsPath: string; srcPath: string }[] = [];
+    {
+      const used = new Set(staged.inputs);
+      for (const e of opts.extraInputs ?? []) {
+        if (!e || !e.name || !e.path) continue;
+        try {
+          const dir = `${workspace}\\${INPUTS_DIR}`;
+          await ensureDir(IPC_STAGE_FS, dir);
+          const name = used.has(e.name) ? `定义-${e.name}` : e.name;
+          used.add(name);
+          const wsPath = `${dir}\\${name}`;
+          await copyFile(e.path, wsPath);
+          extraStaged.push({ name, wsPath, srcPath: e.path });
+        } catch {
+          /* 拷不进去就少一份上下文：不挡这一轮 */
+        }
+      }
+    }
+
+    // ---- 2. 建 run ----
+    const run: RunRecord = {
+      id: crypto.randomUUID(),
+      projectId: opts.projectId,
+      ...(opts.userId ? { userId: opts.userId } : {}),
+      sessionId: opts.sessionId,
+      ...(opts.aiSessionId ? { aiSessionId: opts.aiSessionId } : {}),
+      status: 'running',
+      mode: 'agent',
+      inputFileIds: opts.fileIds,
+      ...(opts.templateFileIds?.length ? { templateFileIds: opts.templateFileIds } : {}),
+      outputs: [],
+      createdAt: new Date().toISOString(),
+    } as RunRecord;
+    await this.deps.stores.runs.create(run);
+    opts.onRun?.(run);
+
+    // ---- 3. 收工句柄 ----
+    const turn = await this.beginAgentTurn(run, project);
+
+    // ---- 4/5. 先订阅，再启动，然后等 idle ----
+    let turnEnded = false;
+    let settle: () => void = () => {};
+    const idle = new Promise<void>((r) => {
+      settle = r;
+    });
+    /** 桥上挂着的那次 `confirm` 的应答口（同一个时刻只可能有一次） */
+    let answerConfirm: ((answer: { ok: boolean; markdown: string }) => void) | null = null;
+
+    /** 记下用户在关键节点上做的一次选择：**回显到那一轮的气泡里**，同时落库。 */
+    const recordChoice = (a: DshConfirmAnswer): void => {
+      run.turnChoices ??= [];
+      run.turnChoices.push({
+        ...a,
+        question: lastQuestion(),
+        step: takeState()?.step,
+        ts: new Date().toISOString(),
+      } as (typeof run.turnChoices)[number]);
+      void this.deps.stores.runs.update(run).catch(() => undefined);
+    };
+
+    /** 最近一次会话状态——收工时用它把**最终答复**落进 `run.agentSummary`。 */
+    let lastState: DshSessionState | null = null;
+    /** 这一轮 `confirm` 的原文（写进选择回显的"问题"里）。 */
+    let confirmQuestion = '';
+    const takeState = (): DshSessionState | null => lastState;
+    const lastQuestion = (): string => confirmQuestion;
+    // **用户重新发提示词 = 新任务**：把上一轮的授权清掉（三个失效点之一）。
+    clearApprovalGrant(dshId);
+    const unsub = subscribeDsh(dshId, {
+      onApproval: opts.onApproval,
+      onState: (s) => {
+        lastState = s;
+        if (s.turn > 0) turnEnded = true;
+        // 结束条件：turn/end 之后 idle
+        if (!s.running && turnEnded) settle();
+        opts.onState?.(s);
+        // 轨迹进 run（刷新后仍能看到这轮干了什么）
+        run.agentTrace = s.tools.map((t, i) => ({
+          seq: i + 1,
+          tool: t.name,
+          args: t.args,
+          status: t.status,
+          ...(t.result ? { markdown: t.result } : {}),
+          ts: new Date().toISOString(),
+        }));
+      },
+      onToolCall: async (call) => {
+        // ---- `confirm`：**在桥上挂起不返回**（模型就在同一个 turn 里等着）----
+        if (call.name === 'confirm') {
+          const cargs = (call.args ?? {}) as {
+            text?: string;
+            mode?: string;
+            preset?: string;
+            options?: { label?: string; description?: string }[];
+          };
+          const text = String(cargs.text ?? '');
+          confirmQuestion = text;
+          const options = (cargs.options ?? [])
+            .map((o) => ({ label: String(o?.label ?? '').trim(), description: o?.description?.trim() || undefined }))
+            .filter((o) => o.label);
+          // **内建呈现**（报表主题画廊）：候选由界面给，模型只说要哪一种。
+          const preset = cargs.preset === 'report-theme' ? ('report-theme' as const) : undefined;
+          const mode = preset ? 'single' : options.length ? (cargs.mode === 'multi' ? 'multi' : 'single') : undefined;
+          run.pendingConfirm = { text, ts: new Date().toISOString() };
+          await this.deps.stores.runs.update(run);
+          const answer = await new Promise<{ ok: boolean; markdown: string }>((resolve) => {
+            answerConfirm = resolve;
+            if (!opts.onConfirmRequest) {
+              // 没人接这个确认口：如实回"没确认"，不要让它挂到天荒地老
+              resolve({ ok: false, markdown: '界面上没有接确认入口，这次执行没有开始。' });
+              return;
+            }
+            opts.onConfirmRequest({
+              runId: run.id,
+              text,
+              ...(mode ? { mode } : {}),
+              ...(preset ? { preset } : {}),
+              ...(!preset && options.length ? { options } : {}),
+              // resolve 是幂等的：重复点不会出第二个结果
+              accept: (payload) => {
+                const picks = payload?.picks ?? [];
+                const ins = payload?.instructions?.trim();
+                const parts: string[] = [];
+                // 「交给 AI 自主决策」是界面自己的词，不能原样丢给模型
+                const delegated = picks.includes(AI_DECIDES);
+                const chosen = picks.filter((p) => p !== AI_DECIDES);
+                if (chosen.length) parts.push(`用户选择：${chosen.join('、')}`);
+                if (delegated) parts.push('用户把选择**交给你自己决定**：由你拿主意往下做，不要再问一遍。');
+                // 主题画廊：把那一套的完整色号一并回给模型——"深空蓝"三个字渲染不出来。
+                if (preset === 'report-theme') {
+                  const theme = picks[0] ? themeByName(picks[0]) : undefined;
+                  parts.push(
+                    theme
+                      ? `本报表的主题配色（照它渲染，不要另配色）：${JSON.stringify({ bg: theme.bg, card: theme.card, border: theme.border, text: theme.text, muted: theme.muted, accent: theme.accent, chart: theme.chart })}`
+                      : '用户没有指定主题，**由你自己定一套协调的配色**（不要再问一遍）。',
+                  );
+                }
+                if (ins) parts.push(`用户补充了要求：${ins}`);
+                recordChoice({ ...(picks.length ? { picks } : {}), ...(ins ? { instructions: ins } : {}) });
+                resolve({
+                  ok: true,
+                  markdown: parts.length ? parts.join('\n') : '用户已确认，请按方案开始执行。',
+                });
+              },
+              cancel: () => {
+                recordChoice({ cancelled: true });
+                resolve({ ok: false, markdown: '用户没有确认，这次执行已取消。' });
+              },
+            });
+          });
+          answerConfirm = null;
+          run.pendingConfirm = undefined;
+          await this.deps.stores.runs.update(run);
+          await dshToolReply(dshId, call.id, answer.ok, answer.markdown).catch(() => {});
+          return;
+        }
+        try {
+          // 调用方给了执行口子就用它（伴随小窗那几个工具），否则走主面板那套（内嵌浏览器三件）
+          const r = opts.executeTool
+            ? await opts.executeTool(call.name, call.args, workspace)
+            : await executeWebTool(call.name, call.args, workspace);
+          await dshToolReply(dshId, call.id, r.ok, r.markdown ?? '');
+        } catch (e) {
+          // 工具异常也要**如实回**（否则模型以为成功，接着做的全是错的）
+          await dshToolReply(dshId, call.id, false, `工具执行失败：${e instanceof Error ? e.message : String(e)}`).catch(
+            () => undefined,
+          );
+        }
+      },
+    });
+
+    try {
+      // ⚠️ **一个进程一个会话**（dsh 的会话不能跨进程续）。所以：
+      //      · 会话没变且进程还活着 → 只 `dshPrompt` ⇒ **多轮记忆就靠这个**；
+      //      · 换了会话 / 进程没了 → 停掉那个会话的进程再起。
+      // 指纹不等 = 用户改过模型配置 → **换一个新会话**（换个 id），顺手把旧的那个停掉。
+      const prev = this.dshSessions.get(opts.sessionId);
+      const alive =
+        !!prev &&
+        prev.fingerprint === launch.routingFingerprint &&
+        (await dshStatus(prev.id).catch(() => ({ running: false }))).running;
+      if (!alive) {
+        // ⚠️ **无条件先停**：dev 下 vite 热重载会把 `dshSessions` 清空，而 Rust 侧那个进程
+        //    还活着（宿主是进程级单例）。按"知不知道自己"来判就会跳过这一步，
+        //    下一句 `dshStart` 直接撞「dsh 已在运行」。没进程在跑时 `stop()` 是空操作。
+        if (prev) await dshStop(prev.id).catch(() => undefined);
+        this.dshSessions.delete(opts.sessionId);
+        // 工具目录由调用方给：主面板传 `[confirm] + 内嵌浏览器`，伴随小窗传它那三个；
+        // 其余自研工具**不注册**（agent 只用 dsh 自带那批）。
+        await dshStart(launch, dshId, opts.tools ?? [], opts.entry ?? 'main');
+        this.dshSessions.set(opts.sessionId, { id: dshId, fingerprint: launch.routingFingerprint });
+      }
+      // 备料结果写进这句话里：**目录分区就是给模型的语义**
+      const brief = [describeStaged(staged), languageRule(opts.language)].filter(Boolean).join('\n\n');
+      await dshPrompt(dshId, brief ? `${brief}\n\n${opts.text}` : opts.text);
+      await idle;
+      // 把**最终答复**落进 `run.agentSummary`（事件流是内存态，刷新就没了）。
+      // 两个来源都要认：落定的 `messages`，以及**还没落定的 `draft`**。
+      const ended = takeState();
+      const summary = (ended?.messages.slice(-1)[0]?.text || ended?.draft || '').trim();
+      if (summary) run.agentSummary = summary;
+      // **一轮为什么结束都要落库**：`max-tokens`（输出打满）与 `error`（上游/协议错）
+      // 都不是"正常做完"——不记的话界面落个 `done` + 半句话。
+      if (ended?.turnEnd === 'max-tokens' || ended?.turnEnd === 'error') run.turnEnd = ended.turnEnd;
+    } catch (e) {
+      run.status = 'failed';
+      run.error = e instanceof Error ? e.message : String(e);
+      const norm = normalizeError(e);
+      run.errorCode = norm.code;
+      if (norm.params) run.errorParams = norm.params as Record<string, string | number>;
+      await this.deps.stores.runs.update(run);
+      unsub();
+      throw e;
+    }
+
+    // ---- 6. 收工 ----
+    // **先重读一次**：取消可能刚刚落了终态（`cancelRun` 写 cancelled），不认它就会把
+    // 用户的取消覆盖成 done，还顺手把产出搬进项目树。
+    const beforeLand = await this.deps.stores.runs.get(run.id).catch(() => null);
+    if (beforeLand?.status === 'cancelled') {
+      // **取消也要把轨迹留住**：轨迹只活在 `run` 这个内存对象上，而 `cancelRun` 是
+      // 另拿一份库里的记录落终态的——不在这里补一笔，那份轨迹就随内存丢了。
+      if ((run.agentTrace?.length ?? 0) > 0) {
+        beforeLand.agentTrace = run.agentTrace;
+        await this.deps.stores.runs.update(beforeLand).catch(() => undefined);
+      }
+      unsub();
+      return beforeLand;
+    }
+    try {
+      // **模型声明的交付物优先**（harness 口径：产出由模型点名，不扫工作区猜）
+      const presented = takeState()?.presented ?? [];
+      const items = await turn.landWorkspace(workspace, presented);
+      run.outputFiles = items;
+      run.outputs = items.map((f) => f.path);
+      // **附加输入原地写回**（报表闭环）：AI 改过才写——逐字节比，没动就一个字节都不碰。
+      // 写前拍一版快照，写完把 `run.reportPath` 指过去。
+      for (const e of extraStaged) {
+        try {
+          const next = await readText(e.wsPath);
+          const prev = await readText(e.srcPath).catch(() => '');
+          if (next === prev) continue;
+          const defId = `def-${e.srcPath.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(-80) || 'x'}`;
+          const def = { id: defId, name: e.name, path: e.srcPath } as unknown as ProjectFileItem;
+          await snapshotOfFile(this.deps.dataDir, def, 'ai-main', reportProvenance(run, project), run.id).catch(
+            () => undefined,
+          );
+          await writeText(e.srcPath, next);
+          run.reportPath = e.srcPath;
+        } catch {
+          /* 写回失败不该把这一轮的别的产出一起判死 */
+        }
+      }
+      run.status = 'done';
+    } catch (e) {
+      run.status = 'failed';
+      run.error = `收工失败：${e instanceof Error ? e.message : String(e)}`;
+    } finally {
+      // 兜底：turn 收尾了还有挂着的确认口（用户点了停止、或进程死了）——**必须放掉**，
+      // 否则那个 await 永远不 resolve。
+      const takeConfirm = (): ((answer: { ok: boolean; markdown: string }) => void) | null => answerConfirm;
+      const pending = takeConfirm();
+      if (pending) {
+        pending({ ok: false, markdown: '这一轮已经结束，确认没有送达。' });
+        answerConfirm = null;
+      }
+      // 读 dsh 自己的 stderr 尾巴，把"为什么失败"留在 run 上
+      const tail = await readText(`${opts.launch.dshHome}\\dsh.stderr.log`).catch(() => '');
+      if (tail) run.stderr = tail.slice(-4000);
+      await this.deps.stores.runs.update(run);
+      unsub();
+      // **任务结束 / 取消** → 本次授权到此为止
+      clearApprovalGrant(dshId);
+    }
+    return run;
+  }
+
+  /**
+   * 结束当前 dsh 会话（切会话 / 关面板时调用）。
+   *
+   * **一个进程一个会话**（dsh 不能跨进程续会话），所以换会话必须先停：
+   * 不然下一次 `dshStart` 会撞「dsh 已在运行」，或者拿旧会话的上下文继续答。
+   */
+  async endDshSession(sessionId: string): Promise<void> {
+    const live = this.dshSessions.get(sessionId);
+    if (!this.dshSessions.delete(sessionId) || !live) return;
+    await dshStop(live.id).catch(() => undefined);
+  }
+
+  /**
    * **伴随窗的一轮**：与主面板同一套本地 Agent 循环（工具卡、确认窗、选择回显），
    * 只是 `python` 工具不跑在会话工作区，而是**在用户已打开的那份文件实例上执行**。
    *
@@ -1091,7 +1544,8 @@ export class RunService {
           (opts.snapshot ? `当前内容快照：\n${opts.snapshot}\n` : '') +
           `用户需求：${opts.text}\n` +
           `（代码通过 realExecOnOpenFile 在已打开实例上执行：表格用 app/wb/ws，文档用 doc，演示用 prs/slide；` +
-          `不要用文件路径读写，不要 present 工作区文件。）`,
+          `不要用文件路径读写，不要 present 工作区文件。**任何修改后必须立刻 Save() 写回磁盘**` +
+          `（wb.Save() / doc.Save() / prs.Save()），否则主窗预览与版本历史看不到变化。）`,
         language: opts.language,
         signal: ctrl.signal,
         onState: (s) => {
@@ -1124,7 +1578,7 @@ export class RunService {
           new Promise<ConfirmAnswer>((resolve) => {
             const recordChoice = (a: ConfirmAnswer) => {
               run.turnChoices ??= [];
-              run.turnChoices.push({ ...a, step: lastState?.step, ts: new Date().toISOString() } as (typeof run.turnChoices)[number]);
+              run.turnChoices.push({ ...a, question: req.text, step: lastState?.step, ts: new Date().toISOString() } as (typeof run.turnChoices)[number]);
               void this.deps.stores.runs.update(run);
             };
             let settled = false;

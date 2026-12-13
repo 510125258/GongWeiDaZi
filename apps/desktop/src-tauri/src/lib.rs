@@ -2,7 +2,10 @@ mod commands;
 mod config;
 mod db;
 mod docx_slice;
+mod dsh;
 mod fs;
+mod machine_id;
+mod ticket;
 mod fullscreen;
 mod paths;
 mod print_pdf;
@@ -216,6 +219,12 @@ pub fn run() {
             }
 
             let (python_bin, office_service_dir, port) = resolve_sidecar_paths(app);
+            let dsh_runtime = resolve_dsh_runtime(app);
+            // 一眼看出这次跑的是哪套（排障时第一个要问的问题：dev 那套还是随包那套）
+            match dsh_runtime.as_ref() {
+                Some(rt) => eprintln!("[dsh] 用随包运行时：{}", rt.node_bin),
+                None => eprintln!("[dsh] 随包运行时没装 → 走 dev 那套（PATH 里的 node + 仓库里的 CLI）"),
+            }
             let office_runtime = resolve_office_runtime(app);
             match office_runtime.as_ref() {
                 Some(rt) => eprintln!("[office-runtime] LibreOffice 转换引擎：{}", rt.node_bin),
@@ -252,8 +261,11 @@ pub fn run() {
             app.manage(AppState {
                 db,
                 sidecar: Arc::clone(&sidecar),
+                // dsh 宿主（AI 底座那一侧）。懒启动：前端真正发起会话时才 dsh_start。
+                dsh: Arc::new(sheetpilot_dsh_bridge::DshRegistry::new()),
                 data_dir: data_dir.to_str().unwrap().to_string(),
                 files_dir: files_dir.to_str().unwrap().to_string(),
+                dsh_runtime,
                 default_data_dir: default_data_dir.to_str().unwrap().to_string(),
                 companion_ctx: Mutex::new(None),
             });
@@ -313,6 +325,13 @@ pub fn run() {
             print_pdf::print_html_pdf,
             web_tools::web_snapshot,
             web_tools::web_open,
+            dsh::dsh_start,
+            dsh::dsh_prompt,
+            dsh::dsh_cancel,
+            dsh::dsh_tool_reply,
+            dsh::dsh_approval_reply,
+            dsh::dsh_stop,
+            dsh::dsh_status,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application");
@@ -325,6 +344,8 @@ pub fn run() {
                     // 先置 supervisor 停止信号再 stop：自愈线程在下一轮 poll 退出，避免与 stop 竞态重拉
                     state.sidecar.request_stop();
                     state.sidecar.stop();
+                    // dsh 同样收干净：关 stdin → EOF；taskkill 树 + Job Object 兜底
+                    state.dsh.stop_all();
                 }
             }
             // 关主窗 = 退出整个应用：避免残留后台进程锁住 sidecar 的 .pyd。
@@ -393,6 +414,44 @@ fn resolve_office_runtime(app: &tauri::App) -> Option<crate::paths::OfficeRuntim
         }
         return Some(crate::paths::OfficeRuntimePaths {
             node_bin: node.to_string_lossy().into_owned(),
+            app_dir: app_dir.to_string_lossy().into_owned(),
+        });
+    }
+    None
+}
+
+/// **随包 dsh 运行时**（`<resources>/dsh`，用 `resources/scripts/setup-dsh-runtime.mjs` 产出）。
+///
+/// 装过就返回它：node 自带（**不依赖系统 Node**），`app/` 是 dsh 的启动 cwd（模块解析的根）。
+/// 没装就返回 None，调用方回落 dev 那套（PATH 里的 node + 仓库里的 dsh CLI）。
+///
+/// ⚠️ **先看仓库里的 `resources/dsh`，再看资源目录**：dev 下 exe 的资源目录是 `target/debug`，
+///    先看资源目录会把 700 MB 的运行时当成"没装"（或逼着同步一份过去）。
+fn resolve_dsh_runtime(app: &tauri::App) -> Option<crate::paths::DshRuntimePaths> {
+    let res_dir = app
+        .path()
+        .resource_dir()
+        .map(|d| d.to_string_lossy().replace("\\\\?\\", ""))
+        .unwrap_or_default();
+    // 仓库根可能探不到（装好的包在 %LOCALAPPDATA% 下）；空的不参与候选，避免相对路径意外命中。
+    let repo_root = dev_repo_root();
+    let mut candidates: Vec<std::path::PathBuf> = Vec::new();
+    if !repo_root.as_os_str().is_empty() {
+        candidates.push(repo_root.join("apps/desktop/src-tauri/resources/dsh"));
+    }
+    candidates.push(std::path::PathBuf::from(&res_dir).join("dsh"));
+    for base in candidates {
+        let node = base.join("node/node.exe");
+        let app_dir = base.join("app");
+        let cli = app_dir.join("node_modules/@deepseek-ai/dsh/lib/bin.js");
+        if !node.is_file() || !cli.is_file() {
+            continue;
+        }
+        return Some(crate::paths::DshRuntimePaths {
+            node_bin: node.to_string_lossy().into_owned(),
+            cli: cli.to_string_lossy().into_owned(),
+            plugin: app_dir.join("plugin-host-bridge/index.js").to_string_lossy().into_owned(),
+            plugin_model_tiers: app_dir.join("plugin-model-tiers/index.js").to_string_lossy().into_owned(),
             app_dir: app_dir.to_string_lossy().into_owned(),
         });
     }

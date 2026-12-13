@@ -44,6 +44,11 @@ node apps/desktop/src-tauri/resources/office-service/scripts/setup-windows-runti
 
 # LibreOffice 转换运行时
 node apps/desktop/src-tauri/resources/scripts/setup-office-runtime.mjs
+
+# DSH（DeepSeek Harness）agent 运行时：自包含 Node + @deepseek-ai/dsh + 宿主桥插件
+# （约 600 MB；插件产物必须先编，改完插件要重编）
+pnpm build:plugins
+node apps/desktop/src-tauri/resources/scripts/setup-dsh-runtime.mjs
 ```
 
 > 如果下载失败，也可以手动把对应的运行时文件放进上述目录。

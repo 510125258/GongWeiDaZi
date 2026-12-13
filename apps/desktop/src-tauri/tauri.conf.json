@@ -53,6 +53,7 @@
     "resources": {
       "resources/bin/python-win-x64": "bin/python-win-x64",
       "webview2/WebView2Loader.dll": "WebView2Loader.dll",
+      "resources/dsh": "dsh",
       "resources/office-runtime": "office-runtime",
       "resources/office-service/office_service": "office-service/office_service"
     },

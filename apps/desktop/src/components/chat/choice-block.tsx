@@ -78,10 +78,30 @@ export function ChoiceBlock({ choice }: { choice: RunChoice }) {
         lineHeight: 1.6,
       }}
     >
-      {/* 小标题独占一行（原来与内容并排，看起来像"选择：选择…"重复了一句） */}
-      <div style={{ color: '#8c8c8c', fontSize: 12, lineHeight: 1.5 }}>
-        {t('agent.confirm.choiceBlockTitle', { defaultValue: '你的选择' })}
-      </div>
+      {/* 问题 + 选择画在同一块里：只看到一串选项、不知道在回答什么，是这次要修的事。
+          问题文本来自模型发起 confirm 时给的那段话；老记录没有就退回「你的选择」小标题。 */}
+      {choice.question ? (
+        <div
+          style={{
+            fontSize: 12.5,
+            fontWeight: 600,
+            color: '#1f2d3d',
+            lineHeight: 1.55,
+            marginBottom: 4,
+            wordBreak: 'break-word',
+            display: '-webkit-box',
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}
+        >
+          {choice.question}
+        </div>
+      ) : (
+        <div style={{ color: '#8c8c8c', fontSize: 12, lineHeight: 1.5 }}>
+          {t('agent.confirm.choiceBlockTitle', { defaultValue: '你的选择' })}
+        </div>
+      )}
       {/* ⚠️ 主题那一项**单独成行、带色板**（用户口径 2026-10-04：选择块的布局可以不一样），
           并且**从下面那句里摘掉**——留着就成"深空 · Deep Space"再来一遍，正是以前踩过的"重样"。 */}
       {themePicks.map((th) => (

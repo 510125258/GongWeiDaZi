@@ -20,8 +20,14 @@ pub struct AppState {
     pub db: Db,
     /// Arc：setup 起 supervisor（退出监听/watchdog）后仍持有一份引用
     pub sidecar: std::sync::Arc<Sidecar>,
+    /// dsh 宿主（DeepSeek Harness 那一侧）：进程托管 + JSON-RPC 组帧 + loopback 桥。
+    /// 见 `dsh.rs`。懒启动，按会话管理（主面板与伴随小窗可同时各一次会话）
+    pub dsh: std::sync::Arc<sheetpilot_dsh_bridge::DshRegistry>,
     pub data_dir: String,
     pub files_dir: String,
+    /// 随包 dsh 运行时（`resources/dsh`）。装过才有；没装就是 None —— 前端回落 dev 那套。
+    /// 见 `lib.rs::resolve_dsh_runtime`。
+    pub dsh_runtime: Option<crate::paths::DshRuntimePaths>,
     /// 默认数据目录（app_data_dir；paths.json 所在，永不移动）
     pub default_data_dir: String,
     /// 伴生 AI 窗口上下文（引擎 + 已打开工作簿绝对路径）
@@ -581,6 +587,9 @@ pub async fn paths(state: tauri::State<'_, AppState>) -> Result<crate::paths::Pa
         data_dir: state.data_dir.clone(),
         files_dir: state.files_dir.clone(),
         sidecar_port: state.sidecar.port,
+        dsh: state.dsh_runtime.clone(),
+        python_bin: state.sidecar.python_bin.clone(),
+        path_env: std::env::var("PATH").unwrap_or_default(),
     })
 }
 

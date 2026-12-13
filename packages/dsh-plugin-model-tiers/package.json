@@ -1,0 +1,21 @@
+{
+  "name": "@sheetpilot/dsh-plugin-model-tiers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "按内容选模型档位：上下文里有图就切到视觉识别那一档，并把模型的换档通知挡在对话之外",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -b tsconfig.json",
+    "test": "vitest run"
+  }
+}

@@ -25,11 +25,16 @@ base64 = "0.22"
 zip = "2"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "multipart"] }
 tokio = { version = "1", features = ["fs", "io-util", "sync", "time", "process"] }
+# DSH 宿主（进程托管 + JSON-RPC 组帧 + loopback 桥）
+sheetpilot-dsh-bridge = { path = "dsh-bridge" }
+# 授权通行证本地验签（ES256）与机器指纹
+ring = "0.17"
+sha2 = "0.10"
 # 报表 PDF 导出走 WebView2 原生 PrintToPdf（print_pdf.rs）。这两个 crate 本来就是
 # tauri/wry 的传递依赖，显式声明才能 use；版本必须与 Cargo.lock 一致，否则会多编一份。
 webview2-com = "0.38"
 # Job Object + KILL_ON_JOB_CLOSE：sidecar 挂 job，主进程退出（含崩溃/强杀）OS 强制杀 sidecar，防孤儿残留锁 .pyd
-windows = { version = "0.61.3", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Ioctl", "Win32_System_IO", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi"] }
+windows = { version = "0.61.3", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Ioctl", "Win32_System_IO", "Win32_System_JobObjects", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi"] }
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]

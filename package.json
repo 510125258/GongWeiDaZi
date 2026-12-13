@@ -12,11 +12,12 @@
     ]
   },
   "scripts": {
-    "dev": "pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop dev",
-    "build": "pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop build",
+    "build:plugins": "pnpm -C packages/dsh-plugin-host-bridge build && pnpm -C packages/dsh-plugin-model-tiers build",
+    "dev": "pnpm build:plugins && pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop dev",
+    "build": "pnpm build:plugins && pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop build",
     "test": "pnpm --filter @gongweidazi/shared test && pnpm --filter @gongweidazi/desktop test",
     "tauri": "pnpm --filter @gongweidazi/desktop tauri",
-    "build:release": "pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop build:release"
+    "build:release": "pnpm build:plugins && pnpm --filter @gongweidazi/shared build && pnpm --filter @gongweidazi/desktop build:release"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

@@ -26,7 +26,7 @@ def g(*keys, default=0):
             return kpi[k]
     return default
 net = float(g('net_total','net_sum','net','净销售额'))
-valid = int(float(g('valid_orders','valid_cnt','order_valid','有效订单数')))
+valid = int(float(g('valid_orders','valid_cnt','order_valid','orders','有效订单数')))
 qty = int(float(g('qty_total','valid_qty','qty','销售件数')))
 aov = float(g('aov','avg_order','客单价'))
 refund = float(g('refund_total','refund_sum','refund','退款金额'))
@@ -34,7 +34,16 @@ rate = float(g('refund_rate','退款率'))
 products = D.get('products') or D.get('prod') or []
 provinces = D.get('provinces') or D.get('prov') or []
 daily = D.get('daily') or []
-status = D.get('status') or []
+_trend = D.get('trend')
+if not daily and isinstance(_trend, dict) and isinstance(_trend.get('dates'), list):
+    def _at(a, i):
+        return a[i] if isinstance(a, list) and i < len(a) else 0
+    daily = [{'date': _trend['dates'][i], 'net': _at(_trend.get('net'), i),
+              'orders': _at(_trend.get('orders'), i), 'qty': _at(_trend.get('qty'), i)}
+             for i in range(len(_trend['dates']))]
+elif not daily and isinstance(_trend, list):
+    daily = _trend
+status = D.get('status') or D.get('statuses') or []
 if not status and D.get('status_cnt'):
     amt = D.get('status_amt') or {}
     status = [{'name': str(k), 'value': float(v), 'net': float(amt.get(k, 0))} for k, v in D['status_cnt'].items()]
@@ -45,7 +54,7 @@ def porders(x): return int(float(x.get('orders') or 0))
 def vname(x): return str(x.get('province') or x.get('name') or '')
 def dname(x): return str(x.get('date') or x.get('d') or '')
 def sname(x): return str(x.get('status') or x.get('name') or '')
-def sval(x): return float(x.get('net') or x.get('value') or 0)
+def sval(x): return float(x.get('net') or x.get('value') or x.get('pay') or 0)
 `
 
 /** Excel：汇总 + 每日 + 商品 + 省份 + 状态，多工作表。 */

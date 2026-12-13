@@ -41,7 +41,9 @@ import { downloadProjectFile, downloadProjectFileBatch } from '../lib/fileDownlo
 import { parseToCsv } from '../lib/paste-import'
 import { i18n } from '../i18n'
 import { AiConfigMissingError, getLlmRouting } from '../lib/llm-routing'
-import type { ConfirmRequest } from '../lib/confirm'
+import { dshSessionIdOf, launchSpecFor } from '../lib/dsh'
+import { dshClientTools } from '../lib/dsh-client-tools'
+import type { DshConfirmRequest } from '../lib/dsh'
 import type { ApprovalRequest } from '../lib/approval'
 import { ConfirmModal } from './chat/ConfirmModal'
 import { ApprovalModal } from './chat/ApprovalModal'
@@ -479,7 +481,7 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
    */
   const [agentStates, setAgentStates] = useState<Record<string, AgentSessionState>>({})
   /** 模型请求关键节点确认时的弹窗请求（非空 = 展示确认窗） */
-  const [confirmReq, setConfirmReq] = useState<ConfirmRequest | null>(null)
+  const [confirmReq, setConfirmReq] = useState<DshConfirmRequest | null>(null)
   /** 模型申请授权时的弹窗请求（非空 = 展示授权窗） */
   const [approvalReq, setApprovalReq] = useState<ApprovalRequest | null>(null)
   /** 当前会话引用的 runId 集合（会话隔离：其它会话的 run 不参与本会话的待确认判定/修订重定向，
@@ -657,7 +659,11 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
     async (id: string) => {
       const leaving = activeIdRef.current
       if (leaving && leaving !== id) {
-        // 本地 Agent 的模型进程常驻，切会话不需要停进程。
+        // **一个进程一个会话**：先把旧 dsh 进程停掉，否则下一轮会撞「dsh 已在运行」，
+        // 或者拿旧会话的上下文继续答。只有**真的换了**才停：同一会话重复加载不该杀掉活着的进程。
+        void getOrchestration()
+          .then((o) => o.runs.endDshSession(dshSessionIdOf(leaving)))
+          .catch(() => undefined)
       }
       activeIdRef.current = id
       setActiveId(id)
@@ -766,6 +772,12 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
           // 🔴 **没找到那条 = 这份文件还没聊过 ⇒ 把面板清空**（切文件时这条最要紧）：
           //    不清的话屏幕上留着**上一份文件**的对话，而下一次发送会落进 `activeIdRef` 里
           //    那个**旧会话** —— 文件是新的、会话是旧的、用户看到的是别人的记录，两边都不报错。
+          const leaving = activeIdRef.current
+          if (leaving) {
+            void getOrchestration()
+              .then((o) => o.runs.endDshSession(dshSessionIdOf(leaving)))
+              .catch(() => undefined)
+          }
           activeIdRef.current = null
           setActiveId(null)
           setMessages([])
@@ -1052,7 +1064,7 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
     let runId = ''
     try {
       const o = await getOrchestration()
-      // 远程接口：这一轮带图片/PDF 时才使用识图模型
+      // 远程接口：这一轮带图片/PDF 时也需要识图（本产品对话/识图共用一个端点）
       const wantsVision = processFiles.some(isMediaFile)
       let routing
       try {
@@ -1065,18 +1077,23 @@ export const AIEditorPanel = forwardRef<AIEditorPanelHandle, AIEditorPanelProps>
         }
         throw e
       }
-      const finalRun = await o.runs.sendAgentTurn({
-        routing: { agent: routing.agent, vision: routing.vision },
+      // **dsh 那一轮**（与 SheetPilot 同一套）：启动参数只有一个来源 `launchSpecFor`。
+      const launch = launchSpecFor({ dataDir: o.dataDir, endpoint: routing.agent })
+      const finalRun = await o.runs.sendDshTurn({
+        launch,
         projectId,
-        sessionId,
+        // dsh 的会话 id 必须洗成 ASCII，且缀上"本次启动"标记
+        sessionId: dshSessionIdOf(sessionId),
         aiSessionId: sessionId,
         text: sentText,
         fileIds: processFileIds,
         templateFileIds: selectedTemplateFiles.map((f) => f.id),
         ...(extraInputs?.length ? { extraInputs } : {}),
         language: i18n.language || 'zh-CN',
+        // 主面板只注册 confirm + 内嵌浏览器三件；其余工具用 dsh 自带那批
+        tools: dshClientTools('main'),
         onConfirmRequest: setConfirmReq,
-        onApprovalRequest: setApprovalReq,
+        onApproval: setApprovalReq,
         onRun: (run) => {
           runId = run.id
           appendMsg({

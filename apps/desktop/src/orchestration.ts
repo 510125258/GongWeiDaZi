@@ -3,6 +3,7 @@ import { IpcStore } from './lib/store';
 import { ProjectsService } from './lib/project-service';
 import { OfficeClient } from './lib/office-client';
 import { RunService } from './lib/agent-runner';
+import { setDshPython, setDshRuntimePaths, type DshRuntimePaths } from './lib/dsh';
 import type { ProjectRecord, RunRecord, AiSession, StorageQuota } from '@gongweidazi/shared';
 
 export interface Orchestration {
@@ -24,7 +25,14 @@ export function getOrchestration(): Promise<Orchestration> {
         data_dir: string;
         files_dir: string;
         sidecar_port: number;
+        dsh?: DshRuntimePaths | null;
+        python_bin?: string;
+        path_env?: string;
       }>('paths');
+      // 随包 dsh 运行时（装过才有）：喂给 dsh 那层。**同步**喂——`launchSpecFor` 是同步的。
+      setDshRuntimePaths(paths.dsh ?? null);
+      // 随包 Python → dsh 会话的 PATH 最前（不依赖系统 Python）
+      setDshPython(paths.python_bin ?? '', paths.path_env ?? '');
       // 不等计算 sidecar：它是懒启动的（首次真正用到 office 时才起，见 ensureSidecar），
       // 装配期等它就绪会把整片首屏内容（项目列表等纯本地读）拖在 python 冷启动后面。
       // 真正用到时由 OfficeClient.revive → ensureSidecar 拉起并重试该请求。

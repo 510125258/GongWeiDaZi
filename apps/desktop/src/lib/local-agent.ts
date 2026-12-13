@@ -360,14 +360,47 @@ export async function runLocalAgent(opts: LocalAgentOptions): Promise<{ summary:
   let reportFormats: string[] = []
   let reportThemeName: string | undefined
 
+  /**
+   * 报表收工：补齐勾选格式 + 收集工作区里已存在但模型忘了 present 的文件，统一交付。
+   * 所有收工路径（final / 防循环闸门 / 步数上限）都走这一处，避免"只落了一种格式"。
+   */
+  const finishReport = async (prefix?: string) => {
+    if (!wantsReport || !reportFormats.length) return null
+    const generated = opts.renderReport
+      ? await opts
+          .renderReport({ formats: reportFormats, themeName: reportThemeName, dataJson: reportDataJson })
+          .catch(() => [])
+      : []
+    const exts = new Set<string>()
+    for (const f of reportFormats) {
+      if (/html/i.test(f)) exts.add('.html')
+      if (/excel/i.test(f)) {
+        exts.add('.xlsx')
+        exts.add('.xlsm')
+      }
+      if (/word/i.test(f)) exts.add('.docx')
+      if (/ppt/i.test(f)) exts.add('.pptx')
+      if (/pdf/i.test(f)) exts.add('.pdf')
+    }
+    const listed = await opts.tools.list().catch(() => [] as string[])
+    const existing = listed.filter((n) => !n.includes('/') && [...exts].some((e) => n.toLowerCase().endsWith(e)))
+    const all = [...new Set([...generated, ...existing])]
+    if (!all.length) return null
+    emit({ presented: [...new Set([...state.presented, ...all])] })
+    return finish(`${prefix || '报表已生成。'}\n\n已生成报表：${all.join('、')}`)
+  }
+
   for (let step = 1; step <= MAX_STEPS; step++) {
     if (opts.signal?.aborted) throw new DOMException('The operation was aborted.', 'AbortError')
-    emit({ step, draft: '正在思考…' })
+    // 只更新步数：不再每步刷一句「正在思考…」——那一行会随步骤出现/消失，看着一直跳动
+    emit({ step })
     const raw = await chat(opts.endpoint, messages, opts.signal)
     const action = parseAction(raw)
 
     if (action.action === 'final') {
       const text = String(action.args.text ?? raw ?? '').trim()
+      const done = await finishReport(text)
+      if (done) return done
       return finish(text || '（模型没有返回内容）')
     }
 
@@ -439,16 +472,9 @@ export async function runLocalAgent(opts: LocalAgentOptions): Promise<{ summary:
     if (wantsReport && reportDataReady && action.action === 'python') {
       const code = String(action.args.code ?? '')
       if (!/\.(html|xlsx|xlsm|docx|pptx|pdf)\b/i.test(code)) {
-        // 模型不肯落最终文件时，直接用确定性模板把 HTML 报表渲出来（不再陪它空转）
-        const files = opts.renderReport
-          ? await opts
-              .renderReport({ formats: reportFormats, themeName: reportThemeName, dataJson: reportDataJson })
-              .catch(() => [])
-          : []
-        if (files.length) {
-          emit({ presented: [...new Set([...state.presented, ...files])] })
-          return finish(`已生成报表：${files.join('、')}`)
-        }
+        // 模型不肯落最终文件时，直接收工：补齐勾选格式 + 收集已有产物（不再陪它空转）
+        const done = await finishReport()
+        if (done) return done
         messages.push({
           role: 'user',
           content:
@@ -558,15 +584,8 @@ export async function runLocalAgent(opts: LocalAgentOptions): Promise<{ summary:
     messages.push({ role: 'user', content: `TOOL_RESULT ${action.action}:\n${short(result.text)}` })
   }
 
-  // 步数耗尽前，只要数据已就绪就兜底渲染一份 HTML，别让用户只拿到"步数用完"
-  if (opts.renderReport && reportDataReady) {
-    const files = await opts
-      .renderReport({ formats: reportFormats, themeName: reportThemeName, dataJson: reportDataJson })
-      .catch(() => [])
-    if (files.length) {
-      emit({ presented: [...new Set([...state.presented, ...files])] })
-      return finish(`已生成报表：${files.join('、')}`)
-    }
-  }
+  // 步数耗尽前：报表请求统一走收工（补齐勾选格式 + 收集已有产物）
+  const doneAtMax = await finishReport()
+  if (doneAtMax) return doneAtMax
   return finish(`这一轮已经执行了 ${MAX_STEPS} 步，先停在这里。你可以继续让我做下一步。`)
 }

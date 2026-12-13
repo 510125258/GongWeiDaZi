@@ -8,11 +8,16 @@ export interface ReportData {
   kpi?: Record<string, number>
   summary?: Record<string, number>
   daily?: { date?: string; d?: string; net?: number; orders?: number; qty?: number }[]
+  /** 另一种趋势形状：按列存的数组 */
+  trend?:
+    | { dates?: string[]; net?: number[]; orders?: number[]; qty?: number[] }
+    | { date?: string; d?: string; net?: number; orders?: number; qty?: number }[]
   products?: { product?: string; name?: string; net?: number; qty?: number; orders?: number }[]
   prod?: { product?: string; name?: string; net?: number; qty?: number; orders?: number }[]
   provinces?: { province?: string; name?: string; net?: number; orders?: number }[]
   prov?: { province?: string; name?: string; net?: number; orders?: number }[]
-  status?: { status?: string; name?: string; cnt?: number; value?: number; net?: number; refund?: number }[]
+  status?: { status?: string; name?: string; cnt?: number; value?: number; net?: number; pay?: number; refund?: number }[]
+  statuses?: { status?: string; name?: string; cnt?: number; value?: number; net?: number; pay?: number; refund?: number }[]
   status_cnt?: Record<string, number>
   status_amt?: Record<string, number>
 }
@@ -48,32 +53,57 @@ export function renderHtmlReport(opts: {
     accent: th.accent,
     chart: th.chart,
   }
-  const status = opts.data.status?.length
+  const status: { status?: string; name?: string; cnt?: number; value?: number; net?: number; pay?: number; refund?: number }[] =
+    opts.data.status?.length
     ? opts.data.status
-    : Object.entries(opts.data.status_cnt ?? {}).map(([name, cnt]) => ({
-        status: name,
-        cnt,
-        net: opts.data.status_amt?.[name] ?? 0,
-      }))
-  // 模型给的中文 KPI 键 → 模板使用的英文键
+    : opts.data.statuses?.length
+      ? opts.data.statuses
+      : Object.entries(opts.data.status_cnt ?? {}).map(([name, cnt]) => ({
+          status: name,
+          cnt,
+          net: opts.data.status_amt?.[name] ?? 0,
+        }))
+  // 模型给的中文/简写 KPI 键 → 模板使用的英文键
   const kpiSrc = { ...(opts.data.kpi ?? opts.data.summary ?? (opts.data as unknown as Record<string, unknown>)) } as Record<string, unknown>
-  const kpiZhToEn: Record<string, string> = {
-    订单总数: 'order_total',
-    有效订单数: 'valid_orders',
-    销售件数: 'qty_total',
-    净销售额: 'net_total',
-    实付金额: 'paid_total',
-    退款金额: 'refund_total',
-    客单价: 'aov',
-    退款率: 'refund_rate',
+  const kpiAliases: Record<string, string[]> = {
+    order_total: ['订单总数'],
+    valid_orders: ['有效订单数', 'orders'],
+    qty_total: ['销售件数', 'qty'],
+    net_total: ['净销售额', 'net'],
+    paid_total: ['实付金额', 'pay', 'paid'],
+    refund_total: ['退款金额', 'refund'],
+    aov: ['客单价', 'aov', 'avg_order'],
+    refund_rate: ['退款率', 'refund_rate'],
   }
-  for (const [zh, en] of Object.entries(kpiZhToEn)) {
-    if (kpiSrc[en] === undefined && kpiSrc[zh] !== undefined) kpiSrc[en] = Number(kpiSrc[zh])
+  for (const [en, keys] of Object.entries(kpiAliases)) {
+    if (kpiSrc[en] !== undefined) continue
+    for (const k of keys) {
+      if (kpiSrc[k] !== undefined) {
+        kpiSrc[en] = Number(kpiSrc[k])
+        break
+      }
+    }
+  }
+  // 趋势两种形状：daily 数组，或 trend={dates,[net],[orders],[qty]}
+  let dailySource: { date?: string; d?: string; net?: number; orders?: number; qty?: number }[] = opts.data.daily ?? []
+  if (!dailySource.length && opts.data.trend) {
+    const t = opts.data.trend as {
+      dates?: string[]
+      net?: number[]
+      orders?: number[]
+      qty?: number[]
+    }
+    if (Array.isArray(t.dates)) {
+      const at = (a: number[] | undefined, i: number) => (Array.isArray(a) && i < a.length ? a[i] : 0)
+      dailySource = t.dates.map((d, i) => ({ date: d, net: at(t.net, i), orders: at(t.orders, i), qty: at(t.qty, i) }))
+    } else if (Array.isArray(opts.data.trend)) {
+      dailySource = opts.data.trend as typeof dailySource
+    }
   }
   const data = {
     // 兼容三种数据形状：`{kpi:{...}}`、`{summary:{...}}`、顶层散字段
     kpi: kpiSrc as Record<string, number>,
-    daily: (opts.data.daily ?? []).map((x) => ({
+    daily: dailySource.map((x) => ({
       date: String(x.date ?? x.d ?? ''),
       net: fmtNum(x.net),
       orders: fmtNum(x.orders),
@@ -93,7 +123,7 @@ export function renderHtmlReport(opts: {
     status: status.map((x) => ({
       status: String(x.status ?? x.name ?? ''),
       cnt: fmtNum(x.cnt ?? x.value),
-      net: fmtNum(x.net ?? x.value),
+      net: fmtNum(x.net ?? x.value ?? x.pay),
       refund: fmtNum(x.refund),
     })),
     theme,
@@ -107,7 +137,7 @@ function fmtInt(n){return Number(n).toLocaleString('zh-CN');}
 var k = DATA.kpi;
 var kpiList = [
   {label:'净销售额（元）', value: fmt(k.net_total ?? k.net_sum ?? k.net ?? 0)},
-  {label:'有效订单数', value: fmtInt(k.valid_orders ?? k.valid_cnt ?? k.order_valid ?? 0)},
+  {label:'有效订单数', value: fmtInt(k.valid_orders ?? k.valid_cnt ?? k.order_valid ?? k.orders ?? 0)},
   {label:'销售件数', value: fmtInt(k.qty_total ?? k.valid_qty ?? k.qty ?? 0)},
   {label:'客单价（元）', value: fmt(k.aov ?? k.avg_order ?? 0)},
   {label:'退款金额（元）', value: fmt(k.refund_total ?? k.refund_sum ?? k.refund ?? 0)},

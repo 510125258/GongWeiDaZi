@@ -376,6 +376,7 @@ function CanvasWorkbench({
   aiDragging,
   setAiDragging,
   canvasReload,
+  companionReload,
   onConverted,
   onOpenFile,
   onFilesChanged,
@@ -407,6 +408,8 @@ function CanvasWorkbench({
   setAiDragging: React.Dispatch<React.SetStateAction<boolean>>
   /** 画布被整份重写之后 +1：预览区据此重读盘上的字节 */
   canvasReload: number
+  /** 伴生窗就地改了当前打开的这份文件之后 +1：预览区同样要重读 */
+  companionReload: number
   onConverted: () => void
   onOpenFile: (file: ProjectFileItem) => void
   onFilesChanged: () => void
@@ -531,7 +534,7 @@ function CanvasWorkbench({
           projectId={projectId!}
           file={activeFile}
           onClose={onClosePreview}
-          reloadToken={canvasReload}
+          reloadToken={canvasReload + companionReload}
           canvasEdit={canvasEdit}
           reportRun={reportRuns.get(activeFile.id)}
           designToken={designToken}
@@ -860,6 +863,8 @@ export function ProjectPage() {
 
   /** i 族画布被「开始转换」整份重写后，靠它让预览区重读盘上的字节（文件 id/名字都没变） */
   const [canvasReload, setCanvasReload] = useState(0)
+  /** 伴生窗就地改了当前预览的这份文件后 +1：预览区同样要重读 */
+  const [companionReload, setCompanionReload] = useState(0)
 
   /** **报表产物索引**：fileId → 产出它的 run（2026-10-09 随报表编辑器恢复）。
    *  树上「设计报表」这一项要有它才出得来——三件套里的定义 `.json` 与物化数据 `.dataset`
@@ -1068,6 +1073,24 @@ export function ProjectPage() {
       ),
     )
   }, [projectId, refreshProject])
+
+  // 伴生窗**就地改动了当前打开的文件**（删工作表等）→ 让预览区重读盘上的字节；
+  // 同时刷新文件树（大小/时间变了）。路径不匹配（改的是别的文件）只刷树。
+  useEffect(() => {
+    if (!projectId) return
+    return lazyUnlisten(() =>
+      import('@tauri-apps/api/event').then(({ listen }) =>
+        listen<{ path?: string; projectId?: string }>('companion-file-changed', (e) => {
+          const p = e.payload
+          if (!p || p.projectId !== projectId) return
+          if (openedFile?.path && p.path && p.path.toLowerCase() === openedFile.path.toLowerCase()) {
+            setCompanionReload((n) => n + 1)
+          }
+          refreshProject()
+        }),
+      ),
+    )
+  }, [projectId, openedFile?.path, refreshProject])
 
   // ===== antd Tree 拖拽：统一「先移动归属、再排序」 =====
   // 所有落点都走 applyMixedReorder（跨父时先 move 再 reorder），避免 rc-tree 把
@@ -2767,6 +2790,7 @@ export function ProjectPage() {
                   aiDragging={aiDragging}
                   setAiDragging={setAiDragging}
                   canvasReload={canvasReload}
+                  companionReload={companionReload}
                   onConverted={() => setCanvasReload((n) => n + 1)}
                   onOpenFile={handlePreview}
                   onFilesChanged={refreshProject}

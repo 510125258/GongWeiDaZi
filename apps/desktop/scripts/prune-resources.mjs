@@ -61,9 +61,11 @@ function du(p) {
   return total;
 }
 
-// office-runtime 才算「依赖树」：那里的 map/测试才清得动；bin/ 是 Python 运行时，只清 __pycache__
+// 只有依赖树（dsh / office-runtime）才清 map/测试；bin/ 是 Python 运行时，只清 __pycache__。
+// 🔴 **不碰 `.md` / `.ts`**：dsh 依赖树里有 SKILL.md 与 TS 源，是启动时 readFileSync 读的运行时资产
+//    （删了不报错退出，只表现为打包版少一块能力）。
 for (const sub of readdirSync(RESOURCES, { withFileTypes: true })) {
-  if (sub.isDirectory()) walk(join(RESOURCES, sub.name), sub.name === 'office-runtime');
+  if (sub.isDirectory()) walk(join(RESOURCES, sub.name), sub.name === 'dsh' || sub.name === 'office-runtime');
 }
 
 // 删空自检：**空目录是"删过头"的指纹**。删掉的如果是某个目录里最后的内容，

@@ -14,6 +14,9 @@ apps/desktop/src-tauri/resources/bin/python-win-x64/*
 !apps/desktop/src-tauri/resources/bin/python-win-x64/.gitkeep
 apps/desktop/src-tauri/resources/office-runtime/*
 !apps/desktop/src-tauri/resources/office-runtime/.gitkeep
+# 随包 dsh 运行时（构建期输入；用 resources/scripts/setup-dsh-runtime.mjs 产出，约 700 MB）
+apps/desktop/src-tauri/resources/dsh/
+apps/desktop/src-tauri/dsh-bridge/target/
 
 # 本地日志与临时文件
 cargo-check.log

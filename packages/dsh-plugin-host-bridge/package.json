@@ -1,0 +1,19 @@
+{
+  "name": "@sheetpilot/dsh-plugin-host-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "dsh 进程里的宿主桥：注册工具（转发给宿主执行）/ 转发 token 级流 / 暴露取消 —— 与 Rust 的 dsh-bridge 互为两侧",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -b tsconfig.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-agent": "0.2.0-rc.2"
+  }
+}
