@@ -26,6 +26,7 @@
 - [Repository layout](#repository-layout)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
+- [Community](#community)
 - [License](#license)
 
 ## Why GongWeiDaZi
@@ -214,6 +215,15 @@ docs/                     Architecture, design, development, build and screensho
 
 Issues and PRs are welcome. Please read [CONTRIBUTING.en.md](CONTRIBUTING.en.md) first and follow
 the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Community
+
+Scan to join our QQ group (group ID: **1140277171**) — ask questions, share tips, or discuss an
+idea before opening a PR.
+
+<p align="center">
+  <img src="docs/images/qq-group.png" alt="GongWeiDaZi QQ group QR code" width="300">
+</p>
 
 ## License
 

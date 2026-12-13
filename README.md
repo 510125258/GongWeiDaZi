@@ -26,6 +26,7 @@
 - [项目结构](#项目结构)
 - [文档](#文档)
 - [参与贡献](#参与贡献)
+- [交流群](#交流群)
 - [许可证](#许可证)
 
 ## 它解决什么问题
@@ -205,6 +206,14 @@ docs/                     架构、设计、开发、打包与截图
 欢迎 issue 与 PR。提交前请先读 [CONTRIBUTING.zh.md](CONTRIBUTING.zh.md)（英文：
 [CONTRIBUTING.en.md](CONTRIBUTING.en.md)），并遵守
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+
+## 交流群
+
+扫码加入 QQ 群（群号：**1140277171**），反馈问题、交流用法，或先聊聊你的方案。
+
+<p align="center">
+  <img src="docs/images/qq-group.png" alt="工位搭子 QQ 群二维码" width="300">
+</p>
 
 ## 许可证
 

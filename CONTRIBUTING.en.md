@@ -4,6 +4,9 @@
 
 Thanks for helping GongWeiDaZi. Reading this first makes review much faster.
 
+Questions, or want to talk through an idea first? Join our QQ group **1140277171**
+([QR code](README.en.md#community)).
+
 ## 1. Code of conduct
 
 By participating you agree to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
