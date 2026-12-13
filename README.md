@@ -9,6 +9,7 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4.svg)](#系统要求)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg)](https://tauri.app/)
 [![i18n](https://img.shields.io/badge/i18n-中文%20%2F%20English-success.svg)](#多语言)
+[![Release](https://img.shields.io/github/v/release/510125258/GongWeiDaZi?display_name=tag&sort=semver)](https://github.com/510125258/GongWeiDaZi/releases)
 
 ---
 
