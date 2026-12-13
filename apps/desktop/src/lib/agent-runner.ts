@@ -390,9 +390,16 @@ export class RunService {
    */
   private readonly dshSessions = new Map<string, { id: string; fingerprint: string }>();
 
-  /** 调用方的会话 id + 路由指纹 → **真正给 dsh 用的会话 id**。 */
-  private dshIdOf(conversationId: string, fingerprint: string): string {
-    return `${conversationId}#${fingerprint}`;
+  /**
+   * 调用方的会话 id + 路由指纹 + **进程代次** → 真正给 dsh 用的会话 id。
+   *
+   * ⚠️ 代次不是装饰：dsh 在 DSH_HOME 里**持久化建过的会话 id**，同一个 id 在新进程里
+   *    再 create 会直接报 `session "…" already exists`（真机踩过：停掉伴随窗会话后
+   *    同一段对话再发一句就失败）。所以每次**新起进程**都换一个代次；只有复用一个活着的
+   *    进程时才沿用旧 id（多轮记忆靠它）。
+   */
+  private dshIdOf(conversationId: string, fingerprint: string, generation: string): string {
+    return `${conversationId}#${fingerprint}#${generation}`;
   }
 
   constructor(private readonly deps: RunServiceDeps) {}
@@ -1156,11 +1163,32 @@ export class RunService {
       : [];
     const templateIds = new Set(opts.templateFileIds ?? []);
 
+    // ---- 0. 沿用旧进程还是新起一个（决定 dsh 会话 id 与工作区）----
+    // ⚠️ **一个进程一个会话**：进程活着 → 沿用它的 id（多轮记忆就靠这个）；
+    //    进程没了 / 换了模型配置 → 停掉旧的、**新起一个带新代次的 id**。
+    //    代次不能省：dsh 在 DSH_HOME 里持久化建过的会话 id，复用会报 already exists。
+    const prev = this.dshSessions.get(opts.sessionId);
+    const sameRoute = !!prev && prev.fingerprint === opts.launch.routingFingerprint;
+    const alive = sameRoute && (await dshStatus(prev!.id).catch(() => ({ running: false }))).running;
+    let dshId: string;
+    if (alive) {
+      dshId = prev!.id;
+    } else {
+      if (prev) await dshStop(prev.id).catch(() => undefined);
+      this.dshSessions.delete(opts.sessionId);
+      // ⚠️ **无条件先停**：dev 下 vite 热重载会把 `dshSessions` 清空，而 Rust 侧那个进程
+      //    还活着（宿主是进程级单例）。没进程在跑时 `stop()` 是空操作。
+      dshId = this.dshIdOf(
+        opts.sessionId,
+        opts.launch.routingFingerprint,
+        `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+      );
+    }
+
     // ---- 1. 备料 ----
     // ⚠️ **工作区只有一个来源**：这里算出来的这个，然后**覆盖 `launch.cwd`**。
     //    沙箱的写边界跟的是 `cwd`，备料与收工扫的也是这里算的目录——两者不同就是
     //    "备料到 A、跑在 B、再从 C 收工"。
-    const dshId = this.dshIdOf(opts.sessionId, opts.launch.routingFingerprint);
     const workspace = this.workspaceOf(dshId);
     const launch: DshLaunchSpec = { ...opts.launch, cwd: workspace };
     // 没选文件时也要把工作区建出来：`stageInputs` 在空清单下不建任何目录，
@@ -1356,21 +1384,8 @@ export class RunService {
     });
 
     try {
-      // ⚠️ **一个进程一个会话**（dsh 的会话不能跨进程续）。所以：
-      //      · 会话没变且进程还活着 → 只 `dshPrompt` ⇒ **多轮记忆就靠这个**；
-      //      · 换了会话 / 进程没了 → 停掉那个会话的进程再起。
-      // 指纹不等 = 用户改过模型配置 → **换一个新会话**（换个 id），顺手把旧的那个停掉。
-      const prev = this.dshSessions.get(opts.sessionId);
-      const alive =
-        !!prev &&
-        prev.fingerprint === launch.routingFingerprint &&
-        (await dshStatus(prev.id).catch(() => ({ running: false }))).running;
+      // 进程已在跑 → 只 `dshPrompt`（多轮记忆靠它）；否则用第 0 步算好的新 id 起进程。
       if (!alive) {
-        // ⚠️ **无条件先停**：dev 下 vite 热重载会把 `dshSessions` 清空，而 Rust 侧那个进程
-        //    还活着（宿主是进程级单例）。按"知不知道自己"来判就会跳过这一步，
-        //    下一句 `dshStart` 直接撞「dsh 已在运行」。没进程在跑时 `stop()` 是空操作。
-        if (prev) await dshStop(prev.id).catch(() => undefined);
-        this.dshSessions.delete(opts.sessionId);
         // 工具目录由调用方给：主面板传 `[confirm] + 内嵌浏览器`，伴随小窗传它那三个；
         // 其余自研工具**不注册**（agent 只用 dsh 自带那批）。
         await dshStart(launch, dshId, opts.tools ?? [], opts.entry ?? 'main');

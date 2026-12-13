@@ -96,6 +96,16 @@ const EXEC_CONTRACT: Record<OfficeFamily, string> = {
     '禁止新建/打开/关闭工作簿；改完必须 `wb.Save()`（需要重算加 `app.Calculate()`）；不要 import 任何模块，' +
     '不要用 subprocess/os/eval/exec/open/__import__（会被拒绝）。' +
     '单元格里的数字可能是**文本型**（"90" 而不是 90），判断/转数值用 `try: float(cell.Value)` 包住。\n' +
+    '工作表增删/移动（真机踩过：写成「先建再搬」+ `Move()` 不带参数，COM 会把表**搬到一个新工作簿**，' +
+    '凭空产生「工作簿1/2/3」——不要这样试）：\n' +
+    '· **在末尾新建（一次到位，用位置参数）**：`ws = wb.Worksheets.Add(None, wb.Worksheets(wb.Worksheets.Count))`——' +
+    'WPS 会**忽略命名参数 `After=`**（表会跑到第一位），位置参数在 Excel/WPS 都认；不要先建再搬；\n' +
+    '· **移动已有表**（确需时才做）：`ws.Move(None, wb.Worksheets(wb.Worksheets.Count))`，同样用位置参数；' +
+    '**绝不能调用不带参数的 `ws.Move()`**（COM 语义是"移到新工作簿"）；\n' +
+    '· 改完立刻自检：`assert ws.Parent.Name == wb.Name`，且 `wb.Worksheets(wb.Worksheets.Count).Name == ws.Name`；' +
+    '不成立就**停下如实报告**，同时把误建的工作簿关掉（`app.Workbooks(i).Close(SaveChanges=False)`，' +
+    '**从后往前遍历**），不要反复换参数重试；\n' +
+    '· 删表 `ws.Delete()`；重命名 `ws.Name = "…"`（重名会抛错，先判断）。\n' +
     'vba：把模块写进当前 .xlsm 工程并运行（**仅 .xlsm**；xlsx/csv 写不进去，要如实告诉用户先转 xlsm）。',
   doc:
     'python：变量 `app`（Word/WPS 文字 Application）与 `doc`（当前文档）**已预绑定**，直接用；' +
