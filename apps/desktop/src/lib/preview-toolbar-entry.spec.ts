@@ -111,7 +111,7 @@ const designingBar = src.slice(atDesigningBar, atDefault)
  *  只在键缺失时才用——所以两处都得钉，只钉组件等于没钉（本仓 2026-09-04 与 2026-09-26
  *  各栽过一次：本地改了、服务端种子没改，屏幕上一个字都不动）。 */
 const seed = JSON.parse(
-  readFileSync(new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'),
 ) as { preview?: { exitEdit?: string } }
 /** 冷启动首屏那份内置回落包（`i18n/index.ts` 的 `localCatalog`，只在全新安装 + 无缓存时用）。 */
 const localPack = JSON.parse(

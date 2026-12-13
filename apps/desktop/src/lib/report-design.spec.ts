@@ -1506,7 +1506,7 @@ describe('窗口那几个失败码都有文案', () => {
   it('每个码在两份语言包里都有整句文案', () => {
     const locales = [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]
     for (const url of locales) {
       const issue = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.panels?.issue as Record<string, string>
@@ -1549,7 +1549,7 @@ describe('日期格式（A5）：候选列与标签', () => {
   it('五个档位的标签在两份语言包里都有，且不是键名冒充', () => {
     const locales = [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]
     for (const url of locales) {
       const labels = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.dateFormat as Record<string, string>
@@ -1605,7 +1605,7 @@ describe('分桶（A4）：桶名与合法性', () => {
                   'binAddEdge', 'binRemoveEdge', 'binOff', 'measureAdd', 'measureMul']
     const locales = [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]
     for (const url of locales) {
       const panel = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.panel as Record<string, string>
@@ -1827,7 +1827,7 @@ describe('下钻那一栏（D2.5 跳转 + 2026-09-25 四档一颗）：文案', 
     ]
     const locales = [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]
     for (const url of locales) {
       const panel = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.panel as Record<string, string>
@@ -1844,7 +1844,7 @@ describe('下钻那一栏（D2.5 跳转 + 2026-09-25 四档一颗）：文案', 
     // 「三处同改」这条纪律一样：只写语言包不写组件、或反过来，都是一枚键名或一句看不见的话。
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const design = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design as Record<string, string>
       for (const k of ['undo', 'redo', 'undoHint', 'redoHint']) {
@@ -1950,7 +1950,7 @@ describe('窗口标题栏筛选那一栏：文案', () => {
     const keys = ['headFilters', 'headFiltersHint', 'headFiltersPlaceholder', 'headFiltersNone']
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const panels = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.panels as Record<string, string>
       expect(panels, url.pathname).toBeTruthy()
@@ -1960,7 +1960,7 @@ describe('窗口标题栏筛选那一栏：文案', () => {
       }
     }
     // ⓘ 那句得把**上限**说出口：不说的话，作者只会看到选项忽然点不动了
-    const seed = JSON.parse(readFileSync(new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url), 'utf8'))
+    const seed = JSON.parse(readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'))
     expect(seed.ai.report.design.panels.headFiltersHint).toContain('3 条')
   })
 })
@@ -1975,7 +1975,7 @@ describe('筛选器格子空着时那句话：两个空收成一个', () => {
   it('`ai.report.filter.onWindows` 已作废：两份语言包里都不该再有它', () => {
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const filter = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.filter as Record<string, string>
       // 唯一那句还在（收成一个空，不是整块被误删）
@@ -2018,7 +2018,7 @@ describe('迷你趋势那一栏：候选只列像日期的列', () => {
   it('一条日期列都没有时：下拉置灰 + ⓘ 里那句实话（不给一只点开是空的下拉）', () => {
     expect(panel).toContain('disabled={!options.length}')
     expect(panel).toContain('ai.report.design.panel.sparkNoDate')
-    const seed = JSON.parse(readFileSync(new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url), 'utf8'))
+    const seed = JSON.parse(readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'))
     const zh = JSON.parse(readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'))
     for (const [where, cat] of [['seed', seed], ['客户端', zh]] as const) {
       expect(cat.ai.report.design.panel.sparkNoDate, where).toBeTruthy()
@@ -2104,7 +2104,7 @@ describe('文本组件的「插入变量」下拉：八个名字', () => {
     const keys = ['reportName', 'pageTitle', 'dataSource', 'date', 'clickValue', 'clickDimension', 'drillPath', 'filters']
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const vars = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.textVar as Record<string, string>
       expect(vars, url.pathname).toBeTruthy()
@@ -2581,7 +2581,7 @@ describe('筛选器的落脚点：格子补、删、判（`insertFilterCell` / `
     expect(palette).toContain('imagesFull')
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       expect(readFileSync(url, 'utf8'), `${url.pathname} 里还留着「一页放一个」那句话`).not.toContain('filterFull')
     }
@@ -2609,7 +2609,7 @@ describe('筛选器的落脚点：格子补、删、判（`insertFilterCell` / `
     const dotted = m![1]
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       let node: unknown = JSON.parse(readFileSync(url, 'utf8'))
       for (const seg of dotted.split('.')) node = (node as Record<string, unknown> | undefined)?.[seg]
@@ -2661,7 +2661,7 @@ describe('对比卡的排序与前 N：面板接上了', () => {
     ]
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const pack = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.panel as Record<string, string>
       expect(pack, url.pathname).toBeTruthy()
@@ -2716,7 +2716,7 @@ describe('对比卡的表尾合计行：面板接上了，取数那一行也带�
     const keys = ['totals', 'totalsNeedsDim', 'compareTotalsHint']
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const pack = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.panel as Record<string, string>
       expect(pack, url.pathname).toBeTruthy()
@@ -2820,7 +2820,7 @@ describe('对比卡的版面六档：面板接上了，档名两边同源', () =
     ]
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const pack = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.panel as Record<string, string>
       expect(pack, url.pathname).toBeTruthy()
@@ -2889,7 +2889,7 @@ describe('对比卡的条件格式：面板接上了，保留列键两边同源'
   it('五个键在两份语言包里都有，且不是键名冒充', () => {
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const doc = JSON.parse(readFileSync(url, 'utf8')) as Record<string, never>
       const cmp = ((doc as unknown as { ai: { report: { compare: Record<string, string> } } }).ai.report.compare)

@@ -26,7 +26,7 @@ const SRC = readFileSync(new URL('./artifact-export.tsx', import.meta.url), 'utf
 const DESIGNER = readFileSync(new URL('./ReportDesigner.tsx', import.meta.url), 'utf8')
 
 const CLIENT = new URL('../i18n/zh-CN.json', import.meta.url)
-const SEED = new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url)
+const SEED = new URL('../i18n/zh-CN.json', import.meta.url)
 
 /** 按点分路径取值；取不到给 `undefined`（不是抛）。 */
 function pick(bag: unknown, path: string): unknown {

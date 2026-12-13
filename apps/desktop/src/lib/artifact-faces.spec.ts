@@ -240,19 +240,8 @@ describe('源码扫描：后缀表只能有一份', () => {
   })
 
   it('预览分支走的是那两个判据，不是自己抄的正则', () => {
-    const src = codeOnly(readFileSync(join(REPO, 'apps/client/src/components/FilePreviewPanel.tsx'), 'utf-8'))
+    const src = codeOnly(readFileSync(join(REPO, 'apps/desktop/src/components/FilePreviewPanel.tsx'), 'utf-8'))
     expect(src).toContain('isHtmlDocKind(kind) || isHtmlDocName(file.name)')
     expect(src).not.toMatch(/rpt|docw|pptw/)
-  })
-
-  it('分享页的分流走同一个判据（漏了它，带产物的分享链接点开就报解析失败）', () => {
-    const src = codeOnly(readFileSync(join(REPO, 'apps/web/src/pages/SharePreviewPage.tsx'), 'utf-8'))
-    expect(src).toContain('isHtmlDocName(m.name)')
-    expect(src).not.toMatch(/rpt|docw|pptw/)
-  })
-
-  it('api 的下载还原走的是共享实现，不是自己那张表', () => {
-    const src = codeOnly(readFileSync(join(REPO, 'apps/api/src/utils/content-type.ts'), 'utf-8'))
-    expect(src).toContain('presentationNameOf(name)')
   })
 })

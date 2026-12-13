@@ -244,8 +244,8 @@ describe('🔴 旋转那一行下面那句说明删了（用户口径「删除�
   it('🔴 文案键从**三个语言包**一起删（留着就是死键；下次谁也不会再想起它）', () => {
     const packs = [
       read('../i18n/zh-CN.json'),
-      read('../../../api/src/i18n/seed/locales/zh-CN.json'),
-      read('../../../api/src/i18n/seed/locales/en-US.json'),
+      read('../i18n/zh-CN.json'),
+      read('../i18n/en-US.json'),
     ];
     for (const s of packs) {
       expect(s).not.toContain('"angleHint"');
@@ -254,8 +254,8 @@ describe('🔴 旋转那一行下面那句说明删了（用户口径「删除�
 
   it('🔴 新加的三个键**进了三个语言包**（只在 tsx 里写着 = 英文用户看到中文，且不报错）', () => {
     const zh = read('../i18n/zh-CN.json');
-    const apiZh = read('../../../api/src/i18n/seed/locales/zh-CN.json');
-    const apiEn = read('../../../api/src/i18n/seed/locales/en-US.json');
+    const apiZh = read('../i18n/zh-CN.json');
+    const apiEn = read('../i18n/en-US.json');
     for (const key of ['writingMode', 'writingH', 'writingV', 'fitNoSizeVertical', 'fitNoSizePinned']) {
       for (const s of [zh, apiZh, apiEn]) {
         expect(s, key).toContain(`"${key}"`);

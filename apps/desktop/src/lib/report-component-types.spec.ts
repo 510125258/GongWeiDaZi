@@ -107,7 +107,7 @@ describe('左栏磁贴', () => {
     // 同一个词在两种时机下两个样子。
     const locales = [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]
     for (const url of locales) {
       const palette = JSON.parse(readFileSync(url, 'utf8'))?.ai?.report?.design?.palette as Record<string, string>

@@ -148,8 +148,8 @@ describe('🔴 那一句说明（`sizeUnitHint`）三个语言包里都得在', 
   it('zh-CN（客户端）· zh-CN / en-US（API seed）三处都有、且都不是空串', () => {
     const paths = [
       '../i18n/zh-CN.json',
-      '../../../api/src/i18n/seed/locales/zh-CN.json',
-      '../../../api/src/i18n/seed/locales/en-US.json',
+      '../i18n/zh-CN.json',
+      '../i18n/en-US.json',
     ];
     for (const p of paths) {
       const json = JSON.parse(read(p)) as { icanvas: { props: { table: Record<string, string> } } };

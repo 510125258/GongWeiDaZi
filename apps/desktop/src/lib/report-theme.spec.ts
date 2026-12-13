@@ -157,7 +157,7 @@ describe('主题表', () => {
     }
     const packs = [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]
     for (const url of packs) {
       const json = JSON.parse(readFileSync(url, 'utf8')) as unknown
@@ -529,7 +529,7 @@ describe('自定义主题（C4）', () => {
   it('16 个槽在两份语言包里都查得到一句非空的话', () => {
     const packs = [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]
     for (const url of packs) {
       const json = JSON.parse(readFileSync(url, 'utf8')) as unknown

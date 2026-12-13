@@ -158,8 +158,8 @@ describe('🔴 「多块时禁用并写出原因」—— 合并那两颗钮', (
 
   it('🔴 文案键**进了三个语言包**（只在 tsx 里写着 = 英文用户看到中文，且不报错）', () => {
     const zh = read('../i18n/zh-CN.json')
-    const apiZh = read('../../../api/src/i18n/seed/locales/zh-CN.json')
-    const apiEn = read('../../../api/src/i18n/seed/locales/en-US.json')
+    const apiZh = read('../i18n/zh-CN.json')
+    const apiEn = read('../i18n/en-US.json')
     for (const key of ['multiCells', 'mergeHint']) {
       for (const s of [zh, apiZh, apiEn]) {
         expect(s).toContain(`"${key}"`)

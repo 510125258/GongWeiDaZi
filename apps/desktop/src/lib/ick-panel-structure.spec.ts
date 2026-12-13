@@ -209,8 +209,8 @@ describe('🔴 「尺寸」卡里 W / H 那一行：数与两颗自动档钮**�
   it('🔴 文案键 `width` / `height` 进了三个语言包、`sizePctHint` 从三个语言包里删干净', () => {
     const packs = [
       read('../i18n/zh-CN.json'),
-      read('../../../api/src/i18n/seed/locales/zh-CN.json'),
-      read('../../../api/src/i18n/seed/locales/en-US.json'),
+      read('../i18n/zh-CN.json'),
+      read('../i18n/en-US.json'),
     ];
     for (const s of packs) {
       expect(s).toContain('"width":');
@@ -251,8 +251,8 @@ describe('🔴 文本专用的两样搬进了编辑态：外面（尺寸卡）�
 describe('🔴 三个语言包都有新键（缺一个 ⇒ 那一边回落到 defaultValue，屏幕上不报错）', () => {
   const locales = {
     '客户端': read('../i18n/zh-CN.json'),
-    'api seed zh': read('../../../api/src/i18n/seed/locales/zh-CN.json'),
-    'api seed en': read('../../../api/src/i18n/seed/locales/en-US.json'),
+    'api seed zh': read('../i18n/zh-CN.json'),
+    'api seed en': read('../i18n/en-US.json'),
   };
   // ⚠️ 2026-10-14：这里原来钉的是 `fillNoPinned`（「钉住的件没有剩余」那句提示）——
   //    口径反转之后那句**没有读者了**，键已删；换上本轮新加的 `spanBoth`（「两端撑满」那颗钮）。

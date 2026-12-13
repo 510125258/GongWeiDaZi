@@ -873,8 +873,8 @@ describe('🔴 卡头那颗「连接节点」开关：缺省关 · 只管看得�
   it('🔴 两个文案键进了**三个语言包**（缺一个 ⇒ 那一边静默回落 `defaultValue`）', () => {
     const packs = [
       readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'),
-      readFileSync(new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url), 'utf8'),
-      readFileSync(new URL('../../../api/src/i18n/seed/locales/en-US.json', import.meta.url), 'utf8'),
+      readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'),
+      readFileSync(new URL('../i18n/en-US.json', import.meta.url), 'utf8'),
     ];
     for (const s of packs) {
       for (const k of ['linkNodes', 'linkNodesTip']) {

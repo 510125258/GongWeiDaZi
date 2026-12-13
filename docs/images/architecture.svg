@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1677ff"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0b1f33" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="900" fill="#f5f8fc"/>
+  <text x="48" y="34" font-size="24" font-weight="700" fill="#0f2540">GongWeiDaZi — Architecture</text>
+  <text x="48" y="58" font-size="13" fill="#6b7d90">Local-only desktop app · React UI + Tauri (Rust) + Python sidecar + DSH agent runtime</text>
+
+  <!-- Renderer -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="104" width="318" height="656" rx="16" fill="#ffffff" stroke="#d7e3f2"/>
+  </g>
+  <rect x="36" y="104" width="318" height="46" rx="16" fill="#e8f1ff"/>
+  <rect x="36" y="132" width="318" height="18" fill="#e8f1ff"/>
+  <text x="56" y="134" font-size="16" font-weight="700" fill="#1450a3">Renderer · WebView2</text>
+
+  <g>
+    <rect x="58" y="172" width="274" height="104" rx="10" fill="#f8fbff" stroke="#cfe0f7"/>
+    <text x="74" y="200" font-size="15" font-weight="700" fill="#12365c">React UI</text>
+    <text x="74" y="224" font-size="12" fill="#5d7288">Toolbox · Projects · Preview</text>
+    <text x="74" y="244" font-size="12" fill="#5d7288">AI panel · Companion window</text>
+    <text x="74" y="264" font-size="12" fill="#5d7288">Report designer · i-canvas</text>
+  </g>
+  <g>
+    <rect x="58" y="292" width="274" height="84" rx="10" fill="#f8fbff" stroke="#cfe0f7"/>
+    <text x="74" y="320" font-size="15" font-weight="700" fill="#12365c">i18n catalogs</text>
+    <text x="74" y="344" font-size="12" fill="#5d7288">zh-CN / en-US, 1:1 keys</text>
+    <text x="74" y="364" font-size="12" fill="#5d7288">language rule for AI replies</text>
+  </g>
+  <g>
+    <rect x="58" y="392" width="274" height="104" rx="10" fill="#f8fbff" stroke="#cfe0f7"/>
+    <text x="74" y="420" font-size="15" font-weight="700" fill="#12365c">agent-runner</text>
+    <text x="74" y="444" font-size="12" fill="#5d7288">turn orchestration · staging</text>
+    <text x="74" y="464" font-size="12" fill="#5d7288">confirm / approval · present</text>
+    <text x="74" y="484" font-size="12" fill="#5d7288">land files · snapshots</text>
+  </g>
+  <g>
+    <rect x="58" y="512" width="274" height="84" rx="10" fill="#f8fbff" stroke="#cfe0f7"/>
+    <text x="74" y="540" font-size="15" font-weight="700" fill="#12365c">client-api</text>
+    <text x="74" y="564" font-size="12" fill="#5d7288">Tauri invoke / event listeners</text>
+    <text x="74" y="584" font-size="12" fill="#5d7288">never touches the filesystem</text>
+  </g>
+  <g>
+    <rect x="58" y="612" width="274" height="120" rx="10" fill="#fff8ec" stroke="#f2d7a7"/>
+    <text x="74" y="640" font-size="15" font-weight="700" fill="#7a4b00">No file upload</text>
+    <text x="74" y="664" font-size="12" fill="#7a6236">Files stay on the machine.</text>
+    <text x="74" y="684" font-size="12" fill="#7a6236">Only AI requests reach the</text>
+    <text x="74" y="704" font-size="12" fill="#7a6236">endpoint configured by the user.</text>
+  </g>
+
+  <!-- Core -->
+  <g filter="url(#shadow)">
+    <rect x="410" y="72" width="446" height="700" rx="16" fill="#ffffff" stroke="#d7e3f2"/>
+  </g>
+  <rect x="410" y="72" width="446" height="46" rx="16" fill="#e9f6f0"/>
+  <rect x="410" y="100" width="446" height="18" fill="#e9f6f0"/>
+  <text x="430" y="102" font-size="16" font-weight="700" fill="#0b6b45">Tauri main process · Rust</text>
+
+  <g>
+    <rect x="432" y="140" width="402" height="92" rx="10" fill="#f7fcf9" stroke="#cfe8db"/>
+    <text x="448" y="168" font-size="15" font-weight="700" fill="#113c2b">Command layer</text>
+    <text x="448" y="192" font-size="12" fill="#5a7266">commands.rs · fs · db · sidecar · dsh</text>
+    <text x="448" y="212" font-size="12" fill="#5a7266">windows · single instance · shutdown</text>
+  </g>
+  <g>
+    <rect x="432" y="246" width="192" height="100" rx="10" fill="#f7fcf9" stroke="#cfe8db"/>
+    <text x="448" y="274" font-size="15" font-weight="700" fill="#113c2b">SQLite</text>
+    <text x="448" y="298" font-size="12" fill="#5a7266">client.db (WAL)</text>
+    <text x="448" y="318" font-size="12" fill="#5a7266">projects · files · runs</text>
+    <text x="448" y="336" font-size="12" fill="#5a7266">conversations · versions</text>
+  </g>
+  <g>
+    <rect x="642" y="246" width="192" height="100" rx="10" fill="#f7fcf9" stroke="#cfe8db"/>
+    <text x="658" y="274" font-size="15" font-weight="700" fill="#113c2b">Files &amp; versions</text>
+    <text x="658" y="298" font-size="12" fill="#5a7266">projects-files/</text>
+    <text x="658" y="318" font-size="12" fill="#5a7266">file-versions/</text>
+    <text x="658" y="336" font-size="12" fill="#5a7266">agent-work/ · dsh-home/</text>
+  </g>
+  <g>
+    <rect x="432" y="360" width="402" height="92" rx="10" fill="#f7fcf9" stroke="#cfe8db"/>
+    <text x="448" y="388" font-size="15" font-weight="700" fill="#113c2b">Sidecar manager</text>
+    <text x="448" y="412" font-size="12" fill="#5a7266">lazy start · health check · supervisor</text>
+    <text x="448" y="432" font-size="12" fill="#5a7266">Job Object (no orphan processes)</text>
+  </g>
+  <g>
+    <rect x="432" y="466" width="402" height="92" rx="10" fill="#f7fcf9" stroke="#cfe8db"/>
+    <text x="448" y="494" font-size="15" font-weight="700" fill="#113c2b">DSH host</text>
+    <text x="448" y="518" font-size="12" fill="#5a7266">process per session · JSON-RPC framing</text>
+    <text x="448" y="538" font-size="12" fill="#5a7266">loopback bridge · tool/approval replies</text>
+  </g>
+  <g>
+    <rect x="432" y="572" width="402" height="92" rx="10" fill="#f7fcf9" stroke="#cfe8db"/>
+    <text x="448" y="600" font-size="15" font-weight="700" fill="#113c2b">WebView2 output</text>
+    <text x="448" y="624" font-size="12" fill="#5a7266">PrintToPdf (reports, HTML)</text>
+    <text x="448" y="644" font-size="12" fill="#5a7266">web_snapshot / open_in_app</text>
+  </g>
+  <g>
+    <rect x="432" y="678" width="402" height="70" rx="10" fill="#fff8ec" stroke="#f2d7a7"/>
+    <text x="448" y="704" font-size="14" font-weight="700" fill="#7a4b00">Security</text>
+    <text x="448" y="720" font-size="12" fill="#7a6236">API key: localStorage → child env only</text>
+    <text x="448" y="740" font-size="12" fill="#7a6236">workspace sandbox · explicit approvals</text>
+  </g>
+
+  <!-- Engines -->
+  <g filter="url(#shadow)">
+    <rect x="902" y="376" width="500" height="478" rx="16" fill="#ffffff" stroke="#d7e3f2"/>
+  </g>
+  <rect x="902" y="376" width="500" height="46" rx="16" fill="#eef2ff"/>
+  <rect x="902" y="404" width="500" height="18" fill="#eef2ff"/>
+  <text x="922" y="406" font-size="16" font-weight="700" fill="#333f9e">Local engines</text>
+
+  <g>
+    <rect x="924" y="442" width="456" height="84" rx="10" fill="#f8f9ff" stroke="#d5daf7"/>
+    <text x="940" y="470" font-size="15" font-weight="700" fill="#25306e">Python sidecar · office-service</text>
+    <text x="940" y="494" font-size="12" fill="#5c6280">227 toolbox ops · Office conversion · OCR · table recognition</text>
+    <text x="940" y="514" font-size="12" fill="#5c6280">report data layer (DuckDB) · COM adapters</text>
+  </g>
+  <g>
+    <rect x="924" y="540" width="220" height="84" rx="10" fill="#f8f9ff" stroke="#d5daf7"/>
+    <text x="940" y="568" font-size="15" font-weight="700" fill="#25306e">LibreOffice</text>
+    <text x="940" y="592" font-size="12" fill="#5c6280">Office → PDF</text>
+    <text x="940" y="612" font-size="12" fill="#5c6280">legacy formats</text>
+  </g>
+  <g>
+    <rect x="1160" y="540" width="220" height="84" rx="10" fill="#f8f9ff" stroke="#d5daf7"/>
+    <text x="1176" y="568" font-size="15" font-weight="700" fill="#25306e">Office / WPS</text>
+    <text x="1176" y="592" font-size="12" fill="#5c6280">COM: open the real file</text>
+    <text x="1176" y="612" font-size="12" fill="#5c6280">execute in place</text>
+  </g>
+  <g>
+    <rect x="924" y="638" width="456" height="100" rx="10" fill="#f7fcf9" stroke="#cfe8db"/>
+    <text x="940" y="666" font-size="15" font-weight="700" fill="#113c2b">DSH runtime · Node 24</text>
+    <text x="940" y="690" font-size="12" fill="#5a7266">@deepseek-ai/dsh + host-bridge plugin</text>
+    <text x="940" y="710" font-size="12" fill="#5a7266">agent loop · tools · skills · streaming</text>
+    <text x="940" y="730" font-size="12" fill="#5a7266">model requests go directly to the user endpoint</text>
+  </g>
+  <g>
+    <rect x="924" y="752" width="456" height="82" rx="10" fill="#f8f9ff" stroke="#d5daf7"/>
+    <text x="940" y="780" font-size="15" font-weight="700" fill="#25306e">Bundled at build time</text>
+    <text x="940" y="804" font-size="12" fill="#5c6280">Python · LibreOffice · Node 24 + DSH · OCR/table ONNX models</text>
+    <text x="940" y="824" font-size="12" fill="#5c6280">~1.4 GB, not committed to git</text>
+  </g>
+
+  <!-- Endpoint -->
+  <g filter="url(#shadow)">
+    <rect x="962" y="104" width="404" height="128" rx="16" fill="#fff7f2" stroke="#f5d3bd"/>
+  </g>
+  <text x="984" y="138" font-size="15" font-weight="700" fill="#8a3d0f">User's OpenAI-compatible endpoint</text>
+  <text x="984" y="164" font-size="12" fill="#8a6a52">Base URL · API key · model — configured locally</text>
+  <text x="984" y="186" font-size="12" fill="#8a6a52">No proxy, no cloud account, no telemetry</text>
+  <text x="984" y="212" font-size="12" fill="#8a6a52">Requests originate from the DSH child process</text>
+
+  <!-- Arrows -->
+  <path d="M 356 430 L 404 430" stroke="#1677ff" stroke-width="2.4" marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+  
+
+  <path d="M 838 406 L 916 452" stroke="#5b6b7c" stroke-width="2" marker-end="url(#arrow)"/>
+  
+
+  <path d="M 838 512 L 916 676" stroke="#5b6b7c" stroke-width="2" marker-end="url(#arrow)"/>
+  
+
+  <path d="M 1134 636 L 1134 628" stroke="#5b6b7c" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1040 632 L 1040 624" stroke="#5b6b7c" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1270 636 L 1270 628" stroke="#5b6b7c" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <path d="M 1372 646 C 1430 580, 1400 300, 1374 240" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="1330" y="452" font-size="11" fill="#c2410c">direct model call</text>
+
+  <!-- Legend -->
+  <text x="48" y="820" font-size="12" fill="#6b7d90">Solid arrows: local IPC / process calls (Tauri commands &amp; events, HTTP loopback, JSON-RPC) · dashed: model requests to the user's endpoint</text>
+  <text x="48" y="842" font-size="12" fill="#6b7d90">Data never leaves the machine except for model requests; all files, versions and conversations stay local.</text>
+</svg>

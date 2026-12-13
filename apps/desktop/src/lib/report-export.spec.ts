@@ -2689,7 +2689,7 @@ describe('内嵌 cube 的产物', () => {
       it('语言包里也有这个键（仓源那份是运行值，另一份是冷启动回落包）', () => {
         const at = { ai: { report: { filter: {} as Record<string, string> } } }
         const seed = JSON.parse(
-          readFileSync(new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url), 'utf8'),
+          readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'),
         ) as typeof at
         const localPack = JSON.parse(
           readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'),

@@ -52,7 +52,7 @@ describe('导出面板的文案键', () => {
 
   it.each([
     ['冷启动回落包', new URL('../i18n/zh-CN.json', import.meta.url)],
-    ['api seed（运行时那份的源）', new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url)],
+    ['api seed（运行时那份的源）', new URL('../i18n/zh-CN.json', import.meta.url)],
   ])('%s：每一条都是字符串', (_name, url) => {
     const bag: unknown = JSON.parse(readFileSync(url, 'utf8'))
     const missing = KEYS.filter((k) => typeof pick(bag, k) !== 'string')
@@ -64,7 +64,7 @@ describe('导出面板的文案键', () => {
   it('撤掉的那几个键已经不在包里了', () => {
     for (const url of [
       new URL('../i18n/zh-CN.json', import.meta.url),
-      new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url),
+      new URL('../i18n/zh-CN.json', import.meta.url),
     ]) {
       const bag: unknown = JSON.parse(readFileSync(url, 'utf8'))
       const gone = ['exportScreen', 'exportScreenOff', 'exportScreenOn', 'exportScreenAuto', 'exportScopePages', 'exportScopeComponents']

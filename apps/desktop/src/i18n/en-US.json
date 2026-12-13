@@ -4481,11 +4481,11 @@
       },
       "pdf-to-pptx": {
         "name": "PDF to PPT",
-        "desc": "One slide per page, **layout preserved** (slide size follows the page); ⚠️ content is an **image**, text is not editable"
+        "desc": "One slide per page, layout preserved (slide size follows the page); ⚠️ content is an image, text is not editable"
       },
       "url-to-pdf": {
         "name": "Web page to PDF",
-        "desc": "⚠️ **Requires internet**: prints headlessly with the system Edge. Page size follows the browser default (A4 portrait)"
+        "desc": "⚠️ Requires internet: prints headlessly with the system Edge. Page size follows the browser default (A4 portrait)"
       },
       "qr-decode": {
         "name": "QR code reader",
@@ -4493,19 +4493,19 @@
       },
       "markdown-to-docx": {
         "name": "Markdown to Word",
-        "desc": "**Basic version**: supports headings, paragraphs, lists, tables and code blocks; no complex nesting — the reverse of the 'to Markdown' tools"
+        "desc": "Basic version: supports headings, paragraphs, lists, tables and code blocks; no complex nesting — the reverse of the 'to Markdown' tools"
       },
       "pdf-to-docx": {
         "name": "PDF to Word",
-        "desc": "Moves the text layer of a **text-based PDF** into an editable Word file (font sizes preserved); for scans use 'Scanned document to Word'"
+        "desc": "Moves the text layer of a text-based PDF into an editable Word file (font sizes preserved); for scans use 'Scanned document to Word'"
       },
       "unpack-archive": {
         "name": "Extract archive",
-        "desc": "Extracts **zip / tar / tar.gz** into a same-named folder next to the source file; entries containing `..` are blocked (path traversal protection)"
+        "desc": "Extracts zip / tar / tar.gz into a same-named folder next to the source file; entries containing `..` are blocked (path traversal protection)"
       },
       "scan-to-excel": {
         "name": "Scanned document to Excel",
-        "desc": "Recognizes **tables** in **scans / photos** as rows and columns and writes xlsx (one sheet per table) — tables only; for body text use 'Scanned document to Word'"
+        "desc": "Recognizes tables in scans / photos as rows and columns and writes xlsx (one sheet per table) — tables only; for body text use 'Scanned document to Word'"
       },
       "pdf-form-export": {
         "name": "Export form data",

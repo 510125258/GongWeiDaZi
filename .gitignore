@@ -23,3 +23,14 @@ cargo-check.log
 *.log
 *.tsbuildinfo
 .release-config.json
+
+# Python 编译缓存（源码运行时生成，不入库）
+__pycache__/
+*.py[cod]
+
+# OCR / 表格模型（构建期由 setup-table-models.mjs 下载，不入库）
+apps/desktop/src-tauri/resources/office-service/office_service/models/*.onnx
+
+# OS / editor
+.DS_Store
+Thumbs.db

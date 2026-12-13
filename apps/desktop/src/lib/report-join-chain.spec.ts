@@ -91,7 +91,7 @@ describe('sidecar 那边 `joins_of` 一处归一', () => {
  *  句子照样能匹配上——扫全树等于把注释当成使用点，那几条死键判据就永远绿。 */
 describe('关联文案都在 seed 语言包里（`ai.report.source.join*`）', () => {
   const seed = JSON.parse(
-    readFileSync(new URL('../../../api/src/i18n/seed/locales/zh-CN.json', import.meta.url), 'utf8'),
+    readFileSync(new URL('../i18n/zh-CN.json', import.meta.url), 'utf8'),
   ) as { ai: { report: { source: Record<string, string> } } }
   const pack = seed.ai.report.source
   const preview = readFileSync(new URL('../components/ReportSourcePreviewModal.tsx', import.meta.url), 'utf8')

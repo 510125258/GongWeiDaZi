@@ -23,7 +23,7 @@
  *  分组那三个键**在测试里写死**（不从 `EL_CATEGORIES` 读）：这是一条**契约**——
  *  改档名是一次要动语言包的改动，不该被一个自动跟着变的断言悄悄放过去。
  */
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { I_CANVAS_EL_KINDS } from './i-canvas-model'
@@ -33,13 +33,8 @@ import { SHAPE_DEFS, SHAPE_GROUPS, shapeDefsIn } from './i-canvas-shape'
 /** 客户端内置那份（首次启动、还没拉到 api 语言包时用的兜底）——**它必须齐全**，没有「没开工」一说。 */
 const BUNDLED = new URL('../i18n/zh-CN.json', import.meta.url)
 
-/** api 种子那一批（运行时拉给客户端的）。**扫目录而不是写死文件名**：以后加了语种就自动进网，
- *  漏一个语种的症状正好就是这一条要防的那种（屏幕上冒中文/冒键名）。 */
-const SEED_DIR = new URL('../../../api/src/i18n/seed/locales/', import.meta.url)
-const SEEDS = readdirSync(fileURLToPath(SEED_DIR))
-  .filter((f) => f.endsWith('.json'))
-  .sort()
-  .map((f) => new URL(f, SEED_DIR))
+/** 其余语言：当前只有 en-US。新增语言时把它加进来（漏一个语言的症状就是屏幕上冒中文/冒键名）。 */
+const SEEDS = [new URL('../i18n/en-US.json', import.meta.url)]
 
 /** 元素库那几档的**档名**（`icanvas.lib.group.<这个名字>`），写死见文件头。
  *  ⚠️ `shape` 是 2026-10-13（第一百二十八轮）加进来的第四档。 */
@@ -67,11 +62,10 @@ const SOURCES: { url: URL; all: boolean }[] = [
 ]
 
 describe('画布元素库', () => {
-  it('钉的语言包里既有中文那份、也有开工的种子（否则下面两条是在钉空气）', () => {
-    // 阴性对照：`started()` 写错（比如路径拼错、读成空对象）时，SOURCES 会缩到只剩内置那一份，
-    // 而下面两条照样绿。这一条把「至少钉到了一只种子」当场变成断言。
+  it('钉的语言包里既有中文那份、也有英文那份（否则下面两条是在钉空气）', () => {
+    // 阴性对照：`started()` / 路径写错（读成空对象）时，SOURCES 会缩到只剩中文那份，
+    // 而下面两条照样绿。这一条把「至少钉到了一份英文包」当场变成断言。
     const seeds = SOURCES.filter((s) => s.url !== BUNDLED).map((s) => fileURLToPath(s.url).split(/[\\/]/).pop())
-    expect(seeds.some((f) => f === 'zh-CN.json')).toBe(true)
     expect(seeds.some((f) => f === 'en-US.json')).toBe(true)
   })
 

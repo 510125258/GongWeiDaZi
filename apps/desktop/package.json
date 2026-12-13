@@ -12,7 +12,8 @@
     "test": "vitest run",
     "bump": "node scripts/bump-version.mjs",
     "build:release": "node scripts/build-release.mjs",
-    "prune:resources": "node scripts/prune-resources.mjs"
+    "prune:resources": "node scripts/prune-resources.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@ant-design/icons": "^5.6.1",
@@ -63,5 +64,6 @@
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "~5.9.3",
     "vite": "^6.0.7"
-  }
+  },
+  "license": "Apache-2.0"
 }

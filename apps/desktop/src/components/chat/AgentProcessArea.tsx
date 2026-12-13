@@ -15,6 +15,7 @@ import type { CSSProperties } from 'react';
 import { Tag, Typography } from 'antd';
 import { useTranslation } from 'react-i18next';
 import type { RunChoice } from '@gongweidazi/shared';
+import { AiMarkdown } from './ai-message';
 import { ChoiceBlock } from './choice-block';
 import type { AgentSessionState } from '../../lib/agent-session';
 
@@ -98,9 +99,11 @@ export function AgentProcessArea({
       {/* 信息流：助手文本与「你的选择」按 step 混排（不是把选择统一堆在末尾） */}
       {flow.map((item) =>
         item.kind === 'text' ? (
-          <Typography.Paragraph key={`t${item.step}`} style={{ fontSize: 13, marginBottom: 6, whiteSpace: 'pre-wrap' }}>
-            {item.text}
-          </Typography.Paragraph>
+          // 落定的助手文本按 Markdown 渲染（与总结同一套）；`clean=false`——这里已是模型原文，
+          // 不再剥代码块/标记，否则过程区会和最终答复长得不一样。
+          <div key={`t${item.step}`} style={{ fontSize: 13, marginBottom: 6 }}>
+            <AiMarkdown text={item.text} clean={false} />
+          </div>
         ) : (
           <div key={`c${item.i}`} style={{ display: 'flex', marginBottom: 6 }}>
             <ChoiceBlock choice={item.choice} />

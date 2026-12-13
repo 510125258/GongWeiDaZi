@@ -17,5 +17,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -b tsconfig.json",
     "test": "vitest run"
-  }
+  },
+  "license": "Apache-2.0"
 }

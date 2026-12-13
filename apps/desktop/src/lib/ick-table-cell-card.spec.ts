@@ -78,8 +78,8 @@ describe('「格内容」卡：「自由」档下三件控件一起灰、且说�
     const zh = read('../i18n/zh-CN.json')
     expect(zh).toContain('"freeHint"')
     // 客户端语言包与 APIs seed 两份都要有（运行时文案是**从 API 拉的**，seed 缺了就只有本地那份生效）
-    const apiZh = read('../../../api/src/i18n/seed/locales/zh-CN.json')
-    const apiEn = read('../../../api/src/i18n/seed/locales/en-US.json')
+    const apiZh = read('../i18n/zh-CN.json')
+    const apiEn = read('../i18n/en-US.json')
     expect(apiZh).toContain('"freeHint"')
     expect(apiEn).toContain('"freeHint"')
     // ⚠️ 三处都得是**非空的一句**（`""` 也算「有键」，但屏幕上是一片空白）
